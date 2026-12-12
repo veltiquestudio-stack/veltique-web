@@ -323,6 +323,14 @@ h1 span:nth-child(3) i{animation-delay:.19s}
 .card-b{padding:24px}
 .card-b small{display:inline-block;padding:6px 12px;border-radius:999px;border:1px dashed rgba(169,181,200,.4);font:600 11px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
 .card-b p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.concept-card{display:flex;flex-direction:column;color:inherit}
+.concept-card .shot{position:relative;background:linear-gradient(0deg,rgba(16,17,22,.75),transparent 60%),var(--img) center/cover;transition:background-size .6s}
+.concept-card .shot::after{content:"";position:absolute;inset:0;background:inherit;opacity:0}
+.concept-card .chip{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(16,17,22,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font:600 14px Outfit,sans-serif;box-shadow:inset 0 -2px 0 var(--c)}
+.concept-card em{display:block;font-style:normal;color:var(--c);font:500 14px Inter,sans-serif;margin-top:6px}
+.concept-card .card-b{display:flex;flex-direction:column;flex:1}
+.concept-card .go{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:10px;font:600 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+.concept-card .go svg{transition:transform .3s}.concept-card:hover .go svg{transform:translateX(5px)}
 .honest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:20px;padding:clamp(28px,4vw,44px);border-radius:24px;background:var(--blue)}
 .honest h3{max-width:620px}
 .honest .btn{background:#fff;color:var(--bg)}.honest .btn:hover{background:var(--bg);color:#fff}
@@ -1077,6 +1085,22 @@ pt: { cP: 'Pergunte ao nosso assistente sobre serviços, preços, cursos ou como
 fr: { cP: 'Posez vos questions à notre assistant sur nos services, nos tarifs, nos cours ou notre méthode. Pour une demande précise, écrivez-nous.', note: 'Assistant automatique de VELTIQUE. Pour une réponse personnelle, écrivez-nous par e-mail.', prNote: 'Les prix des sites sont des prix de départ : chaque projet est confirmé par un devis personnalisé avant de commencer.', coPP: 'Payer avec PayPal ou carte', coSecure: 'Paiement sécurisé par PayPal. Vous pouvez payer avec votre compte PayPal ou une carte de débit ou de crédit. Vos données de carte ne transitent jamais par ce site.', coWait: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place.', mH: 'Paiements en ligne bientôt', mP: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place dans {s} et nous vous enverrons un lien de paiement PayPal sécurisé.', mOk: 'Fermer', copy: 'Copier l’e-mail', copied: 'Copié !', mailK: 'Vous préférez écrire ?', mailSub: 'Je veux acheter {s}', reset: 'Nouvelle conversation' }
 };
 for (const l in F) Object.assign(T[l], F[l]);
+const CONCEPTS = [
+  { url: '/proyectos/cafe/', img: '1670404161009-29548c027d06', c: '#D99A5B' },
+  { url: '/proyectos/barberia/', img: '1759134198561-e2041049419c', c: '#E5392B' },
+  { url: '/proyectos/gym/', img: '1605296867304-46d5465a13f1', c: '#D4FF3A' }
+];
+const G = {
+  en: { prjP: 'Our first client projects are in progress. Meanwhile, explore three concept websites we designed to show what we can build. The businesses are fictional and clearly labeled.', concept: 'Concept · fictional business', view: 'View concept',
+    cards: [['Aurora Café', 'Coffee shop website', 'Warm design with an interactive menu, a photo gallery and opening hours.'], ['Navaja Barber Club', 'Barbershop website', 'Bold style with a service picker and a booking flow.'], ['PULSO Gym', 'Gym website', 'High-energy design with a filterable class schedule and membership plans.']] },
+  es: { prjP: 'Nuestros primeros proyectos con clientes están en marcha. Mientras tanto, explora tres webs de concepto que diseñamos para mostrar lo que podemos construir. Los negocios son ficticios y están identificados.', concept: 'Concepto · negocio ficticio', view: 'Ver concepto',
+    cards: [['Aurora Café', 'Web para cafetería', 'Diseño cálido con menú interactivo, galería de fotos y horarios.'], ['Navaja Barber Club', 'Web para barbería', 'Estilo audaz con selector de servicios y flujo de reservas.'], ['PULSO Gym', 'Web para gimnasio', 'Diseño lleno de energía con horario de clases filtrable y planes.']] },
+  pt: { prjP: 'Nossos primeiros projetos com clientes estão em andamento. Enquanto isso, explore três sites conceito que criamos para mostrar o que podemos construir. Os negócios são fictícios e estão identificados.', concept: 'Conceito · negócio fictício', view: 'Ver conceito',
+    cards: [['Aurora Café', 'Site para cafeteria', 'Design acolhedor com cardápio interativo, galeria de fotos e horários.'], ['Navaja Barber Club', 'Site para barbearia', 'Estilo marcante com seletor de serviços e fluxo de agendamento.'], ['PULSO Gym', 'Site para academia', 'Design cheio de energia com horário de aulas filtrável e planos.']] },
+  fr: { prjP: 'Nos premiers projets clients sont en cours. En attendant, découvrez trois sites concept que nous avons conçus pour montrer ce que nous savons faire. Les entreprises sont fictives et clairement identifiées.', concept: 'Concept · entreprise fictive', view: 'Voir le concept',
+    cards: [['Aurora Café', 'Site pour café', 'Un design chaleureux avec menu interactif, galerie photo et horaires.'], ['Navaja Barber Club', 'Site pour barbier', 'Un style affirmé avec sélecteur de services et parcours de réservation.'], ['PULSO Gym', 'Site pour salle de sport', 'Un design plein d’énergie avec planning de cours filtrable et abonnements.']] }
+};
+for (const l in G) Object.assign(T[l], G[l]);
 const DOORIMG = ['https://images.unsplash.com/photo-1487523117656-d5d117ad47c5?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=700&q=55'];
 const SVCIMG = ['https://images.unsplash.com/photo-1487338875411-8880f74114a2?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1480694313141-fce5e697ee25?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1531058240690-006c446962d8?auto=format&fit=crop&w=900&q=55'];
 const LANGS = ['en', 'es', 'pt', 'fr'];
@@ -1117,7 +1141,7 @@ function renderText() {
   $('sheetLang').innerHTML = LANGS.map(l => `<button role="radio" aria-checked="${l === lang}" data-l="${l}" aria-label="${T[l].name}">${l.toUpperCase()}</button>`).join('');
   $('doors').innerHTML = t().doors.map((d, i) => `<a class="door" href="#${d[0]}" style="--img:url('${DOORIMG[i]}')"><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${d[3]} ${arrow}</span></a>`).join('');
   $('who').innerHTML = t().who.map((w, i) => `<button type="button" data-w="${i}">${w} ${arrow}</button>`).join('');
-  $('cards').innerHTML = t().cards.map((c, i) => `<article class="card"><div class="shot">${shot(i)}</div><div class="card-b"><small>${t().concept}</small><h3>${c[0]}</h3><p>${c[1]}</p></div></article>`).join('');
+  $('cards').innerHTML = t().cards.map((c, i) => { const k = CONCEPTS[i]; return `<a class="card concept-card" href="${k.url}" target="_blank" rel="noopener" style="--c:${k.c}"><div class="shot" style="--img:url('https://images.unsplash.com/photo-${k.img}?auto=format&fit=crop&w=800&q=55')"><span class="chip">${c[0]}</span></div><div class="card-b"><small>${t().concept}</small><h3>${c[0]}</h3><em>${c[1]}</em><p>${c[2]}</p><span class="go">${t().view} ${arrow}</span></div></a>`; }).join('');
   $('diffs').innerHTML = t().diffs.map((d, i) => `<div class="diff${i === 0 ? ' wide' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
   $('prom').innerHTML = t().prom.map(p => `<li>${check}<span>${p}</span></li>`).join('');
   $('chips').innerHTML = t().chips.map(c => `<button type="button">${c}</button>`).join('');

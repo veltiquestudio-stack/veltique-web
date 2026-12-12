@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navaja Barber Club — Concepto por VELTIQUE</title>
+<meta name="description" content="Navaja Barber Club: concepto de página web para una barbería con reservas, diseñado por VELTIQUE. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0B0B0C;--ink2:#151517;--paper:#F4F1EA;--mute:#A8A49B;--red:#E5392B;--line:rgba(244,241,234,.13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.01em}
+h2{font-size:clamp(44px,7vw,96px)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.tag::before{content:"";width:28px;height:2px;background:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:4px;font:700 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+.btn.s{border:1.5px solid var(--line);background:none}.btn.s:hover{border-color:var(--paper)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.concept{background:var(--paper);color:var(--ink);font:600 13px Inter,sans-serif;text-align:center;padding:9px 16px}
+.concept a{text-decoration:underline;text-underline-offset:3px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font:400 26px Anton,sans-serif;letter-spacing:.06em}
+.pole{width:14px;height:34px;border-radius:7px;border:2px solid var(--paper);background:repeating-linear-gradient(-45deg,var(--red) 0 6px,var(--paper) 6px 12px,#2B4CC9 12px 18px,var(--paper) 18px 24px);background-size:100% 34px;animation:pole 1.6s linear infinite}
+@keyframes pole{to{background-position:0 34px}}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{padding:10px 14px;font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav ul a:hover{color:var(--paper)}
+@media(max-width:860px){.nav ul{display:none}}
+</style>
+<div class="concept">Concepto de diseño creado por VELTIQUE · Navaja Barber Club es un negocio ficticio · <a href="/#projects">Volver a VELTIQUE</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><span class="pole" aria-hidden="true"></span>NAVAJA</a>
+    <nav aria-label="Principal"><ul><li><a href="#servicios">Servicios</a></li><li><a href="#estilo">Estilo</a></li><li><a href="#galeria">Galería</a></li><li><a href="#horario">Horario</a></li></ul></nav>
+    <button class="btn p" type="button" data-book style="min-height:44px;padding:0 20px">Reservar</button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:calc(100svh - 112px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1759134198561-e2041049419c?auto=format&fit=crop&w=1800&q=60") center/cover;filter:grayscale(.35) contrast(1.08)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink) 4%,rgba(11,11,12,.55) 50%,rgba(11,11,12,.35))}
+.hero .wrap{padding-block:clamp(56px,10vh,110px);width:100%}
+.hero h1{font-size:clamp(64px,13vw,190px);letter-spacing:-.005em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(100%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.1s;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.hero h1 span:nth-child(3) i{animation-delay:.2s;color:var(--red)}
+@keyframes rise{to{transform:none}}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:28px}
+.hero p{max-width:440px;color:var(--mute);margin:0;font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--red);color:#fff}
+.ticker div{display:flex;gap:40px;width:max-content;padding:14px 0;font:400 22px Anton,sans-serif;letter-spacing:.08em;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" id="inicio">
+  <div class="ph" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tag">Barbería clásica · Estilo moderno</div>
+    <h1><span><i>Corte</i></span><span><i>limpio.</i></span><span><i>Actitud.</i></span></h1>
+    <div class="row">
+      <p>Cortes, fades y barba con precisión de navaja. Reserva tu turno en segundos y llega directo a la silla.</p>
+      <div class="acts"><button class="btn p" type="button" data-book>Reservar turno</button><a class="btn s" href="#servicios">Ver servicios</a></div>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.svc{padding:clamp(80px,11vw,140px) 0}
+.svc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.list{display:grid;gap:10px;margin-top:36px}
+.list button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;padding:20px 22px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;text-align:left;transition:border-color .3s,background .3s,padding .3s}
+.list button:hover{border-color:rgba(244,241,234,.4);padding-left:28px}
+.list button[aria-pressed=true]{border-color:var(--red);background:rgba(229,57,43,.1)}
+.list b{font:400 26px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.list small{color:var(--mute);font-size:13px}
+.list em{font:700 20px Inter,sans-serif;font-style:normal;color:var(--red)}
+.list .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.panel{position:sticky;top:110px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--ink2)}
+.panel .img{aspect-ratio:16/11;background-size:cover;background-position:center;transition:background-image .4s}
+.panel .body{padding:28px}
+.panel h3{font-size:44px}
+.panel .meta{display:flex;gap:24px;margin:14px 0 18px;color:var(--mute);font-size:14px}
+.panel .meta b{color:var(--paper);font-size:22px;display:block}
+.panel p{color:var(--mute);margin:0 0 22px}
+.note{color:var(--mute);font-size:13px;margin-top:16px}
+@media(max-width:900px){.svc .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+</style>
+<section class="svc" id="servicios">
+  <div class="wrap">
+    <div class="rv">
+      <div class="tag">Servicios</div>
+      <h2>Elige tu <span style="color:var(--red)">estilo</span></h2>
+      <div class="list" id="list"></div>
+      <p class="note">Precios y duraciones de ejemplo para este concepto.</p>
+    </div>
+    <aside class="panel rv" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.style{padding:clamp(80px,11vw,140px) 0;background:var(--paper);color:var(--ink)}
+.style .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.style .big{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.style .big p{max-width:420px;margin:0;color:#4A4741}
+.st{padding:30px;border:2px solid var(--ink);border-radius:6px;transition:transform .35s,background .35s,color .35s}
+.st:hover{transform:translateY(-6px);background:var(--ink);color:var(--paper)}
+.st b{display:block;font:400 64px Anton,sans-serif;color:var(--red);line-height:1}
+.st h3{font-size:30px;margin:14px 0 8px}
+.st p{margin:0;font-size:15px;opacity:.75}
+@media(max-width:860px){.style .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="style" id="estilo">
+  <div class="wrap">
+    <div class="big rv"><div><div class="tag">La experiencia</div><h2>Más que un corte</h2></div><p>Cada visita es un ritual: asesoría, técnica y detalle. Sales viéndote y sintiéndote mejor.</p></div>
+    <div class="st rv"><b>01</b><h3>Asesoría</h3><p>Analizamos tu tipo de cabello y rostro para recomendarte el estilo ideal.</p></div>
+    <div class="st rv"><b>02</b><h3>Precisión</h3><p>Herramientas profesionales y técnica clásica con navaja.</p></div>
+    <div class="st rv"><b>03</b><h3>Acabado</h3><p>Toalla caliente, productos premium y peinado final.</p></div>
+  </div>
+</section>
+
+<style>
+.gal{padding:clamp(80px,11vw,140px) 0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.strip div{aspect-ratio:3/4;border-radius:6px;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .5s}
+.strip div:hover{filter:grayscale(0);transform:scale(1.03)}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="gal" id="galeria">
+  <div class="wrap">
+    <div class="rv"><div class="tag">Galería</div><h2>Trabajo en la silla</h2></div>
+    <div class="strip rv">
+      <div style="background-image:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Fade con diseño"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Afeitado con navaja"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Barba perfilada"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Interior de la barbería"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hrs{padding:0 0 clamp(80px,11vw,140px)}
+.hrs .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hrs .l{padding:clamp(28px,4vw,56px);background:var(--ink2)}
+.hrs .r{background:url("https://images.unsplash.com/photo-1610475680335-dafab5475150?auto=format&fit=crop&w=900&q=55") center/cover;min-height:320px}
+.hrs ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:12px}
+.hrs li{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600}
+.hrs li span{color:var(--mute);font-weight:500}
+@media(max-width:860px){.hrs .box{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hrs" id="horario">
+  <div class="wrap">
+    <div class="box rv">
+      <div class="l">
+        <div class="tag">Horario</div>
+        <h2 style="font-size:clamp(40px,5vw,64px)">Te esperamos</h2>
+        <ul><li>Martes a viernes <span>10:00 – 20:00</span></li><li>Sábado <span>9:00 – 19:00</span></li><li>Domingo <span>10:00 – 15:00</span></li><li>Lunes <span>Cerrado</span></li></ul>
+        <button class="btn p" type="button" data-book>Reservar turno</button>
+      </div>
+      <div class="r" role="img" aria-label="Sillas de barbería"></div>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span>Navaja Barber Club · concepto ficticio</span><a href="/" style="color:var(--red);font-weight:700">Diseñado por VELTIQUE →</a></div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.mbox{width:min(520px,100%);max-height:90svh;overflow:auto;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:28px;transform:translateY(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.modal.open .mbox{transform:none}
+.mbox h3{font-size:40px}
+.mbox label{display:block;margin:18px 0 8px;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-weight:600;transition:border-color .2s,background .2s}
+.chips button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.done{display:none;text-align:center;padding:20px 0}
+.done svg{width:64px;height:64px;color:var(--red)}
+.mbox.ok .form{display:none}.mbox.ok .done{display:block}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox" id="mbox">
+    <div class="form">
+      <h3 id="mt">Reserva tu turno</h3>
+      <label>Servicio</label><div class="chips" id="cSvc"></div>
+      <label>Día</label><div class="chips" id="cDay"></div>
+      <label>Hora</label><div class="chips" id="cHour"></div>
+      <div style="display:flex;gap:10px;margin-top:26px"><button class="btn p" type="button" id="confirm" style="flex:1">Confirmar</button><button class="btn s" type="button" data-close>Cerrar</button></div>
+    </div>
+    <div class="done">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      <h3 style="margin:12px 0 8px">¡Así se ve!</h3>
+      <p style="color:var(--mute);margin:0 0 20px" id="sum"></p>
+      <p style="color:var(--mute);font-size:13px;margin:0 0 20px">Este es un concepto: no se hizo ninguna reserva real. ¿Quieres un sistema así para tu negocio?</p>
+      <a class="btn p" href="/#contact">Hablar con VELTIQUE</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const S = [
+    ['Corte clásico', '$12', '40 min', 'Tijera y máquina, lavado y peinado final.', '1605497788044-5a32c7078486'],
+    ['Fade + diseño', '$15', '50 min', 'Degradado a la medida con líneas de diseño.', '1599351431202-1e0f0137899a'],
+    ['Barba con navaja', '$10', '30 min', 'Perfilado, toalla caliente y aceite para barba.', '1503951914875-452162b0f3f1'],
+    ['Combo completo', '$22', '75 min', 'Corte, barba y tratamiento facial express.', '1647140655214-e4a2d914971f']
+  ];
+  const icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>';
+  let sel = 0;
+  const list = document.getElementById('list'), panel = document.getElementById('panel');
+  const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=55`;
+  const render = () => {
+    list.innerHTML = S.map((s, i) => `<button type="button" aria-pressed="${i === sel}" data-i="${i}"><span class="ic">${icon}</span><span><b>${s[0]}</b><br><small>${s[2]}</small></span><em>${s[1]}</em></button>`).join('');
+    const s = S[sel];
+    panel.innerHTML = `<div class="img" style="background-image:url('${img(s[4])}')" role="img" aria-label="${s[0]}"></div><div class="body"><h3>${s[0]}</h3><div class="meta"><span><b>${s[1]}</b>Precio</span><span><b>${s[2]}</b>Duración</span></div><p>${s[3]}</p><button class="btn p" type="button" data-book style="width:100%">Reservar este servicio</button></div>`;
+  };
+  list.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; render(); } });
+  render();
+  document.getElementById('tick').innerHTML = Array(2).fill(['Cortes', 'Fades', 'Barba', 'Navaja', 'Toalla caliente', 'Diseños'].map(x => `<span>${x} ✦</span>`).join('')).join('');
+  // booking mock
+  const modal = document.getElementById('modal'), mbox = document.getElementById('mbox');
+  const days = (() => { const n = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], out = []; const d = new Date(); for (let i = 0; out.length < 5; i++) { const x = new Date(d); x.setDate(d.getDate() + i); if (x.getDay() !== 1) out.push(`${n[x.getDay()]} ${x.getDate()}`); } return out; })();
+  const hours = ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00'];
+  const st = { s: 0, d: 0, h: 1 };
+  const chips = (el, arr, key) => { el.innerHTML = arr.map((x, i) => `<button type="button" aria-pressed="${st[key] === i}" data-k="${key}" data-v="${i}">${x}</button>`).join(''); };
+  const draw = () => { chips(cSvc, S.map(s => s[0]), 's'); chips(cDay, days, 'd'); chips(cHour, hours, 'h'); };
+  const cSvc = document.getElementById('cSvc'), cDay = document.getElementById('cDay'), cHour = document.getElementById('cHour');
+  const open = o => { modal.classList.toggle('open', o); if (o) { st.s = sel; mbox.classList.remove('ok'); draw(); } };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-book]')) { open(true); return; }
+    if (e.target.closest('[data-close]') || e.target === modal) { open(false); return; }
+    const c = e.target.closest('[data-k]'); if (c) { st[c.dataset.k] = +c.dataset.v; draw(); return; }
+    if (e.target.id === 'confirm') { document.getElementById('sum').textContent = `${S[st.s][0]} · ${days[st.d]} · ${hours[st.h]}`; mbox.classList.add('ok'); }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Café — Concepto por VELTIQUE</title>
+<meta name="description" content="Aurora Café: concepto de página web para una cafetería de especialidad, diseñado por VELTIQUE. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--esp:#1B120E;--esp2:#261A14;--latte:#F3E7D9;--mute:#CBB8A6;--car:#D99A5B;--line:rgba(243,231,217,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--esp);color:var(--latte);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+h2{font-size:clamp(36px,5vw,64px)}
+.eyebrow{font:500 14px "DM Sans",sans-serif;letter-spacing:.06em;color:var(--car);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .3s,background .3s,color .3s;cursor:pointer;border:0}
+.btn.p{background:var(--car);color:var(--esp)}.btn.p:hover{background:var(--latte);transform:translateY(-2px)}
+.btn.s{border:1.5px solid var(--line);color:var(--latte);background:rgba(27,18,14,.35);backdrop-filter:blur(8px)}.btn.s:hover{border-color:var(--latte)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--car);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.concept{position:relative;z-index:60;background:var(--car);color:var(--esp);font:500 14px "DM Sans",sans-serif;text-align:center;padding:9px 16px}
+.concept a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(27,18,14,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif}
+.brand i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6C48B,var(--car) 60%,#8A5426);box-shadow:0 0 24px rgba(217,154,91,.5)}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav ul a{padding:10px 14px;border-radius:999px;color:var(--mute);font-weight:500;transition:color .3s,background .3s}
+.nav ul a:hover{color:var(--latte);background:rgba(243,231,217,.08)}
+@media(max-width:820px){.nav ul{display:none}}
+</style>
+<div class="concept">Concepto de diseño creado por VELTIQUE · Aurora Café es un negocio ficticio · <a href="/#projects">Volver a VELTIQUE</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i aria-hidden="true"></i>Aurora Café</a>
+    <nav aria-label="Principal"><ul><li><a href="#menu">Menú</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#galeria">Galería</a></li><li><a href="#visita">Visítanos</a></li></ul></nav>
+    <a class="btn p" href="#menu" style="min-height:44px;padding:0 20px">Ver menú</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:calc(100svh - 110px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1670404161009-29548c027d06?auto=format&fit=crop&w=1800&q=60") center/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(27,18,14,.92),rgba(27,18,14,.55) 55%,rgba(27,18,14,.25)),linear-gradient(0deg,var(--esp),transparent 40%)}
+.hero .wrap{padding-block:clamp(60px,10vh,120px);width:100%}
+.hero h1{font-size:clamp(48px,8vw,108px);max-width:12ch;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--car);font-weight:400}
+.hero p{max-width:460px;color:var(--mute);font-size:clamp(17px,1.5vw,19px);margin:22px 0 32px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.steam{position:absolute;right:clamp(20px,8vw,120px);bottom:clamp(40px,12vh,140px);display:flex;gap:14px;opacity:.7}
+.steam span{width:3px;height:70px;border-radius:3px;background:linear-gradient(transparent,rgba(243,231,217,.7),transparent);animation:steam 3.2s ease-in-out infinite}
+.steam span:nth-child(2){animation-delay:.6s;height:90px}.steam span:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%{transform:translateY(20px) scaleY(.6);opacity:0}50%{opacity:1}100%{transform:translateY(-40px) scaleY(1.1) skewX(8deg);opacity:0}}
+@media(max-width:700px){.steam{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <div class="ph" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Café de especialidad · Panadería artesanal</div>
+    <h1>Café que <em>despierta</em> tus mañanas.</h1>
+    <p>Granos seleccionados, tostados cada semana y servidos con calma. Un rincón cálido para empezar el día.</p>
+    <div class="acts"><a class="btn p" href="#menu">Ver el menú</a><a class="btn s" href="#visita">Cómo llegar</a></div>
+  </div>
+  <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<style>
+.menu{padding:clamp(80px,11vw,140px) 0}
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--esp2);border:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--mute);font:700 15px "DM Sans",sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-selected=true]{background:var(--car);color:var(--esp)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:22px 0;border-bottom:1px dashed var(--line);animation:up .5s both}
+.item b{font:600 22px Fraunces,serif}
+.item span{font:700 18px "DM Sans",sans-serif;color:var(--car)}
+.item p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.note{margin-top:22px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.items{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head rv">
+      <div><div class="eyebrow">Nuestro menú</div><h2>Hecho al momento</h2></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="items" id="items" role="tabpanel"></div>
+    <p class="note">Precios y productos de ejemplo para este concepto.</p>
+  </div>
+</section>
+
+<style>
+.about{padding:clamp(80px,11vw,140px) 0;background:var(--esp2);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.about .pic{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:url("https://images.unsplash.com/photo-1598959652545-c0230cdbb01f?auto=format&fit=crop&w=1000&q=60") center/cover}
+.about .badge{position:absolute;left:20px;bottom:20px;padding:16px 20px;border-radius:18px;background:rgba(27,18,14,.6);backdrop-filter:blur(12px);border:1px solid var(--line);font:600 18px Fraunces,serif}
+.about p{color:var(--mute);margin:20px 0 0}
+.feats{display:grid;gap:14px;margin-top:32px}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.feat:hover{border-color:var(--car);transform:translateX(6px)}
+.feat svg{flex:none;width:28px;height:28px;color:var(--car)}
+.feat b{display:block;font:600 19px Fraunces,serif}
+.feat small{color:var(--mute);font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .pic{aspect-ratio:16/11}}
+</style>
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="pic rv"><div class="badge">Desde el primer sorbo</div></div>
+    <div class="rv">
+      <div class="eyebrow">Nuestra historia</div>
+      <h2>Un lugar para quedarse</h2>
+      <p>Aurora nació de una idea simple: que cada taza se prepare con el mismo cuidado con el que se cultiva el grano. Aquí se viene a trabajar, a conversar o simplemente a no tener prisa.</p>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c4 3 6 6 6 9a6 6 0 01-12 0c0-3 2-6 6-9z"/><path d="M12 8v8"/></svg><div><b>Grano de altura</b><small>Seleccionado por su aroma y dulzor natural.</small></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Tostado cada semana</b><small>Para que siempre llegue fresco a tu taza.</small></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14c0-4 4-7 8-7s8 3 8 7v3H4z"/><path d="M8 11v3M12 10v4M16 11v3"/></svg><div><b>Pan del día</b><small>Horneado cada mañana en nuestra cocina.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gallery{padding:clamp(80px,11vw,140px) 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:40px}
+.grid div{border-radius:22px;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.9)}
+.grid div:hover{transform:scale(1.03);filter:saturate(1.1)}
+.grid .tall{grid-row:span 2}.grid .wide{grid-column:span 2}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+</style>
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Galería</div><h2>Momentos Aurora</h2></div>
+    <div class="grid rv">
+      <div class="tall" style="background-image:url('https://images.unsplash.com/photo-1507915135761-41a0a222c709?auto=format&fit=crop&w=700&q=55')" role="img" aria-label="Barista sirviendo arte latte"></div>
+      <div class="wide" style="background-image:url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1000&q=55')" role="img" aria-label="Interior de la cafetería"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1625425402310-9e35cd8bb531?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Croissants de almendra"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1609590981063-d495e2914ce4?auto=format&fit=crop&w=600&q=55')" role="img" aria-label="Pan dulce sobre la mesa"></div>
+      <div class="wide" style="background-image:url('https://images.unsplash.com/photo-1757949921983-ab4c911cc3fe?auto=format&fit=crop&w=1000&q=55')" role="img" aria-label="Barista preparando café"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{padding:0 0 clamp(80px,11vw,140px)}
+.visit .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:32px;overflow:hidden;border:1px solid var(--line);background:var(--esp2)}
+.visit .info{padding:clamp(28px,4vw,56px)}
+.hours{list-style:none;padding:0;margin:26px 0;display:grid;gap:10px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.hours li span{color:var(--mute)}
+.hours li.today{color:var(--car);font-weight:700}
+.map{position:relative;min-height:360px;background:radial-gradient(circle at 50% 50%,rgba(217,154,91,.25),transparent 40%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(243,231,217,.06) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(243,231,217,.06) 38px 40px),#2C1F18}
+.pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--car);box-shadow:0 0 0 0 rgba(217,154,91,.6);animation:ping 2s infinite}
+@keyframes ping{to{box-shadow:0 0 0 26px rgba(217,154,91,0)}}
+@media(max-width:860px){.visit .card{grid-template-columns:minmax(0,1fr)}.map{min-height:240px}}
+</style>
+<section class="visit" id="visita">
+  <div class="wrap">
+    <div class="card rv">
+      <div class="info">
+        <div class="eyebrow">Visítanos</div>
+        <h2 style="font-size:clamp(32px,4vw,48px)">Te guardamos una mesa</h2>
+        <ul class="hours" id="hours"></ul>
+        <p style="color:var(--mute);margin:0 0 24px">Dirección de ejemplo · Ciudad</p>
+        <a class="btn p" href="#inicio">Reservar mesa</a>
+      </div>
+      <div class="map" role="img" aria-label="Mapa ilustrativo"><span class="pin"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+    <span>Aurora Café · concepto ficticio</span>
+    <a href="/" style="color:var(--car);font-weight:700">Diseñado por VELTIQUE →</a>
+  </div>
+</footer>
+
+<script>
+{
+  const MENU = {
+    'Café': [['Espresso', '$1.75', 'Corto, intenso y con crema dorada.'], ['Cappuccino', '$2.75', 'Espresso, leche texturizada y espuma suave.'], ['Latte de vainilla', '$3.25', 'Leche cremosa con un toque de vainilla natural.'], ['Filtrado del día', '$2.50', 'Pregunta por el origen de la semana.']],
+    'Fríos': [['Cold brew', '$3.00', 'Extraído en frío durante 18 horas.'], ['Iced latte', '$3.25', 'Espresso sobre hielo y leche fría.'], ['Frappé de caramelo', '$3.75', 'Batido con caramelo de la casa.'], ['Limonada de menta', '$2.50', 'Fresca, natural y poco dulce.']],
+    'Panadería': [['Croissant de mantequilla', '$2.00', 'Hojaldre horneado cada mañana.'], ['Croissant de almendra', '$2.75', 'Relleno de crema de almendra.'], ['Pan de banano', '$2.25', 'Con nueces y canela.'], ['Galleta de chocolate', '$1.50', 'Crujiente por fuera, suave por dentro.']]
+  };
+  let tab = 'Café';
+  const tabs = document.getElementById('tabs'), items = document.getElementById('items');
+  const render = () => {
+    tabs.innerHTML = Object.keys(MENU).map(k => `<button role="tab" aria-selected="${k === tab}" data-k="${k}">${k}</button>`).join('');
+    items.innerHTML = MENU[tab].map((x, i) => `<div class="item" style="animation-delay:${i * 60}ms"><b>${x[0]}</b><span>${x[1]}</span><p>${x[2]}</p></div>`).join('');
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { tab = b.dataset.k; render(); } });
+  render();
+  const days = [['Lunes a viernes', '7:00 – 19:00'], ['Sábado', '8:00 – 20:00'], ['Domingo', '8:00 – 14:00']];
+  const d = new Date().getDay(), idx = d === 0 ? 2 : d === 6 ? 1 : 0;
+  document.getElementById('hours').innerHTML = days.map((x, i) => `<li class="${i === idx ? 'today' : ''}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
