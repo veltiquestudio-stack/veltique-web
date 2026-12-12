@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTIQUE — Digital Design Studio</title>
+<meta name="claude:search" content="Official website for VELTIQUE, an independent digital design studio for web design, web development, landing pages and business websites. A dark, minimal multi-view site with a sticky navigation bar, a language switcher (English, Spanish, Portuguese, French), interactive service and process explorers, an about page and an AI chat assistant. Agency homepage, studio website.">
+<meta name="description" content="VELTIQUE es un estudio digital de diseño y desarrollo web: landing pages, sitios para negocios y experiencias digitales a medida. Web design and development studio.">
+<meta name="theme-color" content="#101116">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VELTIQUE">
+<meta property="og:title" content="VELTIQUE — Digital Design Studio">
+<meta property="og:description" content="We build digital experiences. Diseño y desarrollo web, landing pages y sitios para negocios.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VELTIQUE — dark studio look in every theme. Outfit for display (same as the logo), Inter for text. */
+:root{color-scheme:dark;--bg:#101116;--bg2:#171A23;--ink:#FFFFFF;--mute:#A9B5C8;--line:rgba(169,181,200,.14);--blue:#3D6BFF;--blue2:#6E8FFF;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid transparent;background:none;cursor:pointer;font:600 13px/1 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:#fff;color:var(--bg)}
+.btn.s{border-color:var(--line)}.btn.s:hover{border-color:var(--ink)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 Inter,sans-serif;color:var(--mute);padding:10px 16px;border:1px solid var(--line);border-radius:999px;margin-bottom:28px}
+.kick b{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+h2{margin:0;font:600 clamp(36px,5vw,68px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+h2 em,h1 em{font-style:normal;color:var(--blue)}
+h3{margin:0;font:500 clamp(22px,2.2vw,28px)/1.15 Outfit,sans-serif;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:clamp(16px,1.4vw,18px);max-width:560px;margin:20px 0 0}
+.view{display:none}.view.on{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.band{padding:clamp(72px,10vw,130px) 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.page-top{padding:calc(76px + clamp(56px,9vw,110px)) 0 clamp(56px,7vw,90px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="curtain boot" id="curtain" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg></div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid,.nav.open{background:rgba(16,17,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font:600 17px/1 Outfit,sans-serif;letter-spacing:.14em}
+.logo svg{width:32px;height:32px;flex:none}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 15px;font:500 14px/1 Inter,sans-serif;color:var(--mute);border-radius:999px;transition:color .3s,background .3s}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(169,181,200,.08)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font:600 13px/1 Outfit,sans-serif;letter-spacing:.1em;transition:border-color .3s}
+.lang-btn:hover,.lang.open .lang-btn{border-color:var(--blue)}
+.lang-btn svg{width:16px;height:16px}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;padding:8px;margin:0;list-style:none;background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:15px;text-align:left}
+.lang-menu button:hover{background:rgba(169,181,200,.08)}
+.lang-menu button span{font:600 12px Outfit,sans-serif;letter-spacing:.1em;color:var(--mute)}
+.lang-menu button[aria-checked=true]{color:var(--blue2)}
+.lang-menu button[aria-checked=true] span{color:var(--blue2)}
+.nav .cta{min-height:44px;padding:0 22px;border-color:var(--line)}
+.nav .cta:hover{border-color:var(--blue);background:var(--blue)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s,top .35s}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+.open .burger i:first-child{top:21px;transform:rotate(45deg)}.open .burger i:last-child{top:21px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:76px 0 0;background:var(--bg);padding:28px clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:4px;overflow-y:auto;visibility:hidden;clip-path:circle(0 at calc(100% - 46px) -38px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.open .sheet{visibility:visible;clip-path:circle(160% at calc(100% - 46px) -38px);transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s}
+.sheet::before{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,107,255,.18),transparent);pointer-events:none;animation:float 9s ease-in-out infinite}
+.sheet>*{position:relative;opacity:0;transform:translateY(26px);transition:opacity .25s,transform .25s}
+.open .sheet>*{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i,0) * .07s),transform .7s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i,0) * .07s)}
+.sheet a:not(.btn){display:flex;align-items:center;gap:16px;overflow:hidden}
+.sheet a:not(.btn)::before{content:attr(data-n);font:600 12px Outfit,sans-serif;letter-spacing:.12em;color:var(--mute);transition:color .3s}
+.sheet a:not(.btn)::after{content:"";margin-left:auto;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.open .sheet a:not(.btn){transition:opacity .6s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i,0) * .07s),transform .7s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i,0) * .07s),color .3s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.sheet a:not(.btn):hover,.sheet a:not(.btn):focus-visible,.sheet a.on{color:var(--blue2);padding-left:10px}
+.sheet a:not(.btn):hover::after,.sheet a.on::after{opacity:1;transform:none}
+.sheet a.on::before,.sheet a:not(.btn):hover::before{color:var(--blue2)}
+.sheet a:not(.btn):active{scale:.98}
+.sheet-lang button{transition:border-color .3s,background .3s,transform .3s}
+.sheet-lang button:active{transform:scale(.94)}
+.nav.open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)}
+.sheet a:not(.btn){font:500 32px/1.2 Outfit,sans-serif;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet .btn{margin-top:24px}
+.sheet-lang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.sheet-lang button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;font:600 14px Outfit,sans-serif;letter-spacing:.1em}
+.sheet-lang button[aria-checked=true]{border-color:var(--blue);background:rgba(61,107,255,.14)}
+@media(max-width:1140px){.links,.nav .cta{display:none}.burger{display:block}}
+@media(min-width:1141px){.sheet{display:none}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="VELTIQUE">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
+      VELTIQUE
+    </a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="#home" data-r="home" data-i="nav.0">Home</a></li>
+        <li><a href="#services" data-r="services" data-i="nav.1">Services</a></li>
+        <li><a href="#projects" data-r="projects" data-i="nav.2">Projects</a></li>
+        <li><a href="#pricing" data-r="pricing" data-i="navP">Pricing</a></li>
+        <li><a href="#about" data-r="about" data-i="nav.3">About</a></li>
+        <li><a href="#contact" data-r="contact" data-i="nav.4">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.6 4.2 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.7 5.4 8S6 12.5 8 14.5"/></svg>
+          <span id="langCode">EN</span>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="menu"></ul>
+      </div>
+      <a class="btn cta" href="#contact" data-i="talk">LET'S TALK</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="#home" data-i="nav.0">Home</a>
+    <a href="#services" data-i="nav.1">Services</a>
+    <a href="#projects" data-i="nav.2">Projects</a>
+    <a href="#pricing" data-i="navP">Pricing</a>
+    <a href="#about" data-i="nav.3">About</a>
+    <a href="#contact" data-i="nav.4">Contact</a>
+    <div class="sheet-lang" id="sheetLang" role="radiogroup" aria-label="Language"></div>
+    <a class="btn p" href="#contact" data-i="talk">LET'S TALK</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home" data-view="home">
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-top:76px;overflow:hidden;isolation:isolate}
+.grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);opacity:.55}
+.hero .wrap{flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-block:clamp(32px,6vh,72px)}
+.kick.live b{box-shadow:0 0 0 4px rgba(61,107,255,.2);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(61,107,255,0)}}
+h1{margin:0;font:600 clamp(40px,5.5vw,84px)/.95 Outfit,sans-serif;letter-spacing:-.035em}
+html[lang=fr] h1{font-size:clamp(34px,4.6vw,70px)}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.1s .55s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) i{animation-delay:.67s;color:transparent;-webkit-text-stroke:1.5px var(--ink);background-image:radial-gradient(circle 95px at var(--hx,-400px) var(--hy,-400px),var(--blue) 97%,transparent 100%);-webkit-background-clip:text;background-clip:text}
+h1 span:nth-child(3) i{animation-delay:.79s}
+@keyframes rise{to{transform:none}}
+.sub{max-width:520px;margin:32px 0 40px;font-size:clamp(16px,1.4vw,18px);color:var(--mute);opacity:0;animation:fade 1s 1.05s forwards}
+.acts{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1s 1.2s forwards}
+.acts .p svg{transition:transform .3s}.acts .p:hover svg{transform:translateX(4px)}
+.art{position:relative;width:100%;aspect-ratio:1;opacity:0;animation:appear 1.6s .75s forwards}
+@keyframes appear{to{opacity:1}}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s 1.05s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.strip{border-top:1px solid var(--line);overflow:hidden;padding:22px 0;opacity:0;animation:fade 1s 1.4s forwards}
+.track{display:flex;gap:56px;width:max-content;animation:slide 40s linear infinite}
+.track span{display:flex;align-items:center;gap:56px;font:400 clamp(18px,2vw,24px)/1 Outfit,sans-serif;color:var(--mute);white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;border:1.5px solid var(--blue);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.strip:hover .track{animation-play-state:paused}
+.track.js{animation:none}
+.grid2{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(110,143,255,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(110,143,255,.38) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(220px circle at var(--gx,-500px) var(--gy,-500px),#000,transparent);-webkit-mask-image:radial-gradient(220px circle at var(--gx,-500px) var(--gy,-500px),#000,transparent)}
+.glow{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.12),transparent 65%);z-index:-1;pointer-events:none;transform:translate(-999px,-999px)}
+.scrollcue{position:absolute;left:50%;bottom:92px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(169,181,200,.4);border-radius:12px;opacity:0;animation:fade 1s 1.8s forwards}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-width:900px){.scrollcue{display:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:320px;margin:0 auto}}
+</style>
+  <div class="hero">
+    <div class="grid" aria-hidden="true"></div><div class="grid2" id="grid2" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><span class="scrollcue" aria-hidden="true"></span>
+    <div class="wrap">
+      <div>
+        <div class="kick live"><b></b><span data-i="tag">Digital Design Studio</span></div>
+        <h1 id="h1">
+          <span><i data-i="h1.0">WE BUILD</i></span>
+          <span><i data-i="h1.1">DIGITAL</i></span>
+          <span><i><span style="display:inline;overflow:visible;padding:0" data-i="h1.2">EXPERIENCES</span><em>.</em></i></span>
+        </h1>
+        <p class="sub" data-i="sub">We transform ideas into meaningful digital experiences through thoughtful design and modern development.</p>
+        <div class="acts">
+          <a class="btn p" href="#projects"><span data-i="explore">EXPLORE OUR WORK</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+          <a class="btn s" href="#contact" data-i="talk">LET'S TALK</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 500 500" shape-rendering="geometricPrecision">
+          <g id="L1">
+            <rect x="40" y="40" width="420" height="420" rx="96" fill="none" stroke="rgba(169,181,200,.12)"/>
+            <rect x="40" y="40" width="420" height="420" rx="96" fill="none" stroke="rgba(169,181,200,.32)" stroke-dasharray="2 14"/>
+          </g>
+          <g id="L2">
+            <rect x="95" y="95" width="310" height="310" rx="72" fill="none" stroke="rgba(169,181,200,.18)"/>
+            <circle cx="95" cy="250" r="3" fill="#A9B5C8"/><circle cx="405" cy="250" r="3" fill="#A9B5C8"/>
+          </g>
+          <g id="L0"><circle cx="250" cy="40" r="5" fill="#3D6BFF"/><circle cx="250" cy="40" r="14" fill="rgba(61,107,255,.18)"/></g>
+          <g id="L3">
+            <rect x="140" y="140" width="220" height="220" rx="48" fill="#171A23" stroke="rgba(169,181,200,.22)"/>
+            <rect class="draw" x="140" y="140" width="220" height="220" rx="48" fill="none" stroke="#3D6BFF" stroke-width="1.5"/>
+          </g>
+          <g id="L4"><rect x="188" y="184" width="124" height="20" rx="2" fill="#A9B5C8"/></g>
+          <g id="L5"><path d="M188 224H217L250 277L283 224H312L250 322Z" fill="#FFFFFF"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="strip"><div class="track" id="track" aria-hidden="true"></div></div>
+  </div>
+
+<style>
+.intro .wrap:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.intro blockquote{margin:0;font:400 clamp(26px,3.2vw,42px)/1.2 Outfit,sans-serif;letter-spacing:-.015em}
+.intro blockquote b{font-weight:600;color:var(--blue2)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px)}
+.door{position:relative;display:flex;flex-direction:column;gap:12px;min-height:220px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transition:border-color .35s,transform .35s,background .35s}
+.door:hover{border-color:var(--blue);transform:translateY(-4px)}
+.door small{font:600 12px Outfit,sans-serif;letter-spacing:.14em;color:var(--mute)}
+.door p{margin:0;color:var(--mute);font-size:15px}
+.door .go{margin-top:auto;display:flex;align-items:center;gap:10px;font:600 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+.door .go svg{transition:transform .3s}.door:hover .go svg{transform:translateX(5px)}
+@media(max-width:900px){.intro .wrap:first-child,.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:0}}
+</style>
+  <div class="band intro">
+    <div class="wrap">
+      <blockquote id="manifesto"></blockquote>
+      <p class="lead" data-i="introP" style="margin:0"></p>
+    </div>
+    <div class="wrap"><div class="doors" id="doors"></div></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="view" id="v-services" data-view="services">
+<style>
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.svc-list{display:flex;flex-direction:column;gap:10px}
+.svc-list button{display:flex;align-items:center;gap:18px;min-height:76px;padding:0 24px;border:1px solid var(--line);border-radius:18px;background:none;cursor:pointer;text-align:left;font:500 clamp(18px,1.8vw,22px)/1.2 Outfit,sans-serif;transition:border-color .3s,background .3s}
+.svc-list button span{font:600 13px Outfit,sans-serif;letter-spacing:.1em;color:var(--mute)}
+.svc-list button:hover{border-color:rgba(169,181,200,.4)}
+.svc-list button[aria-selected=true]{border-color:var(--blue);background:rgba(61,107,255,.1)}
+.svc-list button[aria-selected=true] span{color:var(--blue2)}
+.svc-panel{position:relative;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.svc-panel .num{position:absolute;right:24px;top:6px;font:700 clamp(90px,12vw,160px)/1 Outfit,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(169,181,200,.16);pointer-events:none}
+.svc-panel p{color:var(--mute);margin:16px 0 28px;max-width:440px;font-size:17px}
+.svc-panel h4{margin:0 0 14px;font:600 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feat li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;animation:fade .45s both}
+.feat li::before{content:"";flex:none;width:8px;height:8px;border:1.5px solid var(--blue);transform:rotate(45deg)}
+.svc-panel .btn{margin-top:28px}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.who button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:15px;transition:border-color .3s,background .3s}
+.who button svg{opacity:.5;transition:opacity .3s,transform .3s}
+.who button:hover{border-color:var(--blue);background:rgba(61,107,255,.1)}
+.who button:hover svg{opacity:1;transform:translateX(3px)}
+.hint{margin:18px 0 0;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:clamp(40px,5vw,64px)}
+.steps button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px 16px;border:0;border-top:2px solid var(--line);background:none;cursor:pointer;text-align:left;transition:border-color .35s}
+.steps button span{font:600 12px Outfit,sans-serif;letter-spacing:.12em;color:var(--mute)}
+.steps button b{font:500 clamp(15px,1.5vw,19px)/1.2 Outfit,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.steps button.done{border-color:rgba(61,107,255,.45)}
+.steps button[aria-selected=true]{border-color:var(--blue)}
+.steps button[aria-selected=true] b,.steps button:hover b{color:var(--ink)}
+.step-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px;padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:24px;background:var(--bg)}
+.step-card .big{font:700 clamp(56px,7vw,96px)/1 Outfit,sans-serif;color:var(--blue)}
+.step-card p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:560px}
+.pager{display:flex;gap:10px}
+.pager button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background .3s}
+.pager button:hover{border-color:var(--blue);background:rgba(61,107,255,.12)}
+@media(max-width:900px){.svc,.step-card{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+  <div class="page-top">
+    <div class="wrap">
+      <div class="kick"><b></b><span data-i="nav.1">Services</span></div>
+      <h2 data-i="svcH"></h2>
+      <p class="lead" data-i="svcP"></p>
+      <div class="svc">
+        <div class="svc-list" id="svcList" role="tablist" aria-orientation="vertical"></div>
+        <div class="svc-panel" id="svcPanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2 data-i="whoH"></h2>
+      <p class="lead" data-i="whoP"></p>
+      <div class="who" id="who"></div>
+      <p class="hint" data-i="whoHint"></p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2 data-i="procH"></h2>
+      <p class="lead" data-i="procP"></p>
+      <div class="steps" id="steps" role="tablist"></div>
+      <div class="step-card" id="stepCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="view" id="v-projects" data-view="projects">
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);transition:border-color .35s,transform .35s}
+.card:hover{border-color:rgba(61,107,255,.6);transform:translateY(-4px)}
+.shot{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,var(--bg);border-bottom:1px solid var(--line)}
+.shot svg{width:72%}
+.card-b{padding:24px}
+.card-b small{display:inline-block;padding:6px 12px;border-radius:999px;border:1px dashed rgba(169,181,200,.4);font:600 11px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.card-b p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.honest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:20px;padding:clamp(28px,4vw,44px);border-radius:24px;background:var(--blue)}
+.honest h3{max-width:620px}
+.honest .btn{background:#fff;color:var(--bg)}.honest .btn:hover{background:var(--bg);color:#fff}
+@media(max-width:900px){.cards,.honest{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="page-top">
+    <div class="wrap">
+      <div class="kick"><b></b><span data-i="nav.2">Projects</span></div>
+      <h2 data-i="prjH"></h2>
+      <p class="lead" data-i="prjP"></p>
+      <div class="cards" id="cards"></div>
+      <div class="honest">
+        <h3 data-i="prjCta"></h3>
+        <a class="btn" href="#contact" data-i="talk">LET'S TALK</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="view" id="v-pricing" data-view="pricing">
+<style>
+.pr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.seg{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);position:relative}
+.seg button{position:relative;z-index:1;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.seg button[aria-selected=true]{color:#fff}
+.seg i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--blue);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.seg.r i{transform:translateX(100%)}
+.ex{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border:1px dashed rgba(169,181,200,.4);border-radius:999px;font-size:13px;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,56px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,36px);border:1px solid var(--line);border-radius:26px;background:var(--bg2);animation:planIn .7s cubic-bezier(.2,.8,.2,1) backwards;transition:border-color .35s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.plan:hover{border-color:rgba(169,181,200,.4);transform:translateY(-4px)}
+.plan.hot{border-color:var(--blue);background-color:#141a2e;box-shadow:0 30px 80px -40px rgba(61,107,255,.6)}
+.plan .badge{position:absolute;top:-13px;left:28px;padding:6px 14px;border-radius:999px;background:var(--blue);font:600 11px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.plan h3{font-size:24px}
+.plan .desc{margin:8px 0 22px;color:var(--mute);font-size:15px;min-height:48px}
+.price{display:flex;align-items:baseline;gap:8px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.price small{color:var(--mute);font-size:14px}
+.price b{font:600 clamp(44px,4.6vw,60px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.price b.q{font-size:clamp(30px,3vw,38px)}
+.plan ul{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.plan li{display:flex;gap:12px;font-size:15px}
+.plan li svg{flex:none;width:20px;height:20px;color:var(--blue2)}
+.plan .btn{width:100%}
+.pr-note{margin:28px 0 0;color:var(--mute);font-size:14px;max-width:720px}
+@keyframes planIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.plans{position:relative;transition:opacity .22s,transform .22s}
+.plans.out{opacity:0;transform:translateY(10px)}
+.plans::before{content:"";position:absolute;z-index:-1;left:50%;top:40%;width:70%;height:70%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(61,107,255,.16),transparent);filter:blur(20px);animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translate(-12%,0) scale(1)}50%{transform:translate(12%,-6%) scale(1.12)}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.plan.hot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,rgba(110,143,255,.25) 72%,#9DB3FF 84%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinB 4.5s linear infinite;pointer-events:none}
+@keyframes spinB{to{--a:360deg}}
+.plan:hover{box-shadow:0 30px 70px -40px rgba(61,107,255,.55)}
+.plan .badge{background:linear-gradient(110deg,var(--blue) 40%,#9DB3FF 50%,var(--blue) 60%) 0 0/250% 100%;animation:shine 3.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.plan li{animation:liIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes liIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.plan li svg path{stroke-dasharray:16;stroke-dashoffset:16;animation:ck .45s cubic-bezier(.6,0,.2,1) forwards;animation-delay:inherit}
+@keyframes ck{to{stroke-dashoffset:0}}
+.plan li svg{animation:inherit;animation-name:none}
+.price b{display:inline-block}
+.price b.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes pop{50%{transform:scale(1.08);color:var(--blue2)}}
+.plan .btn svg{transition:transform .3s}.plan .btn:hover svg{transform:translateX(5px)}
+.plan .btn{position:relative;overflow:hidden}
+.plan .btn::after,.pay .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-100%);transition:transform .7s}
+.plan .btn:hover::after,.pay .btn:hover::after{transform:translateX(100%)}
+.ex svg{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);color:var(--blue2)}}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .desc{min-height:0}}
+</style>
+  <div class="page-top">
+    <div class="wrap">
+      <div class="pr-head">
+        <div>
+          <div class="kick"><b></b><span data-i="navP">Pricing</span></div>
+          <h2 data-i="prH"></h2>
+          <p class="lead" data-i="prP"></p>
+        </div>
+        <div class="seg" id="seg" role="tablist"><i aria-hidden="true"></i></div>
+      </div>
+      <div class="plans" id="plans" role="tabpanel"></div>
+      <p class="pr-note" data-i="prNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKOUT (demo) ============ -->
+<section class="view" id="v-checkout" data-view="checkout">
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(32px,4vw,48px)}
+.co-steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none}
+.co-steps li{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute)}
+.co-steps li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:600 12px Outfit,sans-serif}
+.co-steps li.ok{color:var(--ink)}.co-steps li.ok span{background:var(--blue);border-color:var(--blue)}
+.co-steps li.now{color:var(--ink);border-color:var(--blue);animation:ringP 2.4s ease-in-out infinite}
+@keyframes ringP{50%{box-shadow:0 0 0 6px rgba(61,107,255,.14)}}
+.co-steps li{animation:liIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.co-steps li.ok span{animation:pop .5s .5s backwards}
+.co-plan li,.row{animation:liIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.pay .btn{position:relative;overflow:hidden}
+.pay .btn svg{transition:transform .3s}.pay .btn:hover svg{transform:rotate(-8deg) scale(1.1)}
+.secure svg{animation:breathe 3s ease-in-out infinite}
+.sum::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,rgba(110,143,255,.25) 72%,#9DB3FF 84%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinB 5s linear infinite;pointer-events:none}
+.co-plan{padding:clamp(24px,3vw,34px);border:1px solid var(--line);border-radius:24px;background:var(--bg2)}
+.co-plan .top-row{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.co-plan small{font:600 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.co-plan h3{margin-top:8px;font-size:clamp(26px,3vw,34px)}
+.co-plan p{color:var(--mute);margin:8px 0 22px}
+.co-plan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.co-plan li{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.co-plan li svg{flex:none;width:18px;height:18px;color:var(--blue2)}
+.link-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:13px;color:var(--mute);white-space:nowrap}
+.link-btn:hover{color:var(--ink);border-color:var(--ink)}
+.sum{position:sticky;top:100px;padding:clamp(24px,3vw,34px);border:1px solid var(--blue);border-radius:24px;background:#141a2e}
+.sum h3{font-size:22px;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.row.tot{border:0;padding-top:18px;color:var(--ink);align-items:baseline}
+.row.tot b{font:600 40px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.pay{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.pay .btn{width:100%}
+.pay .pp{background:#fff;color:var(--bg)}.pay .pp:hover{background:var(--mute)}
+.secure{display:flex;gap:10px;margin:18px 0 0;color:var(--mute);font-size:13px}
+.secure svg{flex:none;width:16px;height:16px;margin-top:2px}
+.demo{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(169,181,200,.08);font-size:13px;color:var(--mute);text-align:center}
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(8,9,12,.7);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{max-width:440px;width:100%;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--bg2);text-align:center;transform:translateY(16px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.modal.open .modal-box{transform:none}
+.modal-box svg{width:52px;height:52px;margin-bottom:16px}
+.modal-box p{color:var(--mute);margin:10px 0 18px}
+.mail-big{display:block;margin:0 0 22px;font:500 18px Outfit,sans-serif;color:var(--blue2);overflow-wrap:anywhere}
+.mail-big:hover{text-decoration:underline}
+.modal-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}.co-plan ul{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+</style>
+  <div class="page-top">
+    <div class="wrap">
+      <div class="kick"><b></b><span data-i="coK"></span></div>
+      <h2 data-i="coH"></h2>
+      <div class="co">
+        <div>
+          <ol class="co-steps" id="coSteps"></ol>
+          <div class="co-plan" id="coPlan"></div>
+        </div>
+        <aside class="sum" aria-labelledby="sumH">
+          <h3 id="sumH" data-i="coSum"></h3>
+          <div id="sumRows"></div>
+          <div class="pay" id="payBox"></div>
+          <p class="secure"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span data-i="coSecure"></span></p>
+          <p class="demo" id="payWait" data-i="coWait"></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalH">
+    <div class="modal-box">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
+      <h3 id="modalH" data-i="mH"></h3>
+      <p id="mP"></p>
+      <a class="mail-big" id="mMail" href="#"></a>
+      <div class="modal-acts">
+        <button class="btn p" type="button" id="mCopy" data-i="copy"></button>
+        <button class="btn s" type="button" id="modalOk" data-i="mOk"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about" data-view="about">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ab .lead+.lead{margin-top:16px}
+.mv{border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:10px}
+.mv-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;background:var(--bg);border-radius:16px}
+.mv-tabs button{min-height:48px;border:0;border-radius:12px;background:none;cursor:pointer;font:600 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:background .3s,color .3s}
+.mv-tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.mv-body{padding:clamp(22px,3vw,34px) clamp(18px,2.4vw,28px)}
+.mv-body p{margin:0;font:400 clamp(19px,1.9vw,24px)/1.4 Outfit,sans-serif;animation:fade .45s}
+.vals{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.vals button{min-height:56px;padding:0 24px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font:500 17px Outfit,sans-serif;transition:border-color .3s,background .3s,color .3s}
+.vals button:hover,.vals button[aria-pressed=true]{border-color:var(--blue);background:var(--blue)}
+.val-out{min-height:58px;margin:22px 0 0;color:var(--mute);font-size:17px;max-width:640px}
+.diffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,56px)}
+.diff{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--bg);display:flex;flex-direction:column;gap:14px;transition:border-color .35s}
+.diff:hover{border-color:var(--blue)}
+.diff svg{width:28px;height:28px;color:var(--blue2)}
+.diff b{font:500 18px/1.3 Outfit,sans-serif}
+.diff.wide{grid-column:span 2;background:var(--blue);border-color:var(--blue)}
+.diff.wide b{font-size:clamp(22px,2.2vw,28px)}
+.diff.wide svg{color:#fff}
+.prom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px);list-style:none;padding:0}
+.prom li{display:flex;gap:16px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:20px;font-size:16px}
+.prom li svg{flex:none;width:24px;height:24px;color:var(--blue2);margin-top:1px}
+.quotes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;font:500 clamp(22px,2.6vw,34px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
+.quotes span:nth-child(2){color:var(--mute)}
+@media(max-width:900px){.ab,.prom{grid-template-columns:minmax(0,1fr)}.diffs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.diffs{grid-template-columns:minmax(0,1fr)}.diff.wide{grid-column:auto}}
+</style>
+  <div class="page-top">
+    <div class="wrap ab">
+      <div>
+        <div class="kick"><b></b><span data-i="nav.3">About</span></div>
+        <h2 data-i="aboutH"></h2>
+        <p class="lead" data-i="aboutP"></p>
+        <p class="lead" data-i="aboutP2"></p>
+      </div>
+      <div class="mv">
+        <div class="mv-tabs" id="mvTabs" role="tablist"></div>
+        <div class="mv-body" id="mvBody" role="tabpanel"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2 data-i="valH"></h2>
+      <p class="lead" data-i="valP"></p>
+      <div class="vals" id="vals"></div>
+      <p class="val-out" id="valOut" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2 data-i="diffH"></h2>
+      <div class="diffs" id="diffs"></div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2 data-i="promH"></h2>
+      <p class="lead" data-i="promP"></p>
+      <ul class="prom" id="prom"></ul>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap quotes"><span data-i="q1"></span><span data-i="q2"></span></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" id="v-contact" data-view="contact">
+<style>
+.talk .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.talk h2{font-size:clamp(44px,6vw,84px);line-height:.95}
+.talk .lead{margin-bottom:32px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font:500 14px Inter,sans-serif;transition:border-color .3s,background .3s}
+.chips button:hover{border-color:var(--blue);background:rgba(61,107,255,.1)}
+.chat{background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;height:min(620px,74svh);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.chat-head svg{width:36px;height:36px;flex:none}
+.chat-head b{display:block;font:600 15px/1.2 Outfit,sans-serif;letter-spacing:.06em}
+.chat-head small{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:13px}
+.chat-head small i{width:7px;height:7px;border-radius:50%;background:#3DDC97}
+.chat-head .reset{margin-left:auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:13px;color:var(--mute)}
+.chat-head .reset:hover{color:var(--ink);border-color:var(--ink)}
+.log{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:84%;padding:13px 17px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;animation:fade .4s}
+.msg.ai{background:rgba(169,181,200,.08);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--blue);border-bottom-right-radius:6px;align-self:flex-end}
+.msg.wait{color:var(--mute)}
+.ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.ask input{flex:1;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+.ask input:focus{outline:none;border-color:var(--blue)}
+.ask button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.ask button:hover{background:var(--blue2)}
+.ask button:disabled{opacity:.5;cursor:default}
+.note{margin:14px 0 0;color:var(--mute);font-size:13px}
+.mailcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:36px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.mailcard small{flex-basis:100%;font:600 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.mail-link{font:500 clamp(18px,1.8vw,22px) Outfit,sans-serif;overflow-wrap:anywhere;background:linear-gradient(var(--blue2),var(--blue2)) no-repeat 0 100%/0 1px;transition:background-size .4s,color .3s}
+.mail-link:hover{color:var(--blue2);background-size:100% 1px}
+.mailcard .link-btn{margin-left:auto}
+.sr{position:absolute;left:-9999px}
+@media(max-width:900px){.talk .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="page-top talk">
+    <div class="wrap">
+      <div>
+        <div class="kick"><b></b><span data-i="nav.4">Contact</span></div>
+        <h2><span data-i="cH">Let's talk</span><em>.</em></h2>
+        <p class="lead" data-i="cP"></p>
+        <div class="chips" id="chips"></div>
+        <div class="mailcard">
+          <small data-i="mailK"></small>
+          <a class="mail-link" id="mailLink" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a>
+          <button class="link-btn" type="button" id="copyMail" data-i="copy">Copy</button>
+        </div>
+      </div>
+      <div>
+        <div class="chat">
+          <div class="chat-head">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
+            <div><b data-i="botName">VELTIQUE ASSISTANT</b><small><i></i><span data-i="online">Online</span></small></div>
+            <button class="reset" id="reset" type="button" data-i="reset">New chat</button>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <form class="ask" id="ask">
+            <label for="q" class="sr" data-i="ph">Your message</label>
+            <input id="q" autocomplete="off">
+            <button id="send" type="submit"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+          </form>
+        </div>
+        <p class="note" data-i="note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.next-link{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+.next-link small{display:block;font:600 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.next-link b{font:600 clamp(32px,5vw,64px)/1 Outfit,sans-serif;letter-spacing:-.03em;transition:color .3s}
+.next-link .circ{flex:none;width:clamp(64px,8vw,96px);height:clamp(64px,8vw,96px);border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .35s,border-color .35s}
+.next-link:hover b{color:var(--blue2)}
+.next-link:hover .circ{background:var(--blue);border-color:var(--blue)}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 28px;padding-right:96px}
+footer .wrap span+span{color:var(--ink)}
+.foot-mail{color:var(--mute);transition:color .3s}.foot-mail:hover{color:var(--blue2)}
+</style>
+<style>
+/* ---- motion & details ---- */
+.curtain{position:fixed;inset:0;z-index:100;background:var(--bg2);display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
+.curtain svg{width:64px;height:64px;opacity:0}
+.curtain.boot{transform:none;animation:cUp .8s .45s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.boot svg{opacity:1;animation:svgOut .5s .3s forwards}
+@keyframes cUp{from{transform:none}to{transform:translateY(-100%)}}
+@keyframes svgOut{to{opacity:0;transform:translateY(-16px)}}
+.curtain.go{animation:cGo 1s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.go svg{animation:svgGo 1s forwards}
+@keyframes cGo{0%{transform:translateY(100%)}42%,56%{transform:none}100%{transform:translateY(-100%)}}
+@keyframes svgGo{0%,30%{opacity:0;transform:scale(.7) rotate(-8deg)}44%,58%{opacity:1;transform:none}78%,100%{opacity:0;transform:translateY(-14px)}}
+.ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(169,181,200,.55);border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s,opacity .35s}
+.ring.on{opacity:1}.ring.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:var(--blue);background:rgba(61,107,255,.1)}
+.ring.down{width:24px;height:24px;margin:-12px 0 0 -12px}
+@media(pointer:coarse){.ring{display:none}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)!important}
+.rv.in{opacity:1;transform:none}
+.door,.card,.diff,.svc-panel,.step-card,.prom li,.plan{--mx:-999px;--my:-999px}
+.door,.card,.diff,.svc-panel,.step-card,.prom li,.plan{background-image:radial-gradient(380px circle at var(--mx) var(--my),rgba(61,107,255,.14),transparent 65%)}
+.diff.wide{background-image:radial-gradient(380px circle at var(--mx) var(--my),rgba(255,255,255,.2),transparent 65%)}
+.card{transform-style:preserve-3d;will-change:auto}
+.card .shot svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover .shot svg{transform:scale(1.05) translateY(-4px)}
+.btn:active{scale:.97}
+.svc-panel>*:not(.num){animation:fade .5s both}.svc-panel>p{animation-delay:.05s}.svc-panel>h4{animation-delay:.1s}
+.svc-panel .num{animation:numIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes numIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.svc-list button{position:relative;overflow:hidden}
+.svc-list button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);transform:scaleY(0);transition:transform .35s}
+.svc-list button[aria-selected=true]::after{transform:scaleY(1)}
+.svc-list button:hover{padding-left:30px}.svc-list button{transition:border-color .3s,background .3s,padding .35s}
+.steps button{position:relative}
+.steps button::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.steps button.done::before,.steps button[aria-selected=true]::before{transform:scaleX(1)}
+.step-card>*{animation:fade .5s both}.step-card>div:nth-child(2){animation-delay:.06s}
+.step-card .big{animation:numIn .6s cubic-bezier(.2,.8,.2,1) both}
+.val-out{animation:fade .45s both}
+.links a{position:relative}
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.top{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:40;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:rgba(23,26,35,.85);backdrop-filter:blur(8px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .35s,visibility .35s,background .3s}
+.top.show{opacity:1;visibility:visible;transform:none}.top:hover{background:var(--blue)}
+.top svg{display:block;width:100%;height:100%}
+.mega-w{display:flex;justify-content:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(16px,3vw,32px)}
+.mega{font:700 clamp(52px,14.5vw,210px)/1 Outfit,sans-serif;letter-spacing:-.03em;text-align:center;white-space:nowrap;padding:0 .04em .16em;color:transparent;-webkit-text-stroke:1px rgba(169,181,200,.22);background:linear-gradient(90deg,var(--blue),var(--blue2)) no-repeat 0 0/0% 100%;-webkit-background-clip:text;background-clip:text;transition:background-size 1.2s cubic-bezier(.7,0,.2,1)}
+.mega:hover,.mega.full{background-size:100% 100%}
+@media (prefers-reduced-motion:reduce){.curtain,.ring,.glow,.grid2{display:none}.rv{opacity:1;transform:none}}
+</style>
+<div class="wrap"><a class="next-link" id="nextLink" href="#services"><span><small data-i="nextK">Next</small><b id="nextName">Services</b></span><span class="circ"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a></div>
+<div class="wrap mega-w"><div class="mega" aria-hidden="true">VELTIQUE</div></div>
+<button class="top" id="top" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(169,181,200,.18)" stroke-width="1.5"/><circle id="topRing" cx="26" cy="26" r="24" fill="none" stroke="#3D6BFF" stroke-width="1.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 26 26)"/><path d="M26 33V19M20 25l6-6 6 6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
+<footer><div class="wrap"><span>© 2026 VELTIQUE</span><a class="foot-mail" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a><span data-i="q1">Your vision. Our creation.</span></div></footer>
+
+<script>
+{
+/* ================= CONTENT (4 languages) ================= */
+const T = {
+en: {
+  name: 'English',
+  nav: ['Home', 'Services', 'Projects', 'About', 'Contact'],
+  talk: "Let's talk", tag: 'Digital Design Studio',
+  h1: ['WE BUILD', 'DIGITAL', 'EXPERIENCES'],
+  sub: 'We transform ideas into meaningful digital experiences through thoughtful design and modern development.',
+  explore: 'Explore our work',
+  strip: ['Web Design', 'Web Development', 'Landing Pages', 'Business Websites', 'Digital Experiences'],
+  manifesto: 'A website shouldn’t just show information. It should <b>communicate an identity</b>, build trust and feel good to use.',
+  introP: 'VELTIQUE combines design, creativity and technology to turn ideas into digital experiences for businesses, entrepreneurs and brands.',
+  doors: [
+    ['services', 'What we do', 'Web design, development, landing pages and business websites.', 'See services'],
+    ['about', 'Who we are', 'An independent studio built on detail, simplicity and purpose.', 'Meet VELTIQUE'],
+    ['contact', 'Start a project', 'Tell our assistant about your idea and get answers right away.', 'Let’s talk']
+  ],
+  svcH: 'What we do', svcP: 'We specialize in creating digital experiences. Choose a service to see what it includes.',
+  inc: 'What it includes', ask: 'Ask about this service',
+  svcs: [
+    ['Web Design', 'Modern, elegant and visually engaging websites.', ['UI/UX design', 'Visual identity applied to the web', 'Content structure and organization', 'Responsive design']],
+    ['Web Development', 'We turn designs into fast, working websites.', ['Frontend development', 'HTML, CSS and JavaScript', 'React when the project needs it', 'Mobile adaptation', 'Basic optimization']],
+    ['Landing Pages', 'Pages that present an offer, product or service clearly.', ['An engaging presentation', 'Clear messages', 'Well-organized sections', 'Calls to action', 'Simple navigation']],
+    ['Business Websites', 'A professional online presence for businesses and ventures.', ['Home page', 'Business information', 'Services', 'Gallery', 'Contact information', 'Social media links']]
+  ],
+  svcAsk: 'Tell me more about your {s} service.',
+  whoH: 'Who we work with', whoP: 'People with an idea or a business who want to turn it into a professional digital experience.',
+  who: ['Small businesses', 'Entrepreneurs', 'Personal brands', 'Shops and stores', 'Independent professionals', 'Companies growing their digital presence'],
+  whoAsk: 'I’m in this group: {s}. How can VELTIQUE help me?',
+  whoHint: 'Tap the one that fits you: our assistant will tell you how we can help.',
+  procH: 'How we work', procP: 'We don’t make websites just to make websites. Every project has a purpose, and six clear steps.',
+  steps: [
+    ['Discover', 'We get to know the business, its needs and its goals.'],
+    ['Plan', 'We organize the structure and define the visual direction.'],
+    ['Design', 'We design a visual experience consistent with the brand’s identity.'],
+    ['Develop', 'We build the site and make sure it works properly.'],
+    ['Review', 'We check every detail, fix errors and test that everything works.'],
+    ['Deliver', 'We present the final result and coordinate the handover.']
+  ],
+  prev: 'Previous step', nextStep: 'Next step',
+  prjH: 'Our work', prjP: 'VELTIQUE is a new studio and our first projects are in progress. We’d rather show real work than invent it, so everything here is clearly labelled.',
+  cards: [['Landing page', 'A concept for presenting one product or service with a clear call to action.'], ['Business website', 'A concept for a local business: services, gallery, contact and social links.'], ['Digital experience', 'A concept exploring motion and interaction for a personal brand.']],
+  concept: 'Concept · in progress',
+  prjCta: 'Your project could be one of the first. Let’s build it together.',
+  aboutH: 'Who we are',
+  aboutP: 'VELTIQUE is an independent digital studio focused on web design and development.',
+  aboutP2: 'We were born with one idea: to help businesses, entrepreneurs and brands build a digital presence that is professional, modern and memorable.',
+  mvTabs: ['Mission', 'Vision'],
+  mv: ['To help businesses and entrepreneurs build a digital presence that truly reflects their identity, their goals and the value of their services, turning ideas into websites that are attractive, functional and easy to use.', 'To build a digital brand recognized for its creativity, design quality and modern web experiences, and in the long run, a studio able to work with businesses and projects internationally.'],
+  valH: 'What we stand for', valP: 'Seven values guide every decision. Tap one.',
+  vals: [['Creativity', 'Every project gets its own idea, never a recycled template.'], ['Innovation', 'We keep exploring new ways to design and build for the web.'], ['Quality', 'We only deliver work we’re proud to sign.'], ['Attention to detail', 'Spacing, motion, words: the small things make the experience.'], ['Professionalism', 'Clear communication, honest timelines and serious work.'], ['Simplicity', 'Clear sites that are easy to use, with nothing unnecessary.'], ['Constant evolution', 'We learn and improve with every project.']],
+  diffH: 'What makes us different',
+  diffs: ['Custom designs, never generic templates', 'Attention to the small details', 'Modern interfaces', 'Intuitive experiences', 'Carefully crafted animations', 'Design that adapts to every device', 'Clear communication through every project'],
+  promH: 'Our commitments', promP: 'Transparency is part of the brand. These are rules we don’t break.',
+  prom: ['We never claim clients we don’t have or invent testimonials.', 'We never invent awards or years of experience.', 'Demo projects are always labelled as concepts.', 'We don’t promise guaranteed commercial results.', 'We’re transparent about our services and capabilities.', 'We only accept projects we can build well.'],
+  q1: 'Your vision. Our creation.', q2: 'Designed with intention. Built with purpose.',
+  cH: 'Let’s talk', cP: 'Ask our assistant anything about VELTIQUE: what we do, how we work and how we can help with your website.',
+  chips: ['What services do you offer?', 'I need a landing page', 'How does a project work?', 'Who is VELTIQUE?'],
+  botName: 'VELTIQUE ASSISTANT', online: 'Online', reset: 'New chat',
+  hi: 'Hi! I’m the VELTIQUE assistant. Tell me about your project, or ask me anything about the studio.',
+  ph: 'Type your message…', typing: 'Typing…', send: 'Send message',
+  err: 'The assistant is not available right now. Please try again later.', rate: 'Too many messages right now. Please try again in a moment.',
+  note: 'Assistant demo: it answers with VELTIQUE’s official information.',
+  nextK: 'Next', menu: 'Menu'
+},
+es: {
+  name: 'Español',
+  nav: ['Inicio', 'Servicios', 'Proyectos', 'Nosotros', 'Contacto'],
+  talk: 'Hablemos', tag: 'Estudio de diseño digital',
+  h1: ['CREAMOS', 'EXPERIENCIAS', 'DIGITALES'],
+  sub: 'Transformamos ideas en experiencias digitales con sentido, a través de un diseño cuidado y un desarrollo moderno.',
+  explore: 'Ver nuestro trabajo',
+  strip: ['Diseño web', 'Desarrollo web', 'Landing pages', 'Sitios para negocios', 'Experiencias digitales'],
+  manifesto: 'Una página web no debe limitarse a mostrar información. Debe <b>comunicar una identidad</b>, transmitir confianza y ser agradable de usar.',
+  introP: 'VELTIQUE combina diseño, creatividad y tecnología para transformar ideas en experiencias digitales para negocios, emprendedores y marcas.',
+  doors: [
+    ['services', 'Qué hacemos', 'Diseño y desarrollo web, landing pages y sitios para negocios.', 'Ver servicios'],
+    ['about', 'Quiénes somos', 'Un estudio independiente basado en el detalle, la simplicidad y el propósito.', 'Conoce VELTIQUE'],
+    ['contact', 'Empieza un proyecto', 'Cuéntale tu idea a nuestro asistente y recibe respuestas al instante.', 'Hablemos']
+  ],
+  svcH: 'Qué hacemos', svcP: 'Nos especializamos en crear experiencias digitales. Elige un servicio para ver qué incluye.',
+  inc: 'Qué incluye', ask: 'Preguntar por este servicio',
+  svcs: [
+    ['Diseño web', 'Páginas web modernas, elegantes y visualmente atractivas.', ['Diseño UI/UX', 'Identidad visual aplicada a la web', 'Estructura y organización del contenido', 'Diseño responsive']],
+    ['Desarrollo web', 'Transformamos diseños en sitios web funcionales.', ['Desarrollo frontend', 'HTML, CSS y JavaScript', 'React cuando el proyecto lo requiere', 'Adaptación a dispositivos móviles', 'Optimización básica']],
+    ['Landing pages', 'Páginas que presentan una propuesta, producto o servicio con claridad.', ['Una presentación atractiva', 'Mensajes claros', 'Secciones bien organizadas', 'Llamadas a la acción', 'Navegación sencilla']],
+    ['Sitios para negocios', 'Presencia profesional en internet para negocios y emprendimientos.', ['Página de inicio', 'Información del negocio', 'Servicios', 'Galería', 'Información de contacto', 'Enlaces a redes sociales']]
+  ],
+  svcAsk: 'Cuéntame más sobre su servicio de {s}.',
+  whoH: 'Con quién trabajamos', whoP: 'Personas con una idea o un negocio que quieren convertirlo en una experiencia digital profesional.',
+  who: ['Pequeños negocios', 'Emprendedores', 'Marcas personales', 'Tiendas y comercios', 'Profesionales independientes', 'Empresas que quieren mejorar su presencia digital'],
+  whoAsk: 'Estoy en este grupo: {s}. ¿Cómo me puede ayudar VELTIQUE?',
+  whoHint: 'Toca el que te describe: nuestro asistente te dirá cómo podemos ayudarte.',
+  procH: 'Cómo trabajamos', procP: 'No hacemos páginas web por hacerlas. Cada proyecto tiene un propósito y seis pasos claros.',
+  steps: [
+    ['Descubrir', 'Conocemos el negocio, sus necesidades y sus objetivos.'],
+    ['Planificar', 'Organizamos la estructura y definimos la dirección visual.'],
+    ['Diseñar', 'Diseñamos una experiencia visual coherente con la identidad del negocio.'],
+    ['Desarrollar', 'Construimos la página y hacemos que funcione correctamente.'],
+    ['Revisar', 'Revisamos los detalles, corregimos errores y comprobamos que todo funcione.'],
+    ['Entregar', 'Presentamos el resultado final y coordinamos la entrega.']
+  ],
+  prev: 'Paso anterior', nextStep: 'Paso siguiente',
+  prjH: 'Nuestro trabajo', prjP: 'VELTIQUE es un estudio nuevo y nuestros primeros proyectos están en marcha. Preferimos mostrar trabajo real que inventarlo, por eso todo aquí está identificado.',
+  cards: [['Landing page', 'Un concepto para presentar un producto o servicio con una llamada a la acción clara.'], ['Sitio para negocio', 'Un concepto para un negocio local: servicios, galería, contacto y redes sociales.'], ['Experiencia digital', 'Un concepto que explora movimiento e interacción para una marca personal.']],
+  concept: 'Concepto · en desarrollo',
+  prjCta: 'Tu proyecto puede ser uno de los primeros. Construyámoslo juntos.',
+  aboutH: 'Quiénes somos',
+  aboutP: 'VELTIQUE es un estudio digital independiente enfocado en diseño y desarrollo web.',
+  aboutP2: 'Nacemos con una idea: ayudar a negocios, emprendedores y marcas a construir una presencia digital profesional, moderna y memorable.',
+  mvTabs: ['Misión', 'Visión'],
+  mv: ['Ayudar a negocios y emprendedores a desarrollar una presencia digital que represente correctamente su identidad, sus objetivos y el valor de sus servicios, convirtiendo ideas en sitios web atractivos, funcionales y fáciles de usar.', 'Construir una marca digital reconocida por su creatividad, su calidad de diseño y sus experiencias web modernas y, a largo plazo, un estudio capaz de trabajar con negocios y proyectos a nivel internacional.'],
+  valH: 'En qué creemos', valP: 'Siete valores guían cada decisión. Toca uno.',
+  vals: [['Creatividad', 'Cada proyecto tiene su propia idea, nunca una plantilla reciclada.'], ['Innovación', 'Exploramos constantemente nuevas formas de diseñar y construir para la web.'], ['Calidad', 'Solo entregamos trabajo que firmamos con orgullo.'], ['Atención al detalle', 'Espacios, movimiento, palabras: los pequeños detalles hacen la experiencia.'], ['Profesionalismo', 'Comunicación clara, tiempos honestos y trabajo serio.'], ['Simplicidad', 'Sitios claros y fáciles de usar, sin nada innecesario.'], ['Evolución constante', 'Aprendemos y mejoramos con cada proyecto.']],
+  diffH: 'Qué nos diferencia',
+  diffs: ['Diseños personalizados, nunca plantillas genéricas', 'Atención a los pequeños detalles', 'Interfaces modernas', 'Experiencias intuitivas', 'Animaciones cuidadas', 'Diseño adaptable a cualquier dispositivo', 'Comunicación clara durante cada proyecto'],
+  promH: 'Nuestros compromisos', promP: 'La transparencia es parte de la marca. Estas son reglas que no rompemos.',
+  prom: ['Nunca decimos tener clientes que no tenemos ni inventamos testimonios.', 'Nunca inventamos premios ni años de experiencia.', 'Los proyectos de demostración siempre se identifican como conceptos.', 'No prometemos resultados comerciales garantizados.', 'Somos transparentes sobre nuestros servicios y capacidades.', 'Solo aceptamos proyectos que podemos desarrollar correctamente.'],
+  q1: 'Tu visión. Nuestra creación.', q2: 'Diseñado con intención. Construido con propósito.',
+  cH: 'Hablemos', cP: 'Pregúntale a nuestro asistente lo que quieras sobre VELTIQUE: qué hacemos, cómo trabajamos y cómo podemos ayudarte con tu página web.',
+  chips: ['¿Qué servicios ofrecen?', 'Necesito una landing page', '¿Cómo funciona un proyecto?', '¿Quiénes son VELTIQUE?'],
+  botName: 'ASISTENTE VELTIQUE', online: 'En línea', reset: 'Nuevo chat',
+  hi: '¡Hola! Soy el asistente de VELTIQUE. Cuéntame sobre tu proyecto o pregúntame lo que quieras sobre el estudio.',
+  ph: 'Escribe tu mensaje…', typing: 'Escribiendo…', send: 'Enviar mensaje',
+  err: 'El asistente no está disponible en este momento. Inténtalo más tarde.', rate: 'Demasiados mensajes por ahora. Inténtalo de nuevo en un momento.',
+  note: 'Demo del asistente: responde con la información oficial de VELTIQUE.',
+  nextK: 'Siguiente', menu: 'Menú'
+},
+pt: {
+  name: 'Português',
+  nav: ['Início', 'Serviços', 'Projetos', 'Sobre', 'Contato'],
+  talk: 'Vamos conversar', tag: 'Estúdio de design digital',
+  h1: ['CRIAMOS', 'EXPERIÊNCIAS', 'DIGITAIS'],
+  sub: 'Transformamos ideias em experiências digitais significativas, com design cuidadoso e desenvolvimento moderno.',
+  explore: 'Ver nosso trabalho',
+  strip: ['Web design', 'Desenvolvimento web', 'Landing pages', 'Sites para negócios', 'Experiências digitais'],
+  manifesto: 'Um site não deve apenas mostrar informações. Ele deve <b>comunicar uma identidade</b>, transmitir confiança e ser agradável de usar.',
+  introP: 'A VELTIQUE une design, criatividade e tecnologia para transformar ideias em experiências digitais para negócios, empreendedores e marcas.',
+  doors: [
+    ['services', 'O que fazemos', 'Design e desenvolvimento web, landing pages e sites para negócios.', 'Ver serviços'],
+    ['about', 'Quem somos', 'Um estúdio independente baseado em detalhe, simplicidade e propósito.', 'Conheça a VELTIQUE'],
+    ['contact', 'Comece um projeto', 'Conte sua ideia ao nosso assistente e receba respostas na hora.', 'Vamos conversar']
+  ],
+  svcH: 'O que fazemos', svcP: 'Somos especialistas em criar experiências digitais. Escolha um serviço para ver o que inclui.',
+  inc: 'O que inclui', ask: 'Perguntar sobre este serviço',
+  svcs: [
+    ['Web design', 'Sites modernos, elegantes e visualmente atraentes.', ['Design UI/UX', 'Identidade visual aplicada à web', 'Estrutura e organização do conteúdo', 'Design responsivo']],
+    ['Desenvolvimento web', 'Transformamos designs em sites funcionais.', ['Desenvolvimento frontend', 'HTML, CSS e JavaScript', 'React quando o projeto exige', 'Adaptação para celulares', 'Otimização básica']],
+    ['Landing pages', 'Páginas que apresentam uma proposta, produto ou serviço com clareza.', ['Uma apresentação atraente', 'Mensagens claras', 'Seções bem organizadas', 'Chamadas para ação', 'Navegação simples']],
+    ['Sites para negócios', 'Presença profissional na internet para negócios e empreendimentos.', ['Página inicial', 'Informações do negócio', 'Serviços', 'Galeria', 'Informações de contato', 'Links para redes sociais']]
+  ],
+  svcAsk: 'Conte-me mais sobre o serviço de {s}.',
+  whoH: 'Com quem trabalhamos', whoP: 'Pessoas com uma ideia ou um negócio que querem transformá-lo em uma experiência digital profissional.',
+  who: ['Pequenos negócios', 'Empreendedores', 'Marcas pessoais', 'Lojas e comércios', 'Profissionais independentes', 'Empresas que querem melhorar sua presença digital'],
+  whoAsk: 'Estou neste grupo: {s}. Como a VELTIQUE pode me ajudar?',
+  whoHint: 'Toque no que combina com você: nosso assistente dirá como podemos ajudar.',
+  procH: 'Como trabalhamos', procP: 'Não fazemos sites só por fazer. Cada projeto tem um propósito e seis etapas claras.',
+  steps: [
+    ['Descobrir', 'Conhecemos o negócio, suas necessidades e seus objetivos.'],
+    ['Planejar', 'Organizamos a estrutura e definimos a direção visual.'],
+    ['Projetar', 'Criamos uma experiência visual coerente com a identidade do negócio.'],
+    ['Desenvolver', 'Construímos o site e garantimos que funcione corretamente.'],
+    ['Revisar', 'Revisamos os detalhes, corrigimos erros e testamos tudo.'],
+    ['Entregar', 'Apresentamos o resultado final e coordenamos a entrega.']
+  ],
+  prev: 'Etapa anterior', nextStep: 'Próxima etapa',
+  prjH: 'Nosso trabalho', prjP: 'A VELTIQUE é um estúdio novo e nossos primeiros projetos estão em andamento. Preferimos mostrar trabalho real a inventá-lo, por isso tudo aqui está identificado.',
+  cards: [['Landing page', 'Um conceito para apresentar um produto ou serviço com uma chamada para ação clara.'], ['Site para negócio', 'Um conceito para um negócio local: serviços, galeria, contato e redes sociais.'], ['Experiência digital', 'Um conceito que explora movimento e interação para uma marca pessoal.']],
+  concept: 'Conceito · em andamento',
+  prjCta: 'Seu projeto pode ser um dos primeiros. Vamos construí-lo juntos.',
+  aboutH: 'Quem somos',
+  aboutP: 'A VELTIQUE é um estúdio digital independente focado em design e desenvolvimento web.',
+  aboutP2: 'Nascemos com uma ideia: ajudar negócios, empreendedores e marcas a construir uma presença digital profissional, moderna e memorável.',
+  mvTabs: ['Missão', 'Visão'],
+  mv: ['Ajudar negócios e empreendedores a desenvolver uma presença digital que represente corretamente sua identidade, seus objetivos e o valor dos seus serviços, transformando ideias em sites atraentes, funcionais e fáceis de usar.', 'Construir uma marca digital reconhecida pela criatividade, pela qualidade de design e por experiências web modernas e, a longo prazo, um estúdio capaz de trabalhar com negócios e projetos internacionalmente.'],
+  valH: 'No que acreditamos', valP: 'Sete valores guiam cada decisão. Toque em um.',
+  vals: [['Criatividade', 'Cada projeto tem sua própria ideia, nunca um modelo reciclado.'], ['Inovação', 'Exploramos sempre novas formas de criar para a web.'], ['Qualidade', 'Só entregamos trabalho que assinamos com orgulho.'], ['Atenção aos detalhes', 'Espaços, movimento, palavras: os pequenos detalhes fazem a experiência.'], ['Profissionalismo', 'Comunicação clara, prazos honestos e trabalho sério.'], ['Simplicidade', 'Sites claros e fáceis de usar, sem nada desnecessário.'], ['Evolução constante', 'Aprendemos e melhoramos a cada projeto.']],
+  diffH: 'O que nos diferencia',
+  diffs: ['Designs personalizados, nunca modelos genéricos', 'Atenção aos pequenos detalhes', 'Interfaces modernas', 'Experiências intuitivas', 'Animações cuidadosas', 'Design adaptável a qualquer dispositivo', 'Comunicação clara em cada projeto'],
+  promH: 'Nossos compromissos', promP: 'A transparência faz parte da marca. Estas são regras que não quebramos.',
+  prom: ['Nunca dizemos ter clientes que não temos nem inventamos depoimentos.', 'Nunca inventamos prêmios nem anos de experiência.', 'Projetos de demonstração são sempre identificados como conceitos.', 'Não prometemos resultados comerciais garantidos.', 'Somos transparentes sobre nossos serviços e capacidades.', 'Só aceitamos projetos que podemos desenvolver bem.'],
+  q1: 'Sua visão. Nossa criação.', q2: 'Projetado com intenção. Construído com propósito.',
+  cH: 'Vamos conversar', cP: 'Pergunte ao nosso assistente o que quiser sobre a VELTIQUE: o que fazemos, como trabalhamos e como podemos ajudar com seu site.',
+  chips: ['Quais serviços vocês oferecem?', 'Preciso de uma landing page', 'Como funciona um projeto?', 'Quem é a VELTIQUE?'],
+  botName: 'ASSISTENTE VELTIQUE', online: 'Online', reset: 'Nova conversa',
+  hi: 'Olá! Sou o assistente da VELTIQUE. Conte sobre seu projeto ou pergunte o que quiser sobre o estúdio.',
+  ph: 'Digite sua mensagem…', typing: 'Digitando…', send: 'Enviar mensagem',
+  err: 'O assistente não está disponível no momento. Tente novamente mais tarde.', rate: 'Muitas mensagens agora. Tente novamente em instantes.',
+  note: 'Demo do assistente: responde com as informações oficiais da VELTIQUE.',
+  nextK: 'Próximo', menu: 'Menu'
+},
+fr: {
+  name: 'Français',
+  nav: ['Accueil', 'Services', 'Projets', 'À propos', 'Contact'],
+  talk: 'Parlons-en', tag: 'Studio de design digital',
+  h1: ['NOUS CRÉONS', 'DES EXPÉRIENCES', 'DIGITALES'],
+  sub: 'Nous transformons les idées en expériences digitales qui ont du sens, grâce à un design réfléchi et un développement moderne.',
+  explore: 'Voir nos travaux',
+  strip: ['Web design', 'Développement web', 'Landing pages', 'Sites pour entreprises', 'Expériences digitales'],
+  manifesto: 'Un site web ne doit pas seulement montrer des informations. Il doit <b>exprimer une identité</b>, inspirer confiance et être agréable à utiliser.',
+  introP: 'VELTIQUE associe design, créativité et technologie pour transformer les idées en expériences digitales pour les entreprises, les entrepreneurs et les marques.',
+  doors: [
+    ['services', 'Ce que nous faisons', 'Design et développement web, landing pages et sites pour entreprises.', 'Voir les services'],
+    ['about', 'Qui sommes-nous', 'Un studio indépendant fondé sur le détail, la simplicité et le sens.', 'Découvrir VELTIQUE'],
+    ['contact', 'Lancer un projet', 'Parlez de votre idée à notre assistant et obtenez des réponses immédiates.', 'Parlons-en']
+  ],
+  svcH: 'Ce que nous faisons', svcP: 'Nous sommes spécialisés dans la création d’expériences digitales. Choisissez un service pour voir ce qu’il comprend.',
+  inc: 'Ce qui est inclus', ask: 'Poser une question sur ce service',
+  svcs: [
+    ['Web design', 'Des sites modernes, élégants et visuellement attrayants.', ['Design UI/UX', 'Identité visuelle appliquée au web', 'Structure et organisation du contenu', 'Design responsive']],
+    ['Développement web', 'Nous transformons les maquettes en sites fonctionnels.', ['Développement frontend', 'HTML, CSS et JavaScript', 'React quand le projet l’exige', 'Adaptation aux mobiles', 'Optimisation de base']],
+    ['Landing pages', 'Des pages qui présentent une offre, un produit ou un service avec clarté.', ['Une présentation attrayante', 'Des messages clairs', 'Des sections bien organisées', 'Des appels à l’action', 'Une navigation simple']],
+    ['Sites pour entreprises', 'Une présence professionnelle en ligne pour les entreprises et les projets.', ['Page d’accueil', 'Informations sur l’entreprise', 'Services', 'Galerie', 'Coordonnées', 'Liens vers les réseaux sociaux']]
+  ],
+  svcAsk: 'Dites-m’en plus sur votre service « {s} ».',
+  whoH: 'Avec qui nous travaillons', whoP: 'Des personnes avec une idée ou une entreprise qui veulent la transformer en expérience digitale professionnelle.',
+  who: ['Petites entreprises', 'Entrepreneurs', 'Marques personnelles', 'Boutiques et commerces', 'Indépendants', 'Entreprises qui veulent améliorer leur présence digitale'],
+  whoAsk: 'Je fais partie de ce groupe : {s}. Comment VELTIQUE peut-il m’aider ?',
+  whoHint: 'Touchez celui qui vous correspond : notre assistant vous dira comment nous pouvons aider.',
+  procH: 'Notre méthode', procP: 'Nous ne créons pas des sites pour le plaisir. Chaque projet a un but, et six étapes claires.',
+  steps: [
+    ['Découvrir', 'Nous apprenons à connaître l’entreprise, ses besoins et ses objectifs.'],
+    ['Planifier', 'Nous organisons la structure et définissons la direction visuelle.'],
+    ['Concevoir', 'Nous concevons une expérience visuelle fidèle à l’identité de l’entreprise.'],
+    ['Développer', 'Nous construisons le site et veillons à son bon fonctionnement.'],
+    ['Vérifier', 'Nous vérifions les détails, corrigeons les erreurs et testons tout.'],
+    ['Livrer', 'Nous présentons le résultat final et organisons la livraison.']
+  ],
+  prev: 'Étape précédente', nextStep: 'Étape suivante',
+  prjH: 'Nos travaux', prjP: 'VELTIQUE est un nouveau studio et nos premiers projets sont en cours. Nous préférons montrer du vrai travail plutôt que l’inventer : tout ici est clairement identifié.',
+  cards: [['Landing page', 'Un concept pour présenter un produit ou un service avec un appel à l’action clair.'], ['Site d’entreprise', 'Un concept pour un commerce local : services, galerie, contact et réseaux sociaux.'], ['Expérience digitale', 'Un concept qui explore le mouvement et l’interaction pour une marque personnelle.']],
+  concept: 'Concept · en cours',
+  prjCta: 'Votre projet peut être l’un des premiers. Construisons-le ensemble.',
+  aboutH: 'Qui sommes-nous',
+  aboutP: 'VELTIQUE est un studio digital indépendant spécialisé dans le design et le développement web.',
+  aboutP2: 'Nous sommes nés d’une idée : aider les entreprises, les entrepreneurs et les marques à bâtir une présence digitale professionnelle, moderne et mémorable.',
+  mvTabs: ['Mission', 'Vision'],
+  mv: ['Aider les entreprises et les entrepreneurs à développer une présence digitale qui reflète fidèlement leur identité, leurs objectifs et la valeur de leurs services, en transformant les idées en sites attrayants, fonctionnels et faciles à utiliser.', 'Bâtir une marque digitale reconnue pour sa créativité, la qualité de son design et ses expériences web modernes et, à long terme, un studio capable de travailler avec des entreprises et des projets à l’international.'],
+  valH: 'Nos valeurs', valP: 'Sept valeurs guident chaque décision. Touchez-en une.',
+  vals: [['Créativité', 'Chaque projet a sa propre idée, jamais un modèle recyclé.'], ['Innovation', 'Nous explorons sans cesse de nouvelles façons de créer pour le web.'], ['Qualité', 'Nous ne livrons que du travail que nous signons avec fierté.'], ['Souci du détail', 'Espaces, mouvement, mots : les petits détails font l’expérience.'], ['Professionnalisme', 'Une communication claire, des délais honnêtes et un travail sérieux.'], ['Simplicité', 'Des sites clairs et faciles à utiliser, sans rien de superflu.'], ['Évolution constante', 'Nous apprenons et progressons à chaque projet.']],
+  diffH: 'Ce qui nous distingue',
+  diffs: ['Des designs sur mesure, jamais de modèles génériques', 'Le souci des petits détails', 'Des interfaces modernes', 'Des expériences intuitives', 'Des animations soignées', 'Un design adapté à tous les appareils', 'Une communication claire à chaque projet'],
+  promH: 'Nos engagements', promP: 'La transparence fait partie de la marque. Voici des règles que nous ne transgressons pas.',
+  prom: ['Nous ne prétendons jamais avoir des clients que nous n’avons pas et n’inventons pas de témoignages.', 'Nous n’inventons ni prix ni années d’expérience.', 'Les projets de démonstration sont toujours identifiés comme des concepts.', 'Nous ne promettons pas de résultats commerciaux garantis.', 'Nous sommes transparents sur nos services et nos capacités.', 'Nous n’acceptons que les projets que nous pouvons bien réaliser.'],
+  q1: 'Votre vision. Notre création.', q2: 'Conçu avec intention. Construit avec sens.',
+  cH: 'Parlons-en', cP: 'Posez toutes vos questions sur VELTIQUE à notre assistant : ce que nous faisons, notre méthode et comment nous pouvons vous aider avec votre site.',
+  chips: ['Quels services proposez-vous ?', 'J’ai besoin d’une landing page', 'Comment se déroule un projet ?', 'Qui est VELTIQUE ?'],
+  botName: 'ASSISTANT VELTIQUE', online: 'En ligne', reset: 'Nouvelle conversation',
+  hi: 'Bonjour ! Je suis l’assistant de VELTIQUE. Parlez-moi de votre projet ou posez-moi vos questions sur le studio.',
+  ph: 'Écrivez votre message…', typing: 'En train d’écrire…', send: 'Envoyer le message',
+  err: 'L’assistant n’est pas disponible pour le moment. Réessayez plus tard.', rate: 'Trop de messages pour le moment. Réessayez dans un instant.',
+  note: 'Démo de l’assistant : il répond avec les informations officielles de VELTIQUE.',
+  nextK: 'Suivant', menu: 'Menu'
+}
+};
+const P = {
+en: {
+  navP: 'Pricing', prH: 'Plans & pricing', prP: 'Clear plans for websites, and courses to learn how to build your own.',
+  exNote: 'Example prices · not final yet', prTabs: ['Websites', 'Courses'], from: 'from', quote: 'Custom quote', per: '/ session', once: 'one-time',
+  prNote: 'These prices are examples while VELTIQUE defines its official rates. Every website project is confirmed with a personal quote.',
+  hot: 'Best to start', quoteBtn: 'Request a quote', buyBtn: 'Buy course', planAsk: 'I’m interested in the {s} plan. What would my project need?',
+  web: [
+    ['Landing Page', 150, 'One focused page to present your offer.', ['One-page custom design', 'Responsive on every device', 'Clear calls to action', 'Contact and social links', 'Basic optimization']],
+    ['Business Website', 350, 'A complete, professional presence for your business.', ['Up to 5 sections or pages', 'Services, gallery and contact', 'Visual identity applied to the web', 'Responsive design', 'Social media links']],
+    ['Digital Experience', null, 'Custom interactions for brands that want to stand out.', ['UI/UX design from scratch', 'Custom animations and interactions', 'React when the project needs it', 'Clear communication at every step']]
+  ],
+  courses: [
+    ['Web Starter', 20, 'Learn the basics and build your first web page.', ['HTML and CSS from zero', 'Build your first landing page', 'Video lessons and exercises', 'Lifetime access']],
+    ['Responsive Pro', 39, 'Take your pages to the next level.', ['Layouts with Flexbox and Grid', 'Mobile-first design', 'Smooth CSS animations', 'Final project']],
+    ['1:1 Mentoring', 35, 'Live sessions to grow faster.', ['60-minute live session', 'Review of your own project', 'Personalized feedback', 'Questions answered live']]
+  ],
+  coK: 'Checkout', coH: 'Complete your order', coSteps: ['Plan', 'Payment', 'Access'], coYour: 'Your plan', coChange: 'Change plan',
+  coSum: 'Order summary', coSub: 'Subtotal', coTax: 'Taxes', coTaxV: 'Calculated at payment', coTot: 'Total', coCard: 'Pay with card', coPP: 'Pay with PayPal',
+  coSecure: 'When payments go live, they will be processed securely by Stripe or PayPal. Your card details never touch this site.',
+  coDemo: 'Demo checkout: payments are not active yet.', mH: 'Payments coming soon', mP: 'This is a demo. When the site launches, this button will open a secure Stripe or PayPal checkout to complete your purchase.', mOk: 'Got it'
+},
+es: {
+  navP: 'Precios', prH: 'Planes y precios', prP: 'Planes claros para páginas web y cursos para aprender a crear la tuya.',
+  exNote: 'Precios de ejemplo · aún no definitivos', prTabs: ['Páginas web', 'Cursos'], from: 'desde', quote: 'A cotizar', per: '/ sesión', once: 'pago único',
+  prNote: 'Estos precios son de ejemplo mientras VELTIQUE define sus tarifas oficiales. Cada proyecto web se confirma con una cotización personalizada.',
+  hot: 'Ideal para empezar', quoteBtn: 'Pedir cotización', buyBtn: 'Comprar curso', planAsk: 'Me interesa el plan {s}. ¿Qué necesitaría mi proyecto?',
+  web: [
+    ['Landing Page', 150, 'Una página enfocada en presentar tu propuesta.', ['Diseño personalizado de una página', 'Adaptada a cualquier dispositivo', 'Llamadas a la acción claras', 'Contacto y redes sociales', 'Optimización básica']],
+    ['Sitio para negocio', 350, 'Una presencia completa y profesional para tu negocio.', ['Hasta 5 secciones o páginas', 'Servicios, galería y contacto', 'Identidad visual aplicada a la web', 'Diseño responsive', 'Enlaces a redes sociales']],
+    ['Experiencia digital', null, 'Interacciones a medida para marcas que quieren destacar.', ['Diseño UI/UX desde cero', 'Animaciones e interacciones a medida', 'React cuando el proyecto lo requiere', 'Comunicación clara en cada paso']]
+  ],
+  courses: [
+    ['Web Starter', 20, 'Aprende lo básico y crea tu primera página web.', ['HTML y CSS desde cero', 'Crea tu primera landing page', 'Clases en video y ejercicios', 'Acceso de por vida']],
+    ['Responsive Pro', 39, 'Lleva tus páginas al siguiente nivel.', ['Layouts con Flexbox y Grid', 'Diseño mobile-first', 'Animaciones CSS fluidas', 'Proyecto final']],
+    ['Mentoría 1:1', 35, 'Sesiones en vivo para avanzar más rápido.', ['Sesión en vivo de 60 minutos', 'Revisión de tu propio proyecto', 'Feedback personalizado', 'Respuestas a tus dudas en vivo']]
+  ],
+  coK: 'Pago', coH: 'Completa tu pedido', coSteps: ['Plan', 'Pago', 'Acceso'], coYour: 'Tu plan', coChange: 'Cambiar plan',
+  coSum: 'Resumen del pedido', coSub: 'Subtotal', coTax: 'Impuestos', coTaxV: 'Se calculan al pagar', coTot: 'Total', coCard: 'Pagar con tarjeta', coPP: 'Pagar con PayPal',
+  coSecure: 'Cuando los pagos estén activos, se procesarán de forma segura con Stripe o PayPal. Los datos de tu tarjeta nunca pasan por este sitio.',
+  coDemo: 'Pago de demostración: los pagos aún no están activos.', mH: 'Pagos muy pronto', mP: 'Esto es una demo. Cuando el sitio se lance, este botón abrirá un pago seguro con Stripe o PayPal para completar tu compra.', mOk: 'Entendido'
+},
+pt: {
+  navP: 'Preços', prH: 'Planos e preços', prP: 'Planos claros para sites e cursos para aprender a criar o seu.',
+  exNote: 'Preços de exemplo · ainda não definitivos', prTabs: ['Sites', 'Cursos'], from: 'a partir de', quote: 'Sob orçamento', per: '/ sessão', once: 'pagamento único',
+  prNote: 'Estes preços são exemplos enquanto a VELTIQUE define suas tarifas oficiais. Cada projeto de site é confirmado com um orçamento personalizado.',
+  hot: 'Ideal para começar', quoteBtn: 'Pedir orçamento', buyBtn: 'Comprar curso', planAsk: 'Tenho interesse no plano {s}. Do que meu projeto precisaria?',
+  web: [
+    ['Landing Page', 150, 'Uma página focada em apresentar sua proposta.', ['Design personalizado de uma página', 'Adaptada a qualquer dispositivo', 'Chamadas para ação claras', 'Contato e redes sociais', 'Otimização básica']],
+    ['Site para negócio', 350, 'Uma presença completa e profissional para o seu negócio.', ['Até 5 seções ou páginas', 'Serviços, galeria e contato', 'Identidade visual aplicada à web', 'Design responsivo', 'Links para redes sociais']],
+    ['Experiência digital', null, 'Interações sob medida para marcas que querem se destacar.', ['Design UI/UX do zero', 'Animações e interações sob medida', 'React quando o projeto exige', 'Comunicação clara em cada etapa']]
+  ],
+  courses: [
+    ['Web Starter', 20, 'Aprenda o básico e crie sua primeira página web.', ['HTML e CSS do zero', 'Crie sua primeira landing page', 'Aulas em vídeo e exercícios', 'Acesso vitalício']],
+    ['Responsive Pro', 39, 'Leve suas páginas ao próximo nível.', ['Layouts com Flexbox e Grid', 'Design mobile-first', 'Animações CSS suaves', 'Projeto final']],
+    ['Mentoria 1:1', 35, 'Sessões ao vivo para evoluir mais rápido.', ['Sessão ao vivo de 60 minutos', 'Revisão do seu próprio projeto', 'Feedback personalizado', 'Dúvidas respondidas ao vivo']]
+  ],
+  coK: 'Pagamento', coH: 'Conclua seu pedido', coSteps: ['Plano', 'Pagamento', 'Acesso'], coYour: 'Seu plano', coChange: 'Trocar plano',
+  coSum: 'Resumo do pedido', coSub: 'Subtotal', coTax: 'Impostos', coTaxV: 'Calculados no pagamento', coTot: 'Total', coCard: 'Pagar com cartão', coPP: 'Pagar com PayPal',
+  coSecure: 'Quando os pagamentos estiverem ativos, serão processados com segurança pelo Stripe ou PayPal. Os dados do seu cartão nunca passam por este site.',
+  coDemo: 'Pagamento de demonstração: os pagamentos ainda não estão ativos.', mH: 'Pagamentos em breve', mP: 'Isto é uma demo. Quando o site for lançado, este botão abrirá um pagamento seguro com Stripe ou PayPal para concluir sua compra.', mOk: 'Entendi'
+},
+fr: {
+  navP: 'Tarifs', prH: 'Offres et tarifs', prP: 'Des offres claires pour les sites web, et des cours pour apprendre à créer le vôtre.',
+  exNote: 'Prix d’exemple · pas encore définitifs', prTabs: ['Sites web', 'Cours'], from: 'à partir de', quote: 'Sur devis', per: '/ séance', once: 'paiement unique',
+  prNote: 'Ces prix sont des exemples pendant que VELTIQUE définit ses tarifs officiels. Chaque projet de site est confirmé par un devis personnalisé.',
+  hot: 'Idéal pour débuter', quoteBtn: 'Demander un devis', buyBtn: 'Acheter le cours', planAsk: 'L’offre {s} m’intéresse. De quoi aurait besoin mon projet ?',
+  web: [
+    ['Landing Page', 150, 'Une page ciblée pour présenter votre offre.', ['Design sur mesure d’une page', 'Adaptée à tous les appareils', 'Des appels à l’action clairs', 'Contact et réseaux sociaux', 'Optimisation de base']],
+    ['Site d’entreprise', 350, 'Une présence complète et professionnelle pour votre entreprise.', ['Jusqu’à 5 sections ou pages', 'Services, galerie et contact', 'Identité visuelle appliquée au web', 'Design responsive', 'Liens vers les réseaux sociaux']],
+    ['Expérience digitale', null, 'Des interactions sur mesure pour les marques qui veulent se démarquer.', ['Design UI/UX de zéro', 'Animations et interactions sur mesure', 'React quand le projet l’exige', 'Une communication claire à chaque étape']]
+  ],
+  courses: [
+    ['Web Starter', 20, 'Apprenez les bases et créez votre première page web.', ['HTML et CSS de zéro', 'Créez votre première landing page', 'Cours vidéo et exercices', 'Accès à vie']],
+    ['Responsive Pro', 39, 'Faites passer vos pages au niveau supérieur.', ['Mises en page avec Flexbox et Grid', 'Design mobile-first', 'Animations CSS fluides', 'Projet final']],
+    ['Mentorat 1:1', 35, 'Des séances en direct pour progresser plus vite.', ['Séance en direct de 60 minutes', 'Revue de votre propre projet', 'Retours personnalisés', 'Réponses à vos questions en direct']]
+  ],
+  coK: 'Paiement', coH: 'Finalisez votre commande', coSteps: ['Offre', 'Paiement', 'Accès'], coYour: 'Votre offre', coChange: 'Changer d’offre',
+  coSum: 'Récapitulatif', coSub: 'Sous-total', coTax: 'Taxes', coTaxV: 'Calculées au paiement', coTot: 'Total', coCard: 'Payer par carte', coPP: 'Payer avec PayPal',
+  coSecure: 'Une fois activés, les paiements seront traités en toute sécurité par Stripe ou PayPal. Vos données de carte ne transitent jamais par ce site.',
+  coDemo: 'Paiement de démonstration : les paiements ne sont pas encore actifs.', mH: 'Paiements bientôt disponibles', mP: 'Ceci est une démo. Au lancement du site, ce bouton ouvrira un paiement sécurisé Stripe ou PayPal pour finaliser votre achat.', mOk: 'Compris'
+}
+};
+for (const l in P) Object.assign(T[l], P[l]);
+/* ===== CONFIG: edit these two lines when your PayPal links are ready ===== */
+const CONFIG = {
+  email: 'veltique.studio@gmail.com',
+  // PayPal payment links for: Web Starter, Responsive Pro, 1:1 Mentoring  (paste each link between the quotes)
+  paypal: ['', '', '']
+};
+const F = {
+en: { cP: 'Ask our assistant about our services, prices, courses or how we work. For anything specific, write to us.', note: 'Automatic VELTIQUE assistant. For a personal answer, write to us by email.', prNote: 'Website prices are starting prices: every project is confirmed with a personal quote before we begin.', coPP: 'Pay with PayPal or card', coSecure: 'Secure payment processed by PayPal. You can pay with your PayPal account or a debit or credit card. Your card details never touch this site.', coWait: 'Online payments are being activated. Write to us to reserve your spot.', mH: 'Online payments coming soon', mP: 'We’re activating online payments. Email us to reserve your spot in {s} and we’ll send you a secure PayPal payment link.', mOk: 'Close', copy: 'Copy email', copied: 'Copied!', mailK: 'Prefer email?', mailSub: 'I want to buy {s}', reset: 'New chat' },
+es: { cP: 'Pregúntale a nuestro asistente sobre servicios, precios, cursos o cómo trabajamos. Para algo específico, escríbenos.', note: 'Asistente automático de VELTIQUE. Para una respuesta personal, escríbenos por correo.', prNote: 'Los precios de páginas web son precios desde: cada proyecto se confirma con una cotización personalizada antes de empezar.', coPP: 'Pagar con PayPal o tarjeta', coSecure: 'Pago seguro procesado por PayPal. Puedes pagar con tu cuenta PayPal o con tarjeta de débito o crédito. Los datos de tu tarjeta nunca pasan por este sitio.', coWait: 'Estamos activando los pagos en línea. Escríbenos para reservar tu lugar.', mH: 'Pagos en línea muy pronto', mP: 'Estamos activando los pagos en línea. Escríbenos para reservar tu lugar en {s} y te enviamos un link de pago seguro de PayPal.', mOk: 'Cerrar', copy: 'Copiar correo', copied: '¡Copiado!', mailK: '¿Prefieres escribirnos?', mailSub: 'Quiero comprar {s}', reset: 'Nuevo chat' },
+pt: { cP: 'Pergunte ao nosso assistente sobre serviços, preços, cursos ou como trabalhamos. Para algo específico, escreva para nós.', note: 'Assistente automático da VELTIQUE. Para uma resposta pessoal, escreva por e-mail.', prNote: 'Os preços de sites são valores a partir de: cada projeto é confirmado com um orçamento personalizado antes de começar.', coPP: 'Pagar com PayPal ou cartão', coSecure: 'Pagamento seguro processado pelo PayPal. Você pode pagar com sua conta PayPal ou com cartão de débito ou crédito. Os dados do seu cartão nunca passam por este site.', coWait: 'Estamos ativando os pagamentos online. Escreva para reservar sua vaga.', mH: 'Pagamentos online em breve', mP: 'Estamos ativando os pagamentos online. Escreva para reservar sua vaga em {s} e enviaremos um link de pagamento seguro do PayPal.', mOk: 'Fechar', copy: 'Copiar e-mail', copied: 'Copiado!', mailK: 'Prefere escrever?', mailSub: 'Quero comprar {s}', reset: 'Nova conversa' },
+fr: { cP: 'Posez vos questions à notre assistant sur nos services, nos tarifs, nos cours ou notre méthode. Pour une demande précise, écrivez-nous.', note: 'Assistant automatique de VELTIQUE. Pour une réponse personnelle, écrivez-nous par e-mail.', prNote: 'Les prix des sites sont des prix de départ : chaque projet est confirmé par un devis personnalisé avant de commencer.', coPP: 'Payer avec PayPal ou carte', coSecure: 'Paiement sécurisé par PayPal. Vous pouvez payer avec votre compte PayPal ou une carte de débit ou de crédit. Vos données de carte ne transitent jamais par ce site.', coWait: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place.', mH: 'Paiements en ligne bientôt', mP: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place dans {s} et nous vous enverrons un lien de paiement PayPal sécurisé.', mOk: 'Fermer', copy: 'Copier l’e-mail', copied: 'Copié !', mailK: 'Vous préférez écrire ?', mailSub: 'Je veux acheter {s}', reset: 'Nouvelle conversation' }
+};
+for (const l in F) Object.assign(T[l], F[l]);
+const LANGS = ['en', 'es', 'pt', 'fr'];
+const ROUTES = ['home', 'services', 'projects', 'pricing', 'about', 'contact'];
+const VIEWS = [...ROUTES, 'checkout'];
+const navName = r => r === 'pricing' ? t().navP : t().nav[['home', 'services', 'projects', 'about', 'contact'].indexOf(r)];
+const $ = id => document.getElementById(id);
+const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+const diffIcons = [
+  '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
+  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',
+  '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+  '<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/>',
+  '<rect x="2" y="5" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1"/><path d="M6 19h6"/>',
+  '<path d="M4 5h16v10H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>'
+];
+
+let lang = 'en', svcI = 0, stepI = 0, mvI = 0, valI = -1, prTab = 1, buyI = 0;
+try { const b = +sessionStorage.getItem('vq-buy'); if (b >= 0 && b < 3) buyI = b; } catch (e) {}
+try { const s = localStorage.getItem('vq-lang'); if (LANGS.includes(s)) lang = s; else { const n = (navigator.language || 'en').slice(0, 2); if (LANGS.includes(n)) lang = n; } } catch (e) {}
+
+const get = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const t = () => T[lang];
+
+/* ================= RENDER ================= */
+function renderText() {
+  document.documentElement.lang = lang;
+  document.title = 'VELTIQUE — ' + t().tag;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = get(t(), el.dataset.i); if (typeof v === 'string') el.textContent = v; });
+  $('manifesto').innerHTML = t().manifesto;
+  $('langCode').textContent = lang.toUpperCase();
+  $('q').placeholder = t().ph;
+  $('send').setAttribute('aria-label', t().send);
+  $('burger').setAttribute('aria-label', t().menu);
+  const once = t().strip.map(s => `<span>${s}</span>`).join('');
+  $('track').innerHTML = once + once + once + once;
+  $('langMenu').innerHTML = LANGS.map(l => `<li><button role="menuitemradio" aria-checked="${l === lang}" data-l="${l}">${T[l].name}<span>${l.toUpperCase()}</span></button></li>`).join('');
+  $('sheetLang').innerHTML = LANGS.map(l => `<button role="radio" aria-checked="${l === lang}" data-l="${l}" aria-label="${T[l].name}">${l.toUpperCase()}</button>`).join('');
+  $('doors').innerHTML = t().doors.map((d, i) => `<a class="door" href="#${d[0]}"><small>0${i + 1}</small><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${d[3]} ${arrow}</span></a>`).join('');
+  $('who').innerHTML = t().who.map((w, i) => `<button type="button" data-w="${i}">${w} ${arrow}</button>`).join('');
+  $('cards').innerHTML = t().cards.map((c, i) => `<article class="card"><div class="shot">${shot(i)}</div><div class="card-b"><small>${t().concept}</small><h3>${c[0]}</h3><p>${c[1]}</p></div></article>`).join('');
+  $('diffs').innerHTML = t().diffs.map((d, i) => `<div class="diff${i === 0 ? ' wide' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
+  $('prom').innerHTML = t().prom.map(p => `<li>${check}<span>${p}</span></li>`).join('');
+  $('chips').innerHTML = t().chips.map(c => `<button type="button">${c}</button>`).join('');
+  renderSvc(); renderSteps(); renderMV(); renderVals(); renderNext(); renderPricing(); renderCheckout(); resetChatIfEmpty();
+}
+function shot(i) {
+  const b = 'fill="none" stroke="rgba(169,181,200,.35)" stroke-width="1.5"';
+  const blue = 'fill="#3D6BFF"';
+  const frame = `<rect x="2" y="2" width="236" height="156" rx="10" ${b}/><path d="M2 18h236" ${b}/><circle cx="14" cy="10" r="2.5" fill="rgba(169,181,200,.4)"/><circle cx="24" cy="10" r="2.5" fill="rgba(169,181,200,.4)"/>`;
+  const inner = [
+    `<rect x="24" y="44" width="110" height="12" rx="2" fill="#fff"/><rect x="24" y="62" width="80" height="12" rx="2" fill="#fff"/><rect x="24" y="84" width="96" height="5" rx="2" fill="rgba(169,181,200,.5)"/><rect x="24" y="112" width="58" height="18" rx="9" ${blue}/><rect x="156" y="40" width="62" height="94" rx="8" ${b}/>`,
+    `<rect x="24" y="34" width="192" height="44" rx="6" fill="rgba(169,181,200,.12)"/><rect x="36" y="50" width="70" height="10" rx="2" fill="#fff"/><rect x="24" y="90" width="58" height="46" rx="6" ${b}/><rect x="91" y="90" width="58" height="46" rx="6" ${b}/><rect x="158" y="90" width="58" height="46" rx="6" ${blue} opacity=".85"/>`,
+    `<circle cx="120" cy="88" r="44" ${b}/><circle cx="120" cy="88" r="26" ${b}/><rect x="104" y="72" width="32" height="32" rx="7" fill="#fff"/><circle cx="164" cy="88" r="4" ${blue}/><path d="M30 140h40M170 140h40" ${b}/>`
+  ][i];
+  return `<svg viewBox="0 0 240 160" aria-hidden="true">${frame}${inner}</svg>`;
+}
+function renderSvc() {
+  const s = t().svcs;
+  $('svcList').innerHTML = s.map((x, i) => `<button role="tab" id="st${i}" aria-selected="${i === svcI}" aria-controls="svcPanel" tabindex="${i === svcI ? 0 : -1}" data-s="${i}"><span>0${i + 1}</span>${x[0]}</button>`).join('');
+  const x = s[svcI];
+  $('svcPanel').setAttribute('aria-labelledby', 'st' + svcI);
+  $('svcPanel').innerHTML = `<span class="num" aria-hidden="true">0${svcI + 1}</span><h3>${x[0]}</h3><p>${x[1]}</p><h4>${t().inc}</h4><ul class="feat">${x[2].map((f, k) => `<li style="animation-delay:${k * 60}ms">${f}</li>`).join('')}</ul><button class="btn s" type="button" id="svcAsk">${t().ask} ${arrow}</button>`;
+}
+function renderSteps() {
+  const s = t().steps;
+  $('steps').innerHTML = s.map((x, i) => `<button role="tab" aria-selected="${i === stepI}" class="${i < stepI ? 'done' : ''}" data-p="${i}"><span>0${i + 1}</span><b>${x[0]}</b></button>`).join('');
+  $('stepCard').innerHTML = `<div class="big">0${stepI + 1}</div><div><h3>${s[stepI][0]}</h3><p>${s[stepI][1]}</p></div><div class="pager"><button type="button" data-m="-1" aria-label="${t().prev}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button><button type="button" data-m="1" aria-label="${t().nextStep}">${arrow}</button></div>`;
+}
+function renderMV() {
+  $('mvTabs').innerHTML = t().mvTabs.map((m, i) => `<button role="tab" aria-selected="${i === mvI}" data-v="${i}">${m}</button>`).join('');
+  $('mvBody').innerHTML = `<p>${t().mv[mvI]}</p>`;
+}
+function renderVals() {
+  $('vals').innerHTML = t().vals.map((v, i) => `<button type="button" aria-pressed="${i === valI}" data-a="${i}">${v[0]}</button>`).join('');
+  $('valOut').textContent = valI >= 0 ? t().vals[valI][1] : '';
+}
+function renderNext() {
+  const r = currentRoute(); const n = r === 'checkout' ? 'pricing' : ROUTES[(ROUTES.indexOf(r) + 1) % ROUTES.length];
+  $('nextLink').href = '#' + n; $('nextName').textContent = navName(n);
+}
+const ok = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5"/></svg>';
+function renderPricing() {
+  $('seg').innerHTML = '<i aria-hidden="true"></i>' + t().prTabs.map((x, i) => `<button role="tab" aria-selected="${i === prTab}" data-tab="${i}">${x}</button>`).join('');
+  $('seg').classList.toggle('r', prTab === 1);
+  const list = prTab === 0 ? t().web : t().courses;
+  $('plans').innerHTML = list.map((p, i) => {
+    const hot = prTab === 1 && i === 0;
+    const price = p[1] == null ? `<b class="q">${t().quote}</b>` : `${prTab === 0 ? `<small>${t().from}</small>` : ''}<b data-count="${p[1]}">$${p[1]}</b><small>${prTab === 1 && i === 2 ? t().per : prTab === 1 ? t().once : 'USD'}</small>`;
+    const btn = prTab === 0 ? `<button class="btn ${i === 1 ? 'p' : 's'}" type="button" data-quote="${i}">${t().quoteBtn}</button>` : `<button class="btn ${hot ? 'p' : 's'}" type="button" data-buy="${i}">${t().buyBtn} ${arrow}</button>`;
+    return `<article class="plan${hot || (prTab === 0 && i === 1) ? ' hot' : ''}" style="animation-delay:${i * 110}ms">${hot ? `<span class="badge">${t().hot}</span>` : ''}<h3>${p[0]}</h3><p class="desc">${p[2]}</p><div class="price">${price}</div><ul>${p[3].map((f, k) => `<li style="animation-delay:${i * 110 + 350 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>${btn}</article>`;
+  }).join('');
+  if (!still) $('plans').querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, t0 = performance.now();
+    const step = now => { const k = Math.min((now - t0) / 900, 1); el.textContent = '$' + Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); else el.classList.add('pop'); };
+    requestAnimationFrame(step);
+  });
+}
+const payIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
+function renderCheckout() {
+  const c = t().courses[buyI];
+  const link = (CONFIG.paypal[buyI] || '').trim();
+  const live = /^https:\/\//.test(link);
+  $('payBox').innerHTML = live
+    ? `<a class="btn p" href="${link.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${payIcon}<span>${t().coPP}</span></a>`
+    : `<button class="btn p" type="button" data-pay="1">${payIcon}<span>${t().coPP}</span></button>`;
+  $('payWait').hidden = live;
+  $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li style="animation-delay:${200 + i * 90}ms" class="${i === 0 ? 'ok' : i === 1 ? 'now' : ''}"><span>${i === 0 ? '✓' : i + 1}</span>${x}</li>`).join('');
+  $('coPlan').innerHTML = `<div class="top-row"><div><small>${t().coYour} · ${t().prTabs[1]}</small><h3>${c[0]}</h3></div><a class="link-btn" href="#pricing" style="display:inline-flex;align-items:center">${t().coChange}</a></div><p>${c[2]}</p><ul>${c[3].map((f, k) => `<li style="animation-delay:${400 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>`;
+  $('sumRows').innerHTML = `<div class="row" style="animation-delay:300ms"><span>${c[0]}</span><span>$${c[1]}.00</span></div><div class="row" style="animation-delay:380ms"><span>${t().coSub}</span><span>$${c[1]}.00</span></div><div class="row tot" style="animation-delay:560ms"><span>${t().coTot}</span><b><span id="totN">$${c[1]}.00</span> <small style="font:500 14px Inter,sans-serif;color:var(--mute)">USD</small></b></div>`;
+}
+
+/* ================= EVENTS ================= */
+const setLang = l => { if (!T[l]) return; lang = l; try { localStorage.setItem('vq-lang', l); } catch (e) {} renderText(); closeLang(); armReveal(); };
+const langBox = $('lang');
+const closeLang = () => { langBox.classList.remove('open'); $('langBtn').setAttribute('aria-expanded', 'false'); };
+$('langBtn').addEventListener('click', e => { e.stopPropagation(); const o = langBox.classList.toggle('open'); $('langBtn').setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => {
+  const lb = e.target.closest('[data-l]'); if (lb) { setLang(lb.dataset.l); return; }
+  if (!e.target.closest('#lang')) closeLang();
+  const sb = e.target.closest('[data-s]'); if (sb) { svcI = +sb.dataset.s; renderSvc(); return; }
+  const pb = e.target.closest('[data-p]'); if (pb) { stepI = +pb.dataset.p; renderSteps(); return; }
+  const mb = e.target.closest('[data-m]'); if (mb) { stepI = (stepI + +mb.dataset.m + 6) % 6; renderSteps(); return; }
+  const vb = e.target.closest('[data-v]'); if (vb) { mvI = +vb.dataset.v; renderMV(); return; }
+  const ab = e.target.closest('[data-a]'); if (ab) { valI = +ab.dataset.a === valI ? -1 : +ab.dataset.a; renderVals(); return; }
+  const wb = e.target.closest('[data-w]'); if (wb) { goAsk(t().whoAsk.replace('{s}', t().who[+wb.dataset.w])); return; }
+  if (e.target.closest('#svcAsk')) { goAsk(t().svcAsk.replace('{s}', t().svcs[svcI][0])); return; }
+  const cb = e.target.closest('#chips button'); if (cb) { ask(cb.textContent); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { const n = +tb.dataset.tab; if (n === prTab) return; prTab = n; if (still) { renderPricing(); return; } $('seg').classList.toggle('r', n === 1); $('seg').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === n)); $('plans').classList.add('out'); setTimeout(() => { renderPricing(); $('plans').classList.remove('out'); }, 230); return; }
+  const qb = e.target.closest('[data-quote]'); if (qb) { goAsk(t().planAsk.replace('{s}', t().web[+qb.dataset.quote][0])); return; }
+  const bb = e.target.closest('[data-buy]'); if (bb) { buyI = +bb.dataset.buy; try { sessionStorage.setItem('vq-buy', buyI); } catch (er) {} renderCheckout(); location.hash = 'checkout'; return; }
+  if (e.target.closest('[data-pay]')) { openModal(true); return; }
+  if (e.target.id === 'mCopy' || e.target.id === 'copyMail') { copyMail(e.target); return; }
+  if (e.target.id === 'modalOk' || e.target.id === 'modal') { openModal(false); return; }
+});
+$('svcList').addEventListener('keydown', e => {
+  if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+  e.preventDefault(); svcI = (svcI + (e.key === 'ArrowDown' ? 1 : 3)) % 4; renderSvc(); $('st' + svcI).focus();
+});
+const openModal = o => {
+  if (o) {
+    const name = t().courses[buyI][0];
+    $('mP').textContent = t().mP.replace('{s}', name);
+    $('mMail').textContent = CONFIG.email;
+    $('mMail').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(t().mailSub.replace('{s}', name));
+  }
+  $('modal').classList.toggle('open', o); if (o) $('mCopy').focus();
+};
+function copyMail(btn) {
+  const done = () => { const old = t().copy; btn.textContent = t().copied; setTimeout(() => { btn.textContent = old; }, 1600); };
+  try { navigator.clipboard.writeText(CONFIG.email).then(done, () => {}); } catch (er) {}
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLang(); setMenu(false); openModal(false); } });
+
+/* nav + menu */
+const nav = $('nav'), burger = $('burger');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true });
+const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+/* ================= ROUTER (one site, separate views) ================= */
+function currentRoute() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; }
+function route() {
+  const r = currentRoute();
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.dataset.view === r));
+  document.querySelectorAll('#sheet a:not(.btn)').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + r));
+  document.querySelectorAll('.links a').forEach(a => { a.classList.toggle('on', a.dataset.r === r); if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  renderNext(); setMenu(false);
+  scrollTo({ top: 0, behavior: 'instant' }); onScroll();
+  armReveal();
+  if (r === 'pricing') renderPricing();
+  if (r === 'checkout') {
+    renderCheckout();
+    const el = $('totN'), end = t().courses[buyI][1];
+    if (el && !still) { const t0 = performance.now() + 500; const st = now => { const k = Math.max(0, Math.min((now - t0) / 900, 1)); el.textContent = '$' + (end * (1 - (1 - k) ** 3)).toFixed(2); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
+  }
+}
+const curtain = $('curtain');
+let swapT = 0;
+addEventListener('hashchange', () => {
+  if (still) { route(); return; }
+  curtain.classList.remove('boot', 'go'); void curtain.offsetWidth; curtain.classList.add('go');
+  clearTimeout(swapT); swapT = setTimeout(route, 440);
+});
+
+/* ================= HERO SYMBOL (crisp vector motion) ================= */
+const parts = [
+  { el: $('L1'), d: 6, spin: -4 }, { el: $('L2'), d: 12, spin: 6 }, { el: $('L0'), d: 0, spin: 360 / 14 },
+  { el: $('L3'), d: 20 }, { el: $('L4'), d: 34, bob: 0 }, { el: $('L5'), d: 46, bob: Math.PI }
+];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx = 0, ty = 0, mx = 0, my = 0;
+if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+const frame = now => {
+  if (currentRoute() === 'home') {
+    const s = now / 1000; mx += (tx - mx) * .06; my += (ty - my) * .06;
+    for (const p of parts) {
+      const dx = (mx * p.d).toFixed(2);
+      const dy = (my * p.d + (p.bob === undefined ? 0 : Math.sin(s * Math.PI / 3 + p.bob) * 6)).toFixed(2);
+      const rot = p.spin ? ` rotate(${(s * p.spin % 360).toFixed(3)} 250 250)` : '';
+      p.el.setAttribute('transform', `translate(${dx} ${dy})${rot}`);
+    }
+  }
+  requestAnimationFrame(frame);
+};
+if (!still) requestAnimationFrame(frame);
+
+/* ================= ASSISTANT ================= */
+
+
+const log = $('log'), form = $('ask'), input = $('q'), sendBtn = $('send');
+let history = [], busy = false;
+const bubble = (text, who) => { const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+function resetChatIfEmpty() { if (!history.length && !busy) { log.innerHTML = ''; bubble(t().hi, 'ai'); } }
+$('reset').addEventListener('click', () => { if (busy) return; history = []; resetChatIfEmpty(); input.focus(); });
+
+/* ---- free automatic assistant: answers from VELTIQUE's official info, no API needed ---- */
+const M = CONFIG.email;
+const BOT = {
+  es: {
+    greet: '¡Hola! Soy el asistente de VELTIQUE. Puedo contarte sobre nuestros servicios, precios, cursos o cómo trabajamos. ¿Qué te gustaría saber?',
+    services: 'Hacemos cuatro cosas: diseño web, desarrollo web, landing pages y sitios para negocios. Todo es personalizado, sin plantillas genéricas. ¿Tienes un proyecto en mente?',
+    landing: 'Una landing page presenta una propuesta, producto o servicio con claridad: presentación atractiva, mensajes claros y llamadas a la acción. Nuestro plan Landing Page empieza desde $150. Cuéntanos tu idea en ' + M + ' y te enviamos una cotización.',
+    business: 'El sitio para negocio incluye inicio, información del negocio, servicios, galería, contacto y redes sociales, hasta 5 secciones o páginas. Empieza desde $350 y cada proyecto se confirma con una cotización personalizada.',
+    design: 'En diseño cuidamos UI/UX, la identidad visual aplicada a la web, la organización del contenido y el diseño responsive. En desarrollo usamos HTML, CSS y JavaScript, y React cuando el proyecto lo requiere.',
+    price: 'Nuestros precios: Landing Page desde $150, Sitio para negocio desde $350 y Experiencia digital a cotizar. Cursos: Web Starter $20, Responsive Pro $39 y Mentoría 1:1 $35 por sesión. Los encuentras en la sección Precios.',
+    courses: 'Tenemos tres opciones para aprender: Web Starter ($20, HTML y CSS desde cero y tu primera landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first y animaciones) y Mentoría 1:1 ($35 por sesión de 60 minutos).',
+    process: 'Trabajamos en seis pasos: descubrir, planificar, diseñar, desarrollar, revisar y entregar. Te mantenemos al tanto con comunicación clara en cada etapa.',
+    time: 'El tiempo depende del tamaño del proyecto, así que lo confirmamos contigo de forma personal. Escríbenos a ' + M + ' con tu idea y te damos fechas claras.',
+    contact: 'Puedes escribirnos a ' + M + '. Cuéntanos qué necesitas y te respondemos personalmente.',
+    who: 'VELTIQUE es un estudio digital independiente enfocado en diseño y desarrollo web. Ayudamos a negocios, emprendedores y marcas a tener una presencia digital profesional, moderna y memorable.',
+    projects: 'Somos un estudio nuevo y nuestros primeros proyectos están en marcha. Preferimos mostrar trabajo real a inventarlo, por eso lo que ves en Proyectos son conceptos. ¡Tu proyecto puede ser uno de los primeros!',
+    pay: 'Los pagos se hacen con PayPal: puedes pagar con tu cuenta o con tarjeta. Si el pago en línea aún no está activo, escríbenos a ' + M + ' y te enviamos el link de pago.',
+    thanks: '¡Con gusto! Si quieres avanzar con tu proyecto, escríbenos a ' + M + '.',
+    fallback: 'Buena pregunta. Para darte una respuesta exacta, escríbenos a ' + M + ' y te respondemos personalmente. También puedo contarte sobre servicios, precios, cursos o cómo trabajamos.'
+  },
+  en: {
+    greet: 'Hi! I’m the VELTIQUE assistant. I can tell you about our services, prices, courses or how we work. What would you like to know?',
+    services: 'We do four things: web design, web development, landing pages and business websites. Everything is custom, never a generic template. Do you have a project in mind?',
+    landing: 'A landing page presents an offer, product or service clearly: an engaging presentation, clear messages and calls to action. Our Landing Page plan starts at $150. Tell us your idea at ' + M + ' and we’ll send you a quote.',
+    business: 'The business website includes a home page, business information, services, gallery, contact and social links, up to 5 sections or pages. It starts at $350 and every project is confirmed with a personal quote.',
+    design: 'In design we take care of UI/UX, visual identity applied to the web, content structure and responsive design. In development we use HTML, CSS and JavaScript, and React when the project needs it.',
+    price: 'Our prices: Landing Page from $150, Business Website from $350 and Digital Experience by custom quote. Courses: Web Starter $20, Responsive Pro $39 and 1:1 Mentoring $35 per session. You’ll find them in the Pricing section.',
+    courses: 'We have three ways to learn: Web Starter ($20, HTML and CSS from zero and your first landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first and animations) and 1:1 Mentoring ($35 per 60-minute session).',
+    process: 'We work in six steps: discover, plan, design, develop, review and deliver, with clear communication at every stage.',
+    time: 'Timing depends on the size of the project, so we confirm it with you personally. Email us at ' + M + ' with your idea and we’ll give you clear dates.',
+    contact: 'You can write to us at ' + M + '. Tell us what you need and we’ll reply personally.',
+    who: 'VELTIQUE is an independent digital studio focused on web design and development. We help businesses, entrepreneurs and brands build a professional, modern and memorable digital presence.',
+    projects: 'We’re a new studio and our first projects are in progress. We’d rather show real work than invent it, so what you see in Projects are concepts. Your project could be one of the first!',
+    pay: 'Payments are made with PayPal: you can pay with your account or a card. If online payment isn’t active yet, email us at ' + M + ' and we’ll send you the payment link.',
+    thanks: 'You’re welcome! If you want to move forward with your project, write to us at ' + M + '.',
+    fallback: 'Good question. For an exact answer, write to us at ' + M + ' and we’ll reply personally. I can also tell you about services, prices, courses or how we work.'
+  },
+  pt: {
+    greet: 'Olá! Sou o assistente da VELTIQUE. Posso falar sobre nossos serviços, preços, cursos ou como trabalhamos. O que você gostaria de saber?',
+    services: 'Fazemos quatro coisas: web design, desenvolvimento web, landing pages e sites para negócios. Tudo é personalizado, sem modelos genéricos. Você tem um projeto em mente?',
+    landing: 'Uma landing page apresenta uma proposta, produto ou serviço com clareza: apresentação atraente, mensagens claras e chamadas para ação. Nosso plano Landing Page começa em $150. Conte sua ideia em ' + M + ' e enviaremos um orçamento.',
+    business: 'O site para negócio inclui página inicial, informações do negócio, serviços, galeria, contato e redes sociais, até 5 seções ou páginas. Começa em $350 e cada projeto é confirmado com um orçamento personalizado.',
+    design: 'No design cuidamos de UI/UX, identidade visual aplicada à web, organização do conteúdo e design responsivo. No desenvolvimento usamos HTML, CSS e JavaScript, e React quando o projeto exige.',
+    price: 'Nossos preços: Landing Page a partir de $150, Site para negócio a partir de $350 e Experiência digital sob orçamento. Cursos: Web Starter $20, Responsive Pro $39 e Mentoria 1:1 $35 por sessão. Veja na seção Preços.',
+    courses: 'Temos três opções para aprender: Web Starter ($20, HTML e CSS do zero e sua primeira landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first e animações) e Mentoria 1:1 ($35 por sessão de 60 minutos).',
+    process: 'Trabalhamos em seis etapas: descobrir, planejar, projetar, desenvolver, revisar e entregar, com comunicação clara em cada fase.',
+    time: 'O prazo depende do tamanho do projeto, então confirmamos com você pessoalmente. Escreva para ' + M + ' com sua ideia e daremos datas claras.',
+    contact: 'Você pode escrever para ' + M + '. Conte o que precisa e responderemos pessoalmente.',
+    who: 'A VELTIQUE é um estúdio digital independente focado em design e desenvolvimento web. Ajudamos negócios, empreendedores e marcas a ter uma presença digital profissional, moderna e memorável.',
+    projects: 'Somos um estúdio novo e nossos primeiros projetos estão em andamento. Preferimos mostrar trabalho real a inventá-lo, por isso o que você vê em Projetos são conceitos. Seu projeto pode ser um dos primeiros!',
+    pay: 'Os pagamentos são feitos pelo PayPal: você pode pagar com sua conta ou com cartão. Se o pagamento online ainda não estiver ativo, escreva para ' + M + ' e enviaremos o link de pagamento.',
+    thanks: 'Por nada! Se quiser avançar com seu projeto, escreva para ' + M + '.',
+    fallback: 'Boa pergunta. Para uma resposta exata, escreva para ' + M + ' e responderemos pessoalmente. Também posso falar sobre serviços, preços, cursos ou como trabalhamos.'
+  },
+  fr: {
+    greet: 'Bonjour ! Je suis l’assistant de VELTIQUE. Je peux vous parler de nos services, de nos tarifs, de nos cours ou de notre méthode. Que souhaitez-vous savoir ?',
+    services: 'Nous faisons quatre choses : web design, développement web, landing pages et sites pour entreprises. Tout est sur mesure, jamais de modèle générique. Vous avez un projet en tête ?',
+    landing: 'Une landing page présente une offre, un produit ou un service avec clarté : une présentation attrayante, des messages clairs et des appels à l’action. Notre offre Landing Page commence à $150. Parlez-nous de votre idée à ' + M + ' et nous vous enverrons un devis.',
+    business: 'Le site d’entreprise comprend l’accueil, les informations sur l’entreprise, les services, une galerie, le contact et les réseaux sociaux, jusqu’à 5 sections ou pages. Il commence à $350 et chaque projet est confirmé par un devis personnalisé.',
+    design: 'En design, nous soignons l’UI/UX, l’identité visuelle appliquée au web, l’organisation du contenu et le responsive. En développement, nous utilisons HTML, CSS et JavaScript, et React quand le projet l’exige.',
+    price: 'Nos tarifs : Landing Page à partir de $150, Site d’entreprise à partir de $350 et Expérience digitale sur devis. Cours : Web Starter $20, Responsive Pro $39 et Mentorat 1:1 $35 la séance. Retrouvez-les dans la section Tarifs.',
+    courses: 'Nous proposons trois façons d’apprendre : Web Starter ($20, HTML et CSS de zéro et votre première landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first et animations) et Mentorat 1:1 ($35 la séance de 60 minutes).',
+    process: 'Nous travaillons en six étapes : découvrir, planifier, concevoir, développer, vérifier et livrer, avec une communication claire à chaque étape.',
+    time: 'Le délai dépend de la taille du projet, nous le confirmons donc avec vous personnellement. Écrivez-nous à ' + M + ' avec votre idée et nous vous donnerons des dates claires.',
+    contact: 'Vous pouvez nous écrire à ' + M + '. Dites-nous ce dont vous avez besoin et nous vous répondrons personnellement.',
+    who: 'VELTIQUE est un studio digital indépendant spécialisé dans le design et le développement web. Nous aidons les entreprises, les entrepreneurs et les marques à bâtir une présence digitale professionnelle, moderne et mémorable.',
+    projects: 'Nous sommes un nouveau studio et nos premiers projets sont en cours. Nous préférons montrer du vrai travail plutôt que l’inventer : ce que vous voyez dans Projets, ce sont des concepts. Votre projet peut être l’un des premiers !',
+    pay: 'Les paiements se font avec PayPal : avec votre compte ou par carte. Si le paiement en ligne n’est pas encore actif, écrivez-nous à ' + M + ' et nous vous enverrons le lien de paiement.',
+    thanks: 'Avec plaisir ! Si vous souhaitez avancer sur votre projet, écrivez-nous à ' + M + '.',
+    fallback: 'Bonne question. Pour une réponse précise, écrivez-nous à ' + M + ' et nous vous répondrons personnellement. Je peux aussi vous parler de nos services, tarifs, cours ou méthode.'
+  }
+};
+const INTENTS = [
+  ['landing', 5, ['landing']],
+  ['courses', 2.5, ['curso', 'course', 'aprender', 'learn', 'aprende', 'cours', 'apprendre', 'clase', 'class', 'mentor', 'ensenan', 'teach', 'aula', 'formation']],
+  ['pay', 2.2, ['pago', 'pagar', 'paypal', 'tarjeta', 'card', 'payment', 'pagamento', 'cartao', 'paiement', 'carte', 'comprar', 'buy', 'acheter', 'compra']],
+  ['price', 2, ['precio', 'cuesta', 'costo', 'cost', 'price', 'pricing', 'cobran', 'cobras', 'preco', 'custa', 'prix', 'tarif', 'coute', 'vale', 'how much', 'rate', 'cotiza', 'quote', 'orcamento', 'devis']],
+  ['time', 2.4, ['tiempo', 'tarda', 'demora', 'timeline', 'delivery', 'entrega', 'dias', 'semanas', 'how long', 'cuando', 'prazo', 'delai', 'quand', 'weeks', 'days']],
+  ['contact', 2, ['contacto', 'contact', 'email', 'correo', 'mail', 'whatsapp', 'telefono', 'phone', 'escribir', 'contato', 'joindre', 'llamar', 'call']],
+  ['process', 2, ['proceso', 'process', 'funciona', 'pasos', 'steps', 'how do you work', 'como trabajan', 'metodo', 'method', 'processo', 'etapas', 'etapes', 'methode', 'how does']],
+  ['projects', 1.6, ['proyecto', 'project', 'portfolio', 'portafolio', 'cliente', 'client', 'trabajos', 'your work', 'ejemplo', 'example', 'projeto', 'projet', 'exemple', 'experiencia', 'experience']],
+  ['who', 1.6, ['quien', 'quienes', 'who', 'about', 'sobre ustedes', 'nosotros', 'quem', 'qui etes', 'qui est', 'que es veltique', 'what is veltique', 'mision', 'mission', 'vision']],
+  ['business', 1.2, ['negocio', 'business', 'empresa', 'company', 'entreprise', 'tienda', 'store', 'shop', 'loja', 'boutique', 'pagina web', 'sitio web', 'website', 'site']],
+  ['design', 1.2, ['diseno', 'design', 'desarrollo', 'development', 'develop', 'desenvolvimento', 'developpement', 'react', 'html', 'css', 'ui', 'ux', 'responsive', 'movil', 'mobile']],
+  ['services', 1, ['servicio', 'service', 'servico', 'ofrecen', 'ofrece', 'offer', 'hacen', 'what do you do', 'faites', 'propose', 'fazem', 'oferecem']],
+  ['thanks', 1, ['gracias', 'thanks', 'thank', 'obrigad', 'merci', 'genial', 'perfecto', 'excelente', 'great']],
+  ['greet', 0.6, ['hola', 'hello', 'hi', 'hey', 'buenas', 'ola', 'oi', 'bonjour', 'salut', 'saludos', 'buenos dias', 'good morning']]
+];
+const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9$ ]/g, ' ');
+const hit = (txt, k) => k.length <= 3 ? new RegExp('(^| )' + k + '( |$)').test(txt) : txt.includes(k);
+function detectLang(txt) {
+  const W = { es: ['que', 'como', 'para', 'quiero', 'necesito', 'hola', 'cuanto', 'tienen', 'una', 'los', 'por', 'ustedes', 'pagina'], en: ['the', 'what', 'how', 'you', 'need', 'want', 'hello', 'do', 'is', 'my', 'can', 'your', 'website'], pt: ['voce', 'quero', 'preciso', 'ola', 'quanto', 'nao', 'vcs', 'uma', 'tem', 'meu', 'obrigado', 'fazem'], fr: ['je', 'vous', 'est', 'bonjour', 'combien', 'pour', 'une', 'les', 'mon', 'avez', 'merci', 'site'] };
+  const words = txt.split(' ').filter(Boolean); let best = null, bs = 0;
+  for (const l in W) { const sc = words.filter(w => W[l].includes(w)).length; if (sc > bs) { bs = sc; best = l; } }
+  return bs >= 1 ? best : lang;
+}
+function reply(text) {
+  const n = ' ' + norm(text) + ' ';
+  const L = detectLang(n.trim());
+  let best = 'fallback', score = 0;
+  for (const [id, w, keys] of INTENTS) { const c = keys.filter(k => hit(n.trim(), k)).length; if (c && c * w > score) { score = c * w; best = id; } }
+  return BOT[L][best] || BOT[lang].fallback;
+}
+async function ask(text) {
+  text = (text || '').trim();
+  if (!text || busy) return;
+  busy = true; sendBtn.disabled = true;
+  bubble(text, 'me'); input.value = '';
+  history.push({ role: 'user', content: text });
+  const out = bubble('', 'ai wait'); out.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; out.setAttribute('aria-label', t().typing);
+  const answer = reply(text);
+  await new Promise(r => setTimeout(r, still ? 150 : 650 + Math.random() * 500));
+  out.removeAttribute('aria-label'); out.classList.remove('wait');
+  if (still) out.textContent = answer;
+  else {
+    out.textContent = '';
+    for (let i = 0; i < answer.length; i += 3) { out.textContent = answer.slice(0, i + 3); log.scrollTop = log.scrollHeight; await new Promise(r => setTimeout(r, 14)); }
+  }
+  history.push({ role: 'assistant', content: answer });
+  busy = false; sendBtn.disabled = false;
+}
+function goAsk(text) { const away = location.hash !== '#contact'; if (away) location.hash = 'contact'; setTimeout(() => ask(text), away && !still ? 1000 : 50); }
+form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+
+/* ================= MOTION ================= */
+const fine = matchMedia('(pointer: fine)').matches;
+document.querySelectorAll('#sheet > *').forEach((el, i) => { el.style.setProperty('--i', i); if (el.matches('a:not(.btn)')) el.dataset.n = '0' + (i + 1); });
+// scroll reveal
+const RV = '.view.on .page-top h2, .view.on .lead, .view.on .band h2, .view.on .door, .view.on .card, .view.on .diff, .view.on .prom li, .view.on .who button, .view.on .vals button, .view.on .steps button, .view.on .svc-list button, .view.on .svc-panel, .view.on .step-card, .view.on .mv, .view.on .quotes span, .view.on .honest, .view.on .chat, .view.on .chips button, .view.on blockquote, .view.on .co-plan, .view.on .sum, .view.on .pr-note, .next-link, .mega';
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; io.unobserve(el); el.classList.add('in');
+  if (el.classList.contains('mega')) setTimeout(() => el.classList.add('full'), 500);
+  setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1100 + (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1000);
+}), { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
+function armReveal() {
+  if (still || !io) return;
+  document.querySelectorAll(RV).forEach(el => {
+    if (el.classList.contains('rv')) return;
+    const sibs = [...el.parentElement.children].filter(c => c.tagName === el.tagName);
+    el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 7) * 0.07) + 's');
+    el.classList.add('rv'); io.observe(el);
+  });
+  const m = document.querySelector('.mega'); if (m) m.classList.remove('full');
+}
+// custom ring cursor, spotlight cards, tilt, magnetic buttons, hero light
+const ring = $('ring'), hero = document.querySelector('.hero'), glow = $('glow'), grid2 = $('grid2');
+const digital = document.querySelector('h1 span:nth-child(2) i');
+let rx = -100, ry = -100, px = -100, py = -100;
+const HOT = 'a, button, input, [role=tab]';
+if (fine && !still) {
+  addEventListener('pointermove', e => {
+    px = e.clientX; py = e.clientY; ring.classList.add('on');
+    ring.classList.toggle('big', !!e.target.closest(HOT));
+    const sp = e.target.closest('.door, .card, .diff, .svc-panel, .step-card, .prom li, .plan');
+    if (sp) { const r = sp.getBoundingClientRect(); sp.style.setProperty('--mx', (px - r.left) + 'px'); sp.style.setProperty('--my', (py - r.top) + 'px'); }
+    const card = e.target.closest('.card, .plan');
+    if (card) { const r = card.getBoundingClientRect(); const x = (px - r.left) / r.width - .5, y = (py - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateY(${x * (card.classList.contains('plan') ? 5 : 8)}deg) rotateX(${-y * (card.classList.contains('plan') ? 5 : 8)}deg) translateY(-6px)`; }
+    const mg = e.target.closest('.btn, .pager button, .next-link .circ, .lang-btn, .top');
+    document.querySelectorAll('.mag').forEach(m => { if (m !== mg) { m.style.translate = ''; m.classList.remove('mag'); } });
+    if (mg) { const r = mg.getBoundingClientRect(); mg.classList.add('mag'); mg.style.transition += ''; mg.style.translate = `${(px - r.left - r.width / 2) * .22}px ${(py - r.top - r.height / 2) * .3}px`; }
+    if (hero && currentRoute() === 'home') {
+      const h = hero.getBoundingClientRect();
+      const lx = px - h.left, ly = py - h.top;
+      grid2.style.setProperty('--gx', lx + 'px'); grid2.style.setProperty('--gy', ly + 'px');
+      glow.style.transform = `translate(${lx}px, ${ly}px)`;
+      const d = digital.getBoundingClientRect();
+      digital.style.setProperty('--hx', (px - d.left) + 'px'); digital.style.setProperty('--hy', (py - d.top) + 'px');
+    }
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    const c = e.target.closest && e.target.closest('.card, .plan'); if (c && !c.contains(e.relatedTarget)) c.style.transform = '';
+    const sp = e.target.closest && e.target.closest('.door, .card, .diff, .svc-panel, .step-card, .prom li, .plan');
+    if (sp && !sp.contains(e.relatedTarget)) { sp.style.setProperty('--mx', '-999px'); sp.style.setProperty('--my', '-999px'); }
+    if (!e.relatedTarget) ring.classList.remove('on');
+  });
+  addEventListener('pointerdown', () => ring.classList.add('down'));
+  addEventListener('pointerup', () => ring.classList.remove('down'));
+  document.querySelectorAll('.btn, .pager button, .next-link .circ, .lang-btn, .top').forEach(() => {});
+  const ringLoop = () => { rx += (px - rx) * .2; ry += (py - ry) * .2; ring.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`; requestAnimationFrame(ringLoop); };
+  requestAnimationFrame(ringLoop);
+}
+// magnetic transition style
+const magCss = document.createElement('style'); magCss.textContent = '.btn,.pager button,.next-link .circ,.lang-btn,.top{transition-property:background,color,border-color,translate,opacity,transform,visibility;transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}'; document.head.appendChild(magCss);
+// marquee that speeds up with scroll velocity
+const track = $('track');
+let mOff = 0, lastY = scrollY, vel = 0, lastT = performance.now();
+if (!still) {
+  track.classList.add('js');
+  const mLoop = now => {
+    const dt = Math.min(now - lastT, 50); lastT = now;
+    const dy = Math.abs(scrollY - lastY); lastY = scrollY; vel += (dy - vel) * .1;
+    if (currentRoute() === 'home') {
+      const half = track.scrollWidth / 2 || 1;
+      mOff = (mOff + dt * (0.045 + vel * 0.02)) % half;
+      track.style.transform = `translate3d(${-mOff}px,0,0)`;
+    }
+    requestAnimationFrame(mLoop);
+  };
+  requestAnimationFrame(mLoop);
+}
+// back to top with scroll progress ring
+const topBtn = $('top'), topRing = $('topRing');
+const onProg = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? scrollY / max : 0;
+  topRing.style.strokeDashoffset = (150.8 * (1 - p)).toFixed(1);
+  topBtn.classList.toggle('show', scrollY > 500);
+};
+addEventListener('scroll', onProg, { passive: true });
+topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
+/* ================= START ================= */
+renderText(); route(); onProg();
+}
+</script>
+</body>
+</html>

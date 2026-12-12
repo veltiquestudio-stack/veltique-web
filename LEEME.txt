@@ -1,0 +1,23 @@
+VELTIQUE — Página web oficial
+=============================
+
+Archivos de esta carpeta (no les cambies el nombre):
+- index.html ...... la página web completa
+- favicon.svg ..... el iconito de la pestaña del navegador
+- icon-180.png .... el ícono que aparece si alguien guarda la web en su celular
+- og-image.png .... la imagen que sale al compartir el link en WhatsApp o redes
+
+CÓMO PUBLICARLA (gratis)
+1. Entra a app.netlify.com/drop e inicia sesión.
+2. Arrastra esta carpeta completa ("VELTIQUE web") al recuadro.
+3. Listo: Netlify te da un link que termina en .netlify.app
+
+CÓMO ACTIVAR LOS PAGOS CON PAYPAL
+1. Crea tu cuenta PayPal Business y genera un link de pago para cada curso.
+2. Abre index.html con el Bloc de notas y busca:  paypal: ['', '', '']
+3. Pega cada link entre las comillas, en este orden: Web Starter, Responsive Pro, Mentoría 1:1.
+   Ejemplo: paypal: ['https://www.paypal.com/ncp/payment/AAAA', 'https://...', 'https://...']
+4. Guarda y vuelve a arrastrar la carpeta al panel de tu proyecto en Netlify.
+
+Mientras no pegues los links, el botón de pago le pide al cliente que escriba a
+veltique.studio@gmail.com para reservar su lugar.
