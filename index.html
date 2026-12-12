@@ -176,17 +176,26 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .track.js{animation:none}
 .grid2{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(110,143,255,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(110,143,255,.38) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(220px circle at var(--gx,-500px) var(--gy,-500px),#000,transparent);-webkit-mask-image:radial-gradient(220px circle at var(--gx,-500px) var(--gy,-500px),#000,transparent)}
 .glow{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.12),transparent 65%);z-index:-1;pointer-events:none;transform:translate(-999px,-999px)}
-.scrollcue{position:absolute;left:50%;bottom:92px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(169,181,200,.4);border-radius:12px;opacity:0;animation:fade 1s 1.8s forwards}
+.scrollcue{position:absolute;left:50%;bottom:32px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(169,181,200,.4);border-radius:12px;opacity:0;animation:fade 1s 1.8s forwards}
 .scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media(max-width:900px){.scrollcue{display:none}}
+.hero-ph{position:absolute;inset:-30px;z-index:-3;background:url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=2200&q=70") center/cover;filter:blur(4px) saturate(1.05);transform:scale(1.04)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(16,17,22,.96) 0%,rgba(16,17,22,.86) 42%,rgba(16,17,22,.55) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.art{display:grid;place-items:center;perspective:1000px}
+.halo{position:absolute;width:62%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(61,107,255,.45),rgba(61,107,255,0));filter:blur(30px);animation:halo 6s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.15);opacity:.75}}
+.tile{position:relative;width:min(62%,340px);aspect-ratio:1;border-radius:22%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 40px rgba(0,0,0,.18),0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden;transform-style:preserve-3d}
+.tile svg{width:62%;height:62%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.tile .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-120%);animation:sweep 5.5s ease-in-out 2s infinite}
+@keyframes sweep{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.shadow{position:absolute;bottom:6%;width:40%;height:24px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(14px)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:320px;margin:0 auto}}
 </style>
   <div class="hero">
-    <div class="grid" aria-hidden="true"></div><div class="grid2" id="grid2" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><span class="scrollcue" aria-hidden="true"></span>
+    <div class="grid" aria-hidden="true"></div><div class="grid2" id="grid2" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><span class="scrollcue" aria-hidden="true"></span><div class="hero-ph" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <div class="kick live"><b></b><span data-i="tag">Digital Design Studio</span></div>
         <h1 id="h1">
           <span><i data-i="h1.0">WE BUILD</i></span>
           <span><i data-i="h1.1">DIGITAL</i></span>
@@ -199,26 +208,14 @@ h1 span:nth-child(3) i{animation-delay:.79s}
         </div>
       </div>
       <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 500 500" shape-rendering="geometricPrecision">
-          <g id="L1">
-            <rect x="40" y="40" width="420" height="420" rx="96" fill="none" stroke="rgba(169,181,200,.12)"/>
-            <rect x="40" y="40" width="420" height="420" rx="96" fill="none" stroke="rgba(169,181,200,.32)" stroke-dasharray="2 14"/>
-          </g>
-          <g id="L2">
-            <rect x="95" y="95" width="310" height="310" rx="72" fill="none" stroke="rgba(169,181,200,.18)"/>
-            <circle cx="95" cy="250" r="3" fill="#A9B5C8"/><circle cx="405" cy="250" r="3" fill="#A9B5C8"/>
-          </g>
-          <g id="L0"><circle cx="250" cy="40" r="5" fill="#3D6BFF"/><circle cx="250" cy="40" r="14" fill="rgba(61,107,255,.18)"/></g>
-          <g id="L3">
-            <rect x="140" y="140" width="220" height="220" rx="48" fill="#171A23" stroke="rgba(169,181,200,.22)"/>
-            <rect class="draw" x="140" y="140" width="220" height="220" rx="48" fill="none" stroke="#3D6BFF" stroke-width="1.5"/>
-          </g>
-          <g id="L4"><rect x="188" y="184" width="124" height="20" rx="2" fill="#A9B5C8"/></g>
-          <g id="L5"><path d="M188 224H217L250 277L283 224H312L250 322Z" fill="#FFFFFF"/></g>
-        </svg>
+        <div class="halo"></div>
+        <div class="tile" id="tile">
+          <span class="shine"></span>
+          <svg viewBox="0 0 100 100"><rect x="22" y="20" width="56" height="10" rx="1" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#fff"/></svg>
+        </div>
+        <div class="shadow"></div>
       </div>
     </div>
-    <div class="strip"><div class="track" id="track" aria-hidden="true"></div></div>
   </div>
 
 <style>
@@ -234,7 +231,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .door .go svg{transition:transform .3s}.door:hover .go svg{transform:translateX(5px)}
 @media(max-width:900px){.intro .wrap:first-child,.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:0}}
 </style>
-  <div class="band intro">
+  <div class="band intro photo" style="--img:url('https://images.unsplash.com/photo-1487338875411-8880f74114a2?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <blockquote id="manifesto"></blockquote>
       <p class="lead" data-i="introP" style="margin:0"></p>
@@ -282,7 +279,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .pager button:hover{border-color:var(--blue);background:rgba(61,107,255,.12)}
 @media(max-width:900px){.svc,.step-card{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-  <div class="page-top">
+  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1546514714-df0ccc50d7bf?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <div class="kick"><b></b><span data-i="nav.1">Services</span></div>
       <h2 data-i="svcH"></h2>
@@ -293,7 +290,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
       </div>
     </div>
   </div>
-  <div class="band alt">
+  <div class="band alt photo" style="--img:url('https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <h2 data-i="whoH"></h2>
       <p class="lead" data-i="whoP"></p>
@@ -301,7 +298,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
       <p class="hint" data-i="whoHint"></p>
     </div>
   </div>
-  <div class="band">
+  <div class="band photo" style="--img:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <h2 data-i="procH"></h2>
       <p class="lead" data-i="procP"></p>
@@ -327,7 +324,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .honest .btn{background:#fff;color:var(--bg)}.honest .btn:hover{background:var(--bg);color:#fff}
 @media(max-width:900px){.cards,.honest{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <div class="page-top">
+  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <div class="kick"><b></b><span data-i="nav.2">Projects</span></div>
       <h2 data-i="prjH"></h2>
@@ -394,7 +391,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 @keyframes breathe{50%{transform:scale(1.18);color:var(--blue2)}}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .desc{min-height:0}}
 </style>
-  <div class="page-top">
+  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1514732831-a02c97ac2c30?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <div class="pr-head">
         <div>
@@ -459,7 +456,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .modal-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}.co-plan ul{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
 </style>
-  <div class="page-top">
+  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1587318684001-b29074817e81?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <div class="kick"><b></b><span data-i="coK"></span></div>
       <h2 data-i="coH"></h2>
@@ -523,7 +520,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 @media(max-width:900px){.ab,.prom{grid-template-columns:minmax(0,1fr)}.diffs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.diffs{grid-template-columns:minmax(0,1fr)}.diff.wide{grid-column:auto}}
 </style>
-  <div class="page-top">
+  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap ab">
       <div>
         <div class="kick"><b></b><span data-i="nav.3">About</span></div>
@@ -537,7 +534,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
       </div>
     </div>
   </div>
-  <div class="band alt">
+  <div class="band alt photo" style="--img:url('https://images.unsplash.com/photo-1548393488-ae8f117cbc1c?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <h2 data-i="valH"></h2>
       <p class="lead" data-i="valP"></p>
@@ -558,7 +555,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
       <ul class="prom" id="prom"></ul>
     </div>
   </div>
-  <div class="band">
+  <div class="band photo" style="--img:url('https://images.unsplash.com/photo-1520583457224-aee11bad5112?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap quotes"><span data-i="q1"></span><span data-i="q2"></span></div>
   </div>
 </section>
@@ -600,7 +597,7 @@ h1 span:nth-child(3) i{animation-delay:.79s}
 .sr{position:absolute;left:-9999px}
 @media(max-width:900px){.talk .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <div class="page-top talk">
+  <div class="page-top talk photo" style="--img:url('https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=1800&q=70')">
     <div class="wrap">
       <div>
         <div class="kick"><b></b><span data-i="nav.4">Contact</span></div>
@@ -647,6 +644,27 @@ footer .wrap span+span{color:var(--ink)}
 .foot-mail{color:var(--mute);transition:color .3s}.foot-mail:hover{color:var(--blue2)}
 </style>
 <style>
+/* ---- photos & glass ---- */
+.photo{position:relative;isolation:isolate;overflow:hidden}
+.photo::before{content:"";position:absolute;inset:-40px;z-index:-2;background:var(--img) center/cover;filter:blur(14px) saturate(1.1);opacity:.5;transform:scale(1.04)}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 0%,rgba(61,107,255,.14),transparent 55%),linear-gradient(180deg,rgba(16,17,22,.82),rgba(16,17,22,.9) 60%,rgba(16,17,22,.97))}
+.band.alt.photo::after{background:radial-gradient(ellipse at 10% 100%,rgba(61,107,255,.12),transparent 55%),linear-gradient(180deg,rgba(23,26,35,.86),rgba(23,26,35,.94))}
+.door,.card,.svc-panel,.svc-list button,.step-card,.plan,.diff:not(.wide),.prom li,.mv,.chat,.co-plan,.sum,.mailcard,.who button,.vals button:not([aria-pressed=true]),.chips button,.seg,.co-steps li,.feat li,.co-plan li,.lang-btn,.mv-tabs{background-color:rgba(255,255,255,.045)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.svc-list button[aria-selected=true]{background-color:rgba(61,107,255,.16)!important;border-color:var(--blue)!important}
+.plan.hot,.sum{background-color:rgba(61,107,255,.1)!important}
+.plan.hot{border-color:var(--blue)!important}.sum{border-color:var(--blue)!important}
+.step-card,.chat{background-color:rgba(16,17,22,.45)!important}
+.diff.wide{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px rgba(61,107,255,.6)}
+.door{min-height:300px;overflow:hidden;isolation:isolate;justify-content:flex-end}
+.door::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;filter:blur(3px) saturate(1.05);transform:scale(1.08);opacity:.55;transition:filter .6s,transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,17,22,.15),rgba(16,17,22,.92) 70%)}
+.door:hover::before{filter:blur(0);transform:scale(1.02);opacity:.75}
+.svc-panel{isolation:isolate}
+.svc-panel .ph{position:absolute;inset:-20px;z-index:-2;background:var(--img) center/cover;filter:blur(10px);opacity:.28;animation:phIn .7s both}
+.svc-panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(16,17,22,.55),rgba(16,17,22,.85))}
+@keyframes phIn{from{opacity:0;transform:scale(1.08)}to{opacity:.28;transform:none}}
+.svc-panel .num{z-index:0}
+footer,.mega-w{position:relative}
 /* ---- motion & details ---- */
 .curtain{position:fixed;inset:0;z-index:100;background:var(--bg2);display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
 .curtain svg{width:64px;height:64px;opacity:0}
@@ -1054,6 +1072,8 @@ pt: { cP: 'Pergunte ao nosso assistente sobre serviços, preços, cursos ou como
 fr: { cP: 'Posez vos questions à notre assistant sur nos services, nos tarifs, nos cours ou notre méthode. Pour une demande précise, écrivez-nous.', note: 'Assistant automatique de VELTIQUE. Pour une réponse personnelle, écrivez-nous par e-mail.', prNote: 'Les prix des sites sont des prix de départ : chaque projet est confirmé par un devis personnalisé avant de commencer.', coPP: 'Payer avec PayPal ou carte', coSecure: 'Paiement sécurisé par PayPal. Vous pouvez payer avec votre compte PayPal ou une carte de débit ou de crédit. Vos données de carte ne transitent jamais par ce site.', coWait: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place.', mH: 'Paiements en ligne bientôt', mP: 'Nous activons les paiements en ligne. Écrivez-nous pour réserver votre place dans {s} et nous vous enverrons un lien de paiement PayPal sécurisé.', mOk: 'Fermer', copy: 'Copier l’e-mail', copied: 'Copié !', mailK: 'Vous préférez écrire ?', mailSub: 'Je veux acheter {s}', reset: 'Nouvelle conversation' }
 };
 for (const l in F) Object.assign(T[l], F[l]);
+const DOORIMG = ['https://images.unsplash.com/photo-1487523117656-d5d117ad47c5?auto=format&fit=crop&w=900&q=70', 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70', 'https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=900&q=70'];
+const SVCIMG = ['https://images.unsplash.com/photo-1487338875411-8880f74114a2?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1480694313141-fce5e697ee25?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1531058240690-006c446962d8?auto=format&fit=crop&w=1200&q=70'];
 const LANGS = ['en', 'es', 'pt', 'fr'];
 const ROUTES = ['home', 'services', 'projects', 'pricing', 'about', 'contact'];
 const VIEWS = [...ROUTES, 'checkout'];
@@ -1088,11 +1108,9 @@ function renderText() {
   $('q').placeholder = t().ph;
   $('send').setAttribute('aria-label', t().send);
   $('burger').setAttribute('aria-label', t().menu);
-  const once = t().strip.map(s => `<span>${s}</span>`).join('');
-  $('track').innerHTML = once + once + once + once;
   $('langMenu').innerHTML = LANGS.map(l => `<li><button role="menuitemradio" aria-checked="${l === lang}" data-l="${l}">${T[l].name}<span>${l.toUpperCase()}</span></button></li>`).join('');
   $('sheetLang').innerHTML = LANGS.map(l => `<button role="radio" aria-checked="${l === lang}" data-l="${l}" aria-label="${T[l].name}">${l.toUpperCase()}</button>`).join('');
-  $('doors').innerHTML = t().doors.map((d, i) => `<a class="door" href="#${d[0]}"><small>0${i + 1}</small><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${d[3]} ${arrow}</span></a>`).join('');
+  $('doors').innerHTML = t().doors.map((d, i) => `<a class="door" href="#${d[0]}" style="--img:url('${DOORIMG[i]}')"><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${d[3]} ${arrow}</span></a>`).join('');
   $('who').innerHTML = t().who.map((w, i) => `<button type="button" data-w="${i}">${w} ${arrow}</button>`).join('');
   $('cards').innerHTML = t().cards.map((c, i) => `<article class="card"><div class="shot">${shot(i)}</div><div class="card-b"><small>${t().concept}</small><h3>${c[0]}</h3><p>${c[1]}</p></div></article>`).join('');
   $('diffs').innerHTML = t().diffs.map((d, i) => `<div class="diff${i === 0 ? ' wide' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
@@ -1116,7 +1134,8 @@ function renderSvc() {
   $('svcList').innerHTML = s.map((x, i) => `<button role="tab" id="st${i}" aria-selected="${i === svcI}" aria-controls="svcPanel" tabindex="${i === svcI ? 0 : -1}" data-s="${i}"><span>0${i + 1}</span>${x[0]}</button>`).join('');
   const x = s[svcI];
   $('svcPanel').setAttribute('aria-labelledby', 'st' + svcI);
-  $('svcPanel').innerHTML = `<span class="num" aria-hidden="true">0${svcI + 1}</span><h3>${x[0]}</h3><p>${x[1]}</p><h4>${t().inc}</h4><ul class="feat">${x[2].map((f, k) => `<li style="animation-delay:${k * 60}ms">${f}</li>`).join('')}</ul><button class="btn s" type="button" id="svcAsk">${t().ask} ${arrow}</button>`;
+  $('svcPanel').style.setProperty('--img', `url('${SVCIMG[svcI]}')`);
+  $('svcPanel').innerHTML = `<span class="ph" aria-hidden="true"></span><span class="num" aria-hidden="true">0${svcI + 1}</span><h3>${x[0]}</h3><p>${x[1]}</p><h4>${t().inc}</h4><ul class="feat">${x[2].map((f, k) => `<li style="animation-delay:${k * 60}ms">${f}</li>`).join('')}</ul><button class="btn s" type="button" id="svcAsk">${t().ask} ${arrow}</button>`;
 }
 function renderSteps() {
   const s = t().steps;
@@ -1241,23 +1260,17 @@ addEventListener('hashchange', () => {
   clearTimeout(swapT); swapT = setTimeout(route, 440);
 });
 
-/* ================= HERO SYMBOL (crisp vector motion) ================= */
-const parts = [
-  { el: $('L1'), d: 6, spin: -4 }, { el: $('L2'), d: 12, spin: 6 }, { el: $('L0'), d: 0, spin: 360 / 14 },
-  { el: $('L3'), d: 20 }, { el: $('L4'), d: 34, bob: 0 }, { el: $('L5'), d: 46, bob: Math.PI }
-];
+/* ================= HERO LOGO (floating glass tile) ================= */
+const tile = $('tile'), shadowEl = document.querySelector('.art .shadow');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tx = 0, ty = 0, mx = 0, my = 0;
 if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
 const frame = now => {
   if (currentRoute() === 'home') {
     const s = now / 1000; mx += (tx - mx) * .06; my += (ty - my) * .06;
-    for (const p of parts) {
-      const dx = (mx * p.d).toFixed(2);
-      const dy = (my * p.d + (p.bob === undefined ? 0 : Math.sin(s * Math.PI / 3 + p.bob) * 6)).toFixed(2);
-      const rot = p.spin ? ` rotate(${(s * p.spin % 360).toFixed(3)} 250 250)` : '';
-      p.el.setAttribute('transform', `translate(${dx} ${dy})${rot}`);
-    }
+    const bob = Math.sin(s * 1.1) * 14;
+    tile.style.transform = `translateY(${bob.toFixed(2)}px) rotateX(${(-my * 16 + Math.sin(s * .8) * 3).toFixed(2)}deg) rotateY(${(mx * 20 + Math.cos(s * .7) * 4).toFixed(2)}deg)`;
+    shadowEl.style.transform = `scale(${(1 - bob / 90).toFixed(3)})`; shadowEl.style.opacity = (0.75 - bob / 60).toFixed(2);
   }
   requestAnimationFrame(frame);
 };
@@ -1456,23 +1469,6 @@ if (fine && !still) {
 }
 // magnetic transition style
 const magCss = document.createElement('style'); magCss.textContent = '.btn,.pager button,.next-link .circ,.lang-btn,.top{transition-property:background,color,border-color,translate,opacity,transform,visibility;transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}'; document.head.appendChild(magCss);
-// marquee that speeds up with scroll velocity
-const track = $('track');
-let mOff = 0, lastY = scrollY, vel = 0, lastT = performance.now();
-if (!still) {
-  track.classList.add('js');
-  const mLoop = now => {
-    const dt = Math.min(now - lastT, 50); lastT = now;
-    const dy = Math.abs(scrollY - lastY); lastY = scrollY; vel += (dy - vel) * .1;
-    if (currentRoute() === 'home') {
-      const half = track.scrollWidth / 2 || 1;
-      mOff = (mOff + dt * (0.045 + vel * 0.02)) % half;
-      track.style.transform = `translate3d(${-mOff}px,0,0)`;
-    }
-    requestAnimationFrame(mLoop);
-  };
-  requestAnimationFrame(mLoop);
-}
 // back to top with scroll progress ring
 const topBtn = $('top'), topRing = $('topRing');
 const onProg = () => {
