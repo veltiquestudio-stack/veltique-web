@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi VELTIQUE · Mi área</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#101116;--bg2:#171A23;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--blue:#3D6BFF;--blue2:#7C9BFF;--mute:#A9B5C8;--ink:#F3F6FC;--ok:#22C07A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Outfit,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 600px at 80% -10%,rgba(61,107,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(91,43,216,.15),transparent 60%),var(--bg)}
+a{color:var(--blue2)}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(16,17,22,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:15px}
+.brand svg{width:34px;height:34px}
+.brand small{letter-spacing:0;font-weight:500;color:var(--mute);font-size:13px;margin-left:4px}
+.owner{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,200,80,.5);background:rgba(255,200,80,.1);color:#FFD27A;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,40px) 80px}
+.hello h1{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.02em}
+.hello p{color:var(--mute);margin-top:8px;max-width:640px;line-height:1.55}
+.note{margin-top:18px;padding:14px 18px;border-radius:16px;border:1px dashed rgba(255,210,122,.45);background:rgba(255,210,122,.06);color:#F3DDB0;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
+.card{position:relative;padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(18px);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,155,255,.6)}
+.card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(61,107,255,.18);border:1px solid rgba(124,155,255,.4);margin-bottom:16px}
+.card h3{font-size:22px}
+.card p{color:var(--mute);font-size:14.5px;line-height:1.5;margin:8px 0 18px}
+.tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(34,192,122,.15);color:#6BE3A9;border:1px solid rgba(34,192,122,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn.s{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:99px;transition:width .5s}
+.small{font-size:13px;color:var(--mute)}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-size:14px}
+.back:hover{color:var(--ink)}
+/* course */
+.course{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:84px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--card);max-height:calc(100vh - 110px);overflow:auto}
+.side h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.side h4:first-of-type{margin-top:14px}
+.ls{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:0;background:none;font-size:14.5px;color:var(--mute)}
+.ls:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.ls.on{background:rgba(61,107,255,.18);color:#fff}
+.ls .d{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:12px}
+.ls.done .d{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson{padding:clamp(22px,3vw,38px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.lesson .mod{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);font-weight:600}
+.lesson h2{font-size:clamp(26px,3.4vw,38px);margin:8px 0 6px;letter-spacing:-.01em}
+.lesson .meta{color:var(--mute);font-size:14px;margin-bottom:22px}
+.lesson p,.lesson li{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.7;color:#D9E0EE}
+.lesson p{margin:0 0 14px}
+.lesson ul,.lesson ol{margin:0 0 16px 22px}
+.lesson h3{font-size:20px;margin:26px 0 10px}
+.lesson code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:rgba(124,155,255,.14);padding:2px 6px;border-radius:6px;color:#C9D6FF}
+.player{margin-bottom:24px}.player video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;border:1px solid var(--line);display:block}.spd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}.spd button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-size:13px}.spd button.on{background:var(--blue);border-color:var(--blue);color:#fff}.spd [data-fs]{margin-left:auto}
+.vid{aspect-ratio:16/9;border-radius:18px;border:1px dashed rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(61,107,255,.12),rgba(91,43,216,.1));display:grid;place-items:center;text-align:center;color:var(--mute);margin-bottom:24px;font-size:14px}
+.vid b{display:block;font-size:42px;margin-bottom:6px}
+pre{position:relative;margin:4px 0 18px;padding:18px 18px 18px;border-radius:16px;background:#0B0D14;border:1px solid var(--line);overflow:auto}
+pre code{background:none;padding:0;color:#D6E2FF;font-size:14px;line-height:1.6;white-space:pre}
+.copy{position:absolute;top:10px;right:10px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:12px;color:var(--mute)}
+.tip{padding:14px 18px;border-radius:14px;background:rgba(61,107,255,.1);border:1px solid rgba(124,155,255,.35);margin:6px 0 18px}
+.tip p{margin:0;font-size:15px}
+.ex{padding:18px 20px;border-radius:16px;background:rgba(34,192,122,.08);border:1px solid rgba(34,192,122,.35);margin:20px 0}
+.ex h5{font-size:15px;color:#7EEAB5;margin-bottom:6px}
+.ex p{margin:0;font-size:15px}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
+.play textarea{width:100%;min-height:260px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#0B0D14;color:#D6E2FF;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2}
+.play iframe{width:100%;min-height:260px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.plabel{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:22px}
+.more{margin-top:26px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(61,107,255,.18),rgba(91,43,216,.14));border:1px solid rgba(124,155,255,.45);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.more .e{font-size:38px}.more b{display:block;font-size:20px}.more span{color:var(--mute);font-size:14.5px}.more .btn{margin-left:auto}
+.grad{margin-top:22px;padding:34px;border-radius:24px;text-align:center;background:radial-gradient(500px 220px at 50% 0%,rgba(61,107,255,.35),transparent),rgba(255,255,255,.04);border:1px solid rgba(124,155,255,.5)}
+.grad h3{font-size:30px;margin:6px 0}.grad p{color:var(--mute)!important}
+.nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+/* forms */
+.form{max-width:760px;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.steps{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.steps span{flex:1;min-width:60px;height:6px;border-radius:99px;background:rgba(255,255,255,.1)}
+.steps span.on{background:var(--blue)}
+.fq h3{font-size:24px;margin-bottom:6px}
+.fq p.h{color:var(--mute);font-size:14.5px;margin-bottom:18px}
+label{display:block;font-size:14px;color:var(--mute);margin:16px 0 8px}
+input[type=text],input[type=email],input[type=url],textarea.f,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:15px Inter,system-ui,sans-serif}
+textarea.f{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;color:var(--mute)}
+.chip.on{background:rgba(61,107,255,.2);border-color:var(--blue2);color:#fff}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:54px;height:54px;border-radius:16px;border:2px solid transparent}
+.sw button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(124,155,255,.5)}
+.sum{white-space:pre-wrap;font:14px/1.6 Inter,system-ui,sans-serif;padding:18px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);color:#D9E0EE;margin:12px 0 18px}
+.ok{width:70px;height:70px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 0 40px rgba(34,192,122,.45)}
+.mt{margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.box h4{font-size:17px;margin-bottom:8px}
+.box p,.box li{color:var(--mute);font-size:14.5px;line-height:1.6}
+.box ul{margin-left:18px}
+.lock{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-top:22px}
+.lock b{display:block}
+
+#helpBtn{position:fixed;right:24px;bottom:24px;z-index:40;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:15px;box-shadow:0 10px 40px rgba(61,107,255,.5)}
+#helpBtn.show{display:inline-flex}
+#help{position:fixed;right:24px;bottom:90px;z-index:41;width:min(400px,calc(100vw - 32px));height:min(560px,calc(100vh - 130px));display:none;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:#151827;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+#help.open{display:flex}
+#help .hh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#help .hh b{font-size:16px}#help .hh small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+#help .hh button{background:none;border:0;font-size:22px;color:var(--mute)}
+#hlog{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.hm{max-width:88%;padding:11px 14px;border-radius:16px;font:14.5px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap}
+.hm.ai{background:rgba(255,255,255,.06);align-self:flex-start;border-bottom-left-radius:6px}
+.hm.me{background:var(--blue);align-self:flex-end;border-bottom-right-radius:6px}
+.hm a.btn{min-height:36px;padding:0 14px;font-size:13px;margin-top:8px}
+#hq{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+#hq button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-size:12.5px}
+#hf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#hf input{flex:1;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:14px Inter,system-ui,sans-serif}
+#hf button{width:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:18px}
+
+/* ===== motion like the home page ===== */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinB{to{--a:360deg}}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-10deg)}50%{transform:translateY(-12px) rotateX(-4deg) rotateY(8deg)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 10px 40px rgba(61,107,255,.5)}50%{box-shadow:0 10px 60px rgba(61,107,255,.85),0 0 0 8px rgba(61,107,255,.12)}}
+.rv{opacity:0}.rv.in{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.card{transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(124,155,255,.18),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,rgba(110,143,255,.3) 72%,#9DB3FF 84%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinB 6s linear infinite;pointer-events:none;opacity:.0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+.card .ic{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .ic{transform:translateZ(30px) rotate(-8deg) scale(1.08)}
+.bar i{background:linear-gradient(90deg,var(--blue),var(--blue2),#B9CBFF,var(--blue2),var(--blue));background-size:200% 100%;animation:shine 3s linear infinite}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .3s}
+.btn:active{transform:scale(.96)!important}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+#helpBtn.show{animation:pulse 2.6s ease-in-out infinite}
+#curt{position:fixed;inset:0;z-index:100;background:linear-gradient(120deg,#3D6BFF,#5B2BD8);transform:translateX(-101%);pointer-events:none}
+#curt.go{animation:curt .62s cubic-bezier(.7,0,.3,1)}
+@keyframes curt{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);pointer-events:none;z-index:120;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0}
+#ring.on{opacity:1}#ring.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(124,155,255,.15);border-color:var(--blue2)}
+.htile{float:right;width:120px;height:120px;border-radius:32px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);display:grid;place-items:center;box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 80px rgba(61,107,255,.35);animation:bob 5s ease-in-out infinite;margin-left:20px}
+.htile svg{width:70px;height:70px}
+.ls{transition:background .25s,color .25s,transform .25s}.ls:hover{transform:translateX(4px)}
+.lesson>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.lesson>*:nth-child(1){animation-delay:.02s}.lesson>*:nth-child(2){animation-delay:.06s}.lesson>*:nth-child(3){animation-delay:.1s}.lesson>*:nth-child(4){animation-delay:.14s}.lesson>*:nth-child(5){animation-delay:.18s}.lesson>*:nth-child(n+6){animation-delay:.22s}
+.chip,.sw button,.spd button{transition:transform .2s,background .25s,border-color .25s}.chip:hover{transform:translateY(-2px)}.chip.on{animation:popc .35s}
+@keyframes popc{50%{transform:scale(1.08)}}
+.ok{animation:popc .6s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.course{grid-template-columns:1fr}.side{position:static;max-height:none}.play,.two{grid-template-columns:1fr}}
+</style></head><body>
+<div id="curt"></div><div id="ring"></div><header class="top">
+ <div class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>VELTIQUE <small>· Mi área</small></div>
+ <span class="owner" id="ownerB" style="display:none">👑 Modo dueño · ves todo</span><a href="/" class="small" style="text-decoration:none">← veltique.vercel.app</a>
+</header>
+<main class="wrap">
+
+<section class="view" id="v-lock"><div class="hello" style="max-width:620px;margin:6vh auto 0;text-align:center"><div class="htile" style="float:none;margin:0 auto 22px"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg></div><h1>🔐 Mi área VELTIQUE</h1><p style="margin:10px auto 22px">Aquí están los cursos y proyectos que compraste. Entra con el <b>link personal</b> que te enviamos, o pega tu código de acceso.</p>
+<form id="kform" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><input type="text" id="kin" placeholder="Tu código de acceso" style="flex:1;min-width:240px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:15px Inter,system-ui,sans-serif"><button class="btn" type="submit">Entrar →</button></form>
+<p class="small" id="kerr" style="color:#FF8A8A;margin-top:12px;min-height:20px"></p>
+<div class="box" style="margin-top:18px;text-align:left"><h4>¿Aún no tienes acceso?</h4><p>Compra el curso <b>Web Starter</b> en la sección Precios. Cuando confirmemos tu pago, te enviamos tu link personal en menos de 24 horas.</p><div class="mt"><a class="btn s" href="/#pricing">Ver precios</a></div></div></div></section>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="hello"><div class="htile"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg></div><h1>Hola<span id="hiName"></span> 👋 Bienvenido a tu área</h1>
+ <p>Aquí está todo lo que compraste en VELTIQUE. Solo tú puedes entrar con tu llave de acceso personal.</p>
+ </div>
+ <div class="grid">
+  <article class="card" data-item="course"><span class="tag">Desbloqueado</span><div class="ic">📚</div><h3>Curso Web Starter</h3><p>Aprende HTML y CSS desde cero y publica tu primera página web.</p>
+   <div class="bar"><i id="pBar" style="width:0"></i></div><p class="small" id="pTxt" style="margin:8px 0 16px">0% completado</p>
+   <button class="btn" data-go="course">Entrar al curso →</button></article>
+  
+  <article class="card" data-item="project"><span class="tag">Desbloqueado</span><div class="ic">💻</div><h3>Mi página web</h3><p>Cuéntanos tus ideas en un formulario guiado para empezar a diseñar tu página.</p><button class="btn" data-go="project">Empezar mi proyecto →</button></article>
+ </div>
+ <div class="lock"><div style="font-size:28px">🔐</div><div><b>¿Cómo entra un cliente?</b><span class="small">Al pagar recibe un link personal con su llave. El contenido lo entrega el servidor solo si la llave es válida, así que copiar el link de la página no sirve sin la llave.</span></div></div>
+</section>
+
+<!-- COURSE -->
+<section class="view" id="v-course">
+ <button class="back" data-go="home">← Mis compras</button>
+ <div class="course">
+  <aside class="side">
+   <div style="font-weight:600;font-size:18px">Web Starter</div>
+   <div class="bar" style="margin-top:12px"><i id="pBar2" style="width:0"></i></div><div class="small" id="pTxt2" style="margin-top:6px">0%</div>
+   <div id="toc"></div>
+  </aside>
+  <article class="lesson" id="lesson"></article>
+ </div>
+</section>
+
+<!-- MENTOR -->
+<section class="view" id="v-mentor">
+ <button class="back" data-go="home">← Mis compras</button>
+ <div class="hello"><h1>🎯 Tu Mentoría 1:1</h1><p>Una sesión en vivo de 60 minutos, solo para ti, para avanzar más rápido con tu página o con lo que estés aprendiendo.</p></div>
+ <div class="two mt">
+  <div class="box"><h4>📅 1. Agenda tu sesión</h4><p>Elige el día y la hora que mejor te queden. Te llega una invitación con el link de la videollamada.</p><div class="mt"><a class="btn" href="#" onclick="alert('Aquí irá tu link de agenda (Calendly). Se configura con BOOKING_URL.');return false">Agendar mi sesión →</a></div><p class="small mt">Si aún no hay calendario conectado, te escribimos a tu correo en menos de 24 horas.</p></div>
+  <div class="box"><h4>📝 2. Prepárate (5 minutos)</h4><ul><li>Ten a la mano el link o los archivos de tu proyecto.</li><li>Escribe tus 3 dudas principales.</li><li>Busca una página que te guste como referencia.</li><li>Usa computadora si puedes (para compartir pantalla).</li></ul></div>
+  <div class="box"><h4>💬 ¿Qué vemos en la sesión?</h4><ul><li>Revisión de tu proyecto en vivo.</li><li>Feedback personalizado de diseño y código.</li><li>Respuestas a tus dudas.</li><li>Próximos pasos claros para seguir.</li></ul></div>
+  <div class="box"><h4>🙋 ¿Necesitas cambiar la fecha?</h4><p>Escríbenos con al menos 12 horas de anticipación a <a href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a> y la movemos sin problema.</p></div>
+ </div>
+</section>
+
+<!-- PROJECT -->
+<section class="view" id="v-project">
+ <button class="back" data-go="home">← Mis compras</button>
+ <div class="hello" style="margin-bottom:22px"><h1>💻 Tu página web</h1><p>Cuéntanos sobre tu negocio. Con esto diseñamos una página hecha a tu medida. Tómate tu tiempo, puedes volver cuando quieras.</p></div>
+ <div class="form" id="brief"></div>
+</section>
+
+</main>
+<button id="helpBtn" type="button">💬 ¿Necesitas ayuda?</button>
+<div id="help" role="dialog" aria-label="Ayuda"><div class="hh"><div><b>Ayuda de la clase</b><small id="hctx"></small></div><button type="button" id="hclose" aria-label="Cerrar">×</button></div><div id="hlog"></div><div id="hq"></div><form id="hf"><input id="hin" placeholder="Escribe tu duda…" autocomplete="off"><button type="submit" aria-label="Enviar">➤</button></form></div>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('vqa-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('vqa-'+k,JSON.stringify(v))}catch(e){}}};
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));scrollTo({top:0,behavior:'smooth'});if(v==='course')renderLesson();if(v==='project')renderBrief();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go)}});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const C=(code)=>`<pre><button class="copy" type="button">Copiar</button><code>${esc(code.trim())}</code></pre>`;
+const V=(t,src)=>src?`<div class="player"><video src="m4q7z2/${src}" controls playsinline preload="metadata" poster="m4q7z2/${src.replace('.mp4','-poster.jpg')}"></video><div class="spd"><span>Velocidad:</span>${[0.75,1,1.25,1.5].map(r=>`<button type="button" data-rate="${r}"${r===1?' class="on"':''}>${r}x</button>`).join('')}<button type="button" data-fs>⛶ Pantalla completa</button></div></div>`:`<div class="vid"><div><b>▶</b>Video de la clase: ${t}<br><span style="font-size:12px">(se agrega cuando grabes los videos)</span></div></div>`;
+const TIP=(t)=>`<div class="tip"><p>💡 ${t}</p></div>`;
+const EX=(t)=>`<div class="ex"><h5>✍️ Ejercicio</h5><p>${t}</p></div>`;
+
+const COURSE=[
+{m:'Módulo 1 · Empezar',t:'¿Cómo funciona una página web?',min:6,h:`${V('Cómo funciona una página web','clase1.mp4')}
+<p>Una página web es simplemente un <b>archivo de texto</b> que tu navegador (Chrome, Safari, Edge) sabe leer y convertir en algo visual. Ese archivo está escrito en tres "idiomas" que trabajan en equipo:</p>
+<ul><li><b>HTML</b>: la <b>estructura</b>. Dice qué hay en la página: un título, un párrafo, una imagen, un botón.</li><li><b>CSS</b>: el <b>diseño</b>. Dice cómo se ve: colores, tamaños, tipografías, espacios.</li><li><b>JavaScript</b>: el <b>comportamiento</b>. Hace que las cosas se muevan o respondan (lo verás en cursos más adelante).</li></ul>
+${TIP('Piensa en una casa: el HTML son las paredes y los cuartos, el CSS es la pintura y los muebles, y JavaScript es la electricidad.')}
+<h3>¿Qué vas a lograr en este curso?</h3>
+<p>Al final vas a tener <b>tu propia landing page</b> hecha por ti, que se ve bien en celular y computadora, y <b>publicada en internet gratis</b> con un link que puedes compartir.</p>
+${EX('Abre cualquier página web en tu computadora, haz clic derecho y elige "Ver código fuente". No te asustes: en unas clases vas a entender gran parte de lo que ves ahí.')}`},
+{m:'Módulo 1 · Empezar',t:'Prepara tus herramientas',min:8,h:`${V('Instalar VS Code','clase2.mp4')}
+<p>Para crear páginas web solo necesitas dos cosas, y las dos son <b>gratis</b>:</p>
+<ol><li><b>Un navegador</b>: Google Chrome es el más cómodo para aprender.</li><li><b>Un editor de código</b>: usaremos <b>Visual Studio Code</b> (VS Code). Descárgalo en <code>code.visualstudio.com</code> e instálalo como cualquier programa.</li></ol>
+<h3>Crea tu carpeta de proyecto</h3>
+<ol><li>En tu escritorio crea una carpeta llamada <code>mi-pagina</code>.</li><li>Abre VS Code → <b>File → Open Folder</b> y elige esa carpeta.</li><li>Instala la extensión <b>Live Server</b> (en el ícono de cuadritos de la izquierda, búscala y dale Install). Te deja ver tus cambios al instante.</li></ol>
+${TIP('Todo lo de tu página (archivos, imágenes) va dentro de esa misma carpeta. Así nunca se te pierde nada.')}
+${EX('Instala VS Code y Live Server, y crea tu carpeta mi-pagina. ¡Ya estás listo para escribir tu primer código!')}`},
+{m:'Módulo 1 · Empezar',t:'Tu primer archivo HTML',min:10,h:`${V('Tu primer HTML','clase3.mp4')}
+<p>Dentro de tu carpeta crea un archivo nuevo llamado <code>index.html</code> (index es el nombre de la página principal de cualquier web). Escribe esto:</p>
+${C(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi primera página</title>
+</head>
+<body>
+  <h1>¡Hola mundo! 👋</h1>
+  <p>Esta es mi primera página web.</p>
+</body>
+</html>`)}
+<p>Guarda (<code>Ctrl + S</code>), haz clic derecho en el archivo y elige <b>Open with Live Server</b>. ¡Tu página se abre en el navegador!</p>
+<h3>¿Qué significa cada parte?</h3>
+<ul><li><code>&lt;head&gt;</code>: información para el navegador (el título de la pestaña, idioma, etc.). No se ve en la página.</li><li><code>&lt;body&gt;</code>: todo lo que <b>sí se ve</b>.</li><li><code>&lt;meta name="viewport"…&gt;</code>: hace que tu página se vea bien en celular. Siempre ponla.</li></ul>
+<div class="plabel"><span>🧪 Pruébalo aquí mismo: cambia el texto y mira el resultado</span><span>Vista previa</span></div>
+<div class="play" data-play><textarea spellcheck="false"><h1>¡Hola mundo! 👋</h1>
+<p>Esta es mi primera página web.</p></textarea><iframe></iframe></div>
+${EX('Cambia el título por tu nombre y escribe un párrafo contando qué tipo de página te gustaría crear.')}`},
+{m:'Módulo 2 · HTML',t:'Etiquetas: títulos, párrafos y énfasis',min:9,h:`${V('Etiquetas de texto','clase4.mp4')}
+<p>HTML funciona con <b>etiquetas</b>: palabras entre <code>&lt; &gt;</code> que envuelven el contenido. Casi todas tienen apertura y cierre: <code>&lt;p&gt;texto&lt;/p&gt;</code>.</p>
+${C(`<h1>Título principal (solo uno por página)</h1>
+<h2>Subtítulo de sección</h2>
+<h3>Subtítulo más pequeño</h3>
+<p>Un párrafo normal con <strong>texto importante</strong> y <em>texto en cursiva</em>.</p>`)}
+${TIP('Usa los títulos en orden (h1, luego h2, luego h3). Google los usa para entender de qué trata tu página.')}
+<div class="play" data-play><textarea spellcheck="false"><h1>Café Aurora</h1>
+<h2>Nuestro menú</h2>
+<p>Café de especialidad <strong>recién hecho</strong> todos los días.</p></textarea><iframe></iframe></div>
+${EX('Crea la estructura de texto de un negocio inventado: un h1 con el nombre, un h2 "Quiénes somos" con un párrafo, y otro h2 "Servicios".')}`},
+{m:'Módulo 2 · HTML',t:'Enlaces, imágenes y botones',min:11,h:`${V('Enlaces e imágenes','clase5.mp4')}
+<h3>Enlaces</h3>
+${C(`<a href="https://wa.me/50300000000">Escríbenos por WhatsApp</a>
+<a href="#contacto">Ir a la sección de contacto</a>`)}
+<p>El atributo <code>href</code> dice a dónde lleva el enlace. Puede ser otra página o una sección de la tuya (con <code>#</code>).</p>
+<h3>Imágenes</h3>
+${C(`<img src="foto.jpg" alt="Taza de café con arte latte">`)}
+<p>Guarda la imagen dentro de tu carpeta y escribe su nombre en <code>src</code>. El <code>alt</code> describe la imagen para personas que no pueden verla y para Google. <b>Siempre ponlo.</b></p>
+<h3>Botones</h3>
+${C(`<a class="boton" href="#contacto">Pide tu cotización</a>`)}
+${TIP('En las landing pages, los "botones" casi siempre son enlaces con estilo de botón. El estilo se lo damos con CSS en el Módulo 3.')}
+<div class="play" data-play><textarea spellcheck="false"><h2>Visítanos</h2>
+<p>Estamos en el centro de la ciudad.</p>
+<a href="https://www.google.com/maps">Ver en el mapa</a></textarea><iframe></iframe></div>
+${EX('Agrega a tu página un enlace a tu red social favorita y una imagen con su alt.')}`},
+{m:'Módulo 2 · HTML',t:'Listas y secciones',min:9,h:`${V('Listas y secciones','clase6.mp4')}
+${C(`<ul>
+  <li>Diseño moderno</li>
+  <li>Rápida en celular</li>
+</ul>
+
+<ol>
+  <li>Escríbenos</li>
+  <li>Te enviamos la cotización</li>
+</ol>`)}
+<p><code>&lt;ul&gt;</code> es una lista con puntos y <code>&lt;ol&gt;</code> una lista numerada.</p>
+<h3>Organiza tu página en secciones</h3>
+${C(`<header> logo y menú </header>
+<main>
+  <section id="inicio"> ... </section>
+  <section id="servicios"> ... </section>
+  <section id="contacto"> ... </section>
+</main>
+<footer> © 2026 Mi negocio </footer>`)}
+${TIP('Las secciones con id te permiten hacer enlaces que bajan directo a esa parte: href="#servicios".')}
+<div class="play" data-play><textarea spellcheck="false"><section id="servicios">
+  <h2>Servicios</h2>
+  <ul>
+    <li>Corte clásico</li>
+    <li>Barba</li>
+  </ul>
+</section></textarea><iframe></iframe></div>
+${EX('Organiza tu página en header, main (con 3 secciones) y footer.')}`},
+{m:'Módulo 3 · CSS',t:'Conecta tu CSS y usa colores',min:10,h:`${V('Tu primer CSS','clase7.mp4')}
+<p>Crea un archivo <code>estilos.css</code> en tu carpeta y conéctalo dentro del <code>&lt;head&gt;</code> de tu HTML:</p>
+${C(`<link rel="stylesheet" href="estilos.css">`)}
+<p>En CSS eliges <b>qué</b> quieres cambiar (selector) y <b>cómo</b> (propiedades):</p>
+${C(`body {
+  background: #101116;
+  color: #ffffff;
+}
+
+h1 {
+  color: #3D6BFF;
+}`)}
+${TIP('Los colores se escriben en código hexadecimal (#3D6BFF). Busca "color picker" en Google para encontrar el código de cualquier color.')}
+<div class="play" data-play><textarea spellcheck="false"><style>
+  body { background: #101116; color: white; }
+  h1 { color: #3D6BFF; }
+</style>
+<h1>Mi negocio</h1>
+<p>Cambia los colores de arriba 👆</p></textarea><iframe></iframe></div>
+${EX('Elige 2 colores para tu marca (uno de fondo y uno de acento) y aplícalos al body y a los títulos.')}`},
+{m:'Módulo 3 · CSS',t:'Tipografía y tamaños',min:9,h:`${V('Tipografía','clase8.mp4')}
+${C(`body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 700;
+}`)}
+<p>Para usar fuentes bonitas gratis entra a <b>Google Fonts</b>, elige una, copia el <code>&lt;link&gt;</code> que te dan y pégalo en tu <code>&lt;head&gt;</code>.</p>
+${TIP('Usa máximo 2 tipografías: una para títulos y otra para textos. Más que eso se ve desordenado.')}
+<div class="play" data-play><textarea spellcheck="false"><style>
+  body { font-family: Georgia, serif; line-height: 1.6; }
+  h1 { font-size: 44px; letter-spacing: -1px; }
+</style>
+<h1>Pastelería Miel</h1>
+<p>Pasteles para tu día especial.</p></textarea><iframe></iframe></div>
+${EX('Busca una fuente en Google Fonts para los títulos de tu página y conéctala.')}`},
+{m:'Módulo 3 · CSS',t:'Espacios y botones bonitos',min:11,h:`${V('Espaciado y botones','clase9.mp4')}
+<p>Todo en una página es una "caja". Puedes controlar su espacio interno (<code>padding</code>), su espacio externo (<code>margin</code>) y sus bordes (<code>border-radius</code>).</p>
+${C(`.boton {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #3D6BFF;
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.boton:hover {
+  background: #6E8FFF;
+}`)}
+${TIP(':hover es cuando pasas el mouse por encima. Pequeños cambios así hacen que tu página se sienta profesional.')}
+<div class="play" data-play><textarea spellcheck="false"><style>
+  body{font-family:Arial;padding:30px}
+  .boton{display:inline-block;padding:14px 28px;background:#3D6BFF;color:#fff;text-decoration:none;border-radius:999px;font-weight:600}
+  .boton:hover{background:#6E8FFF}
+</style>
+<a class="boton" href="#">Pide tu cotización</a></textarea><iframe></iframe></div>
+${EX('Dale estilo de botón al enlace principal de tu página, con un color distinto al pasar el mouse.')}`},
+{m:'Módulo 3 · CSS',t:'Flexbox: acomoda cosas en fila',min:12,h:`${V('Flexbox','clase10.mp4')}
+<p><b>Flexbox</b> es la forma más fácil de poner elementos uno al lado del otro y centrarlos.</p>
+${C(`.tarjetas {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  flex: 1;
+  min-width: 220px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #171A23;
+}`)}
+${TIP('flex-wrap: wrap hace que, si no caben, las tarjetas bajen a la siguiente fila. ¡Perfecto para celulares!')}
+<div class="play" data-play><textarea spellcheck="false"><style>
+  body{font-family:Arial;background:#101116;color:#fff;padding:20px}
+  .tarjetas{display:flex;gap:16px;flex-wrap:wrap}
+  .tarjeta{flex:1;min-width:140px;padding:20px;border-radius:16px;background:#232838}
+</style>
+<div class="tarjetas">
+  <div class="tarjeta">☕ Café</div>
+  <div class="tarjeta">🥐 Pan</div>
+  <div class="tarjeta">🍰 Postres</div>
+</div></textarea><iframe></iframe></div>
+${EX('Crea una sección de 3 tarjetas de servicios usando Flexbox.')}`},
+{m:'Módulo 4 · Tu proyecto',t:'Arma tu landing page',min:15,h:`${V('Proyecto final parte 1','clase11.mp4')}
+<p>¡Es hora de juntar todo! Una buena landing page tiene estas partes:</p>
+<ol><li><b>Hero</b>: título fuerte + frase + botón principal.</li><li><b>Beneficios o servicios</b>: 3 tarjetas.</li><li><b>Prueba</b>: fotos, ejemplos o detalles de tu trabajo.</li><li><b>Contacto</b>: botón a WhatsApp o correo.</li></ol>
+<p>Aquí tienes una plantilla base para empezar. Cópiala en tu <code>index.html</code> y cámbiala a tu gusto:</p>
+${C(`<header class="hero">
+  <h1>Café Aurora</h1>
+  <p>Café de especialidad en el centro de la ciudad.</p>
+  <a class="boton" href="#contacto">Haz tu pedido</a>
+</header>
+
+<section class="tarjetas">
+  <div class="tarjeta"><h3>☕ Café</h3><p>Granos seleccionados.</p></div>
+  <div class="tarjeta"><h3>🥐 Panadería</h3><p>Horneado cada mañana.</p></div>
+  <div class="tarjeta"><h3>📍 Ubicación</h3><p>Abierto de 7 a 7.</p></div>
+</section>
+
+<section id="contacto">
+  <h2>¿Hablamos?</h2>
+  <a class="boton" href="https://wa.me/50300000000">Escríbenos por WhatsApp</a>
+</section>`)}
+${EX('Arma tu landing page con las 4 partes. Usa tu negocio o uno inventado.')}`},
+{m:'Módulo 4 · Tu proyecto',t:'Que se vea bien en celular',min:10,h:`${V('Responsive','clase12.mp4')}
+<p>Más del 70% de las personas van a ver tu página desde el celular. Con <b>media queries</b> cambias el diseño cuando la pantalla es pequeña:</p>
+${C(`/* Computadora */
+h1 { font-size: 56px; }
+
+/* Celular: pantallas de menos de 600px */
+@media (max-width: 600px) {
+  h1 { font-size: 36px; }
+  .tarjetas { flex-direction: column; }
+}`)}
+${TIP('En Chrome presiona F12 y luego el ícono del celular 📱 para ver cómo se ve tu página en distintos teléfonos.')}
+${EX('Revisa tu landing en modo celular y ajusta los tamaños de títulos y espacios con una media query.')}`},
+{m:'Módulo 4 · Tu proyecto',t:'Publica tu página gratis',min:10,h:`${V('Publicar en internet','clase13.mp4')}
+<p>¡El último paso! Vamos a publicar tu página para que cualquiera la vea con un link.</p>
+<ol><li>Entra a <b>app.netlify.com/drop</b>.</li><li><b>Arrastra tu carpeta</b> <code>mi-pagina</code> a la página.</li><li>En segundos te da un link como <code>tu-pagina.netlify.app</code>. ¡Ya está en internet! 🎉</li></ol>
+${TIP('Más adelante puedes comprar tu propio dominio (como tunegocio.com) y conectarlo. También puedes usar Vercel o GitHub Pages, que también son gratis.')}
+<h3>🏁 ¡Felicidades!</h3>
+<p>Terminaste Web Starter. Ya sabes crear y publicar una página web desde cero. Comparte tu link con nosotros en <a href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a>: nos encantará verla.</p>
+${EX('Publica tu landing page y mándale el link a 3 personas para que te den su opinión.')}`}
+];
+let cur=store.get('cur',0);
+const done=new Set(store.get('done',[]));
+function progress(){const p=Math.round(done.size/COURSE.length*100);['#pBar','#pBar2'].forEach(s=>$(s).style.width=p+'%');$('#pTxt').textContent=p+'% completado';$('#pTxt2').textContent=p+'% · '+done.size+' de '+COURSE.length+' clases';}
+function renderTOC(){let h='',last='';COURSE.forEach((l,i)=>{if(l.m!==last){h+=`<h4>${l.m}</h4>`;last=l.m}h+=`<button class="ls${i===cur?' on':''}${done.has(i)?' done':''}" data-l="${i}"><span class="d">${done.has(i)?'✓':i+1}</span>${l.t}</button>`});$('#toc').innerHTML=h;}
+function renderLesson(){const l=COURSE[cur];
+ $('#lesson').innerHTML=`<div class="mod">${l.m}</div><h2>${l.t}</h2><div class="meta">Clase ${cur+1} de ${COURSE.length} · ⏱ ${l.min} min</div>${l.h}
+ ${cur===COURSE.length-1?`<div class="grad"><div style="font-size:54px">🎓</div><h3>¡Felicidades, terminaste Web Starter!</h3><p>Ya sabes crear y publicar una página web desde cero.</p></div>`:''}<div class="more"><div class="e">🚀</div><div><b>¿Quieres aprender algo más?</b><span>Escríbenos y te contamos sobre la Mentoría 1:1 y los próximos cursos.</span></div><a class="btn" href="mailto:veltique.studio@gmail.com?subject=${encodeURIComponent('Quiero aprender más · Web Starter')}">¡Contáctanos! ✉️</a></div>
+ <div class="nav2"><button class="btn s" data-prev ${cur===0?'disabled style="opacity:.4"':''}>← Anterior</button><button class="btn" data-done>${done.has(cur)?'✓ Completada · Siguiente →':'Marcar como completada →'}</button></div>`;
+ document.querySelectorAll('[data-play]').forEach(p=>{const ta=p.querySelector('textarea'),fr=p.querySelector('iframe');const up=()=>{fr.srcdoc='<meta charset="utf-8"><style>body{font-family:Arial,sans-serif;padding:16px}</style>'+ta.value};ta.addEventListener('input',up);up()});
+ renderTOC();progress();store.set('cur',cur);}
+document.addEventListener('click',e=>{
+ const l=e.target.closest('[data-l]');if(l){cur=+l.dataset.l;renderLesson();scrollTo({top:0,behavior:'smooth'});return}
+ if(e.target.closest('[data-done]')){done.add(cur);store.set('done',[...done]);if(cur<COURSE.length-1)cur++;renderLesson();scrollTo({top:0,behavior:'smooth'});return}
+ if(e.target.closest('[data-prev]')&&cur>0){cur--;renderLesson();scrollTo({top:0,behavior:'smooth'});return}
+ const rt=e.target.closest('[data-rate]');if(rt){const v=rt.closest('.player').querySelector('video');v.playbackRate=+rt.dataset.rate;rt.parentElement.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('on',b===rt));return}
+ const fs=e.target.closest('[data-fs]');if(fs){const v=fs.closest('.player').querySelector('video');(v.requestFullscreen||v.webkitEnterFullscreen||function(){}).call(v);return}
+ const cp=e.target.closest('.copy');if(cp){const txt=cp.parentElement.querySelector('code').textContent;try{navigator.clipboard.writeText(txt)}catch(er){}cp.textContent='¡Copiado!';setTimeout(()=>cp.textContent='Copiar',1400)}
+});
+progress();
+
+
+// ----- help ("¿Necesitas ayuda?") : free version, FAQ + write to us -----
+const FAQ=[
+ {k:['instalar','descargar','vs code','visual studio','editor','code'],a:'VS Code se descarga gratis en code.visualstudio.com. Elige tu sistema (Windows o Mac), abre el archivo descargado y dale "Siguiente" hasta terminar. Luego ábrelo desde tu menú de inicio.'},
+ {k:['live server','no se actualiza','no veo cambios','no cambia','abrir en navegador','abrir con'],a:'Revisa 3 cosas: 1) que instalaste la extensión Live Server, 2) que guardaste el archivo (Ctrl + S), 3) que abriste con clic derecho en index.html → "Open with Live Server". Si no aparece la opción, cierra y vuelve a abrir VS Code.'},
+ {k:['no se ve','no aparece','pantalla en blanco','blanco','no funciona','error'],a:'Cuando algo no aparece casi siempre es una etiqueta sin cerrar. Revisa que cada <etiqueta> tenga su </etiqueta>, que guardaste (Ctrl + S) y que el archivo se llame exactamente index.html (sin .txt al final).'},
+ {k:['imagen','foto','img','no carga la imagen'],a:'Para que una imagen se vea: 1) guárdala dentro de tu carpeta mi-pagina, 2) escribe su nombre exacto en src, con la extensión (foto.jpg no es lo mismo que foto.png), 3) cuida mayúsculas y minúsculas: Foto.jpg y foto.jpg son distintos.'},
+ {k:['css','estilo','color','no se aplica','no cambia el color'],a:'Si tu CSS no se aplica: revisa que el <link rel="stylesheet" href="estilos.css"> esté dentro del <head>, que el archivo se llame igual, y que cada propiedad termine en punto y coma (;). Las llaves { } también deben cerrar.'},
+ {k:['etiqueta','que es html','html'],a:'HTML es la estructura de la página: dice qué hay (títulos, párrafos, imágenes, botones). Se escribe con etiquetas como <h1>Título</h1>: una de apertura y una de cierre con la barra /.'},
+ {k:['flex','flexbox','fila','centr','al lado','alinear'],a:'Para poner cosas una al lado de otra, pon display: flex; en el contenedor (el padre). Para centrarlas usa justify-content: center; (horizontal) y align-items: center; (vertical). Agrega gap: 20px; para separarlas.'},
+ {k:['celular','responsive','movil','telefono','media query'],a:'Para que se vea bien en celular: 1) asegúrate de tener la etiqueta <meta name="viewport"…> en el head, 2) usa @media (max-width: 600px) { … } para cambiar tamaños en pantallas pequeñas, 3) pruébalo en Chrome con F12 y el ícono del celular.'},
+ {k:['publicar','internet','subir','netlify','link','dominio'],a:'Para publicar gratis: entra a app.netlify.com/drop y arrastra tu carpeta completa. En segundos te da un link para compartir. Más adelante puedes conectar un dominio propio (como tunegocio.com).'},
+ {k:['codigo fuente','ver codigo','clic derecho'],a:'Haz clic derecho en un espacio vacío de cualquier página y elige "Ver código fuente" (o presiona Ctrl + U). Se abre una pestaña con el HTML de esa página. ¡No te asustes, es normal que se vea complicado al principio!'}
+];
+const HQ=['No veo mis cambios','Mi imagen no carga','Mi CSS no funciona','¿Cómo lo publico?'];
+const nrm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function hAdd(txt,who,html){const d=document.createElement('div');d.className='hm '+who;if(html)d.innerHTML=html;else d.textContent=txt;$('#hlog').appendChild(d);$('#hlog').scrollTop=1e6}
+function hAnswer(q){const n=nrm(q);let best=null,sc=0;FAQ.forEach(f=>{const c=f.k.filter(k=>n.includes(nrm(k))).length;if(c>sc){sc=c;best=f}});
+ const l=COURSE[cur];const mail='mailto:veltique.studio@gmail.com?subject='+encodeURIComponent('Duda · Web Starter · Clase '+(cur+1))+'&body='+encodeURIComponent('Hola VELTIQUE, tengo una duda en la clase "'+l.t+'":\n\n'+q+'\n\n(Si puedes, adjunta una captura de pantalla de tu código)');
+ if(best)hAdd('', 'ai', esc(best.a)+`<br><span class="small">¿No se resolvió? Escríbenos y te ayudamos personalmente.</span><br><a class="btn s" href="${mail}">✉️ Escribir mi duda</a>`);
+ else hAdd('','ai',`Buena pregunta. Para ayudarte bien, mándanos tu duda con una captura de tu código y te respondemos personalmente en menos de 24 horas. 🙌<br><a class="btn" href="${mail}">✉️ Enviar mi duda</a>`)}
+function hOpen(o){$('#help').classList.toggle('open',o);if(o){$('#hctx').textContent='Clase '+(cur+1)+' · '+COURSE[cur].t;if(!$('#hlog').children.length)hAdd('¡Hola! 👋 Cuéntame qué se te complicó en esta clase y te ayudo. También puedes tocar una de las preguntas frecuentes.','ai');$('#hq').innerHTML=HQ.map(x=>`<button type="button">${x}</button>`).join('');$('#hin').focus()}}
+$('#helpBtn').onclick=()=>hOpen(!$('#help').classList.contains('open'));$('#hclose').onclick=()=>hOpen(false);
+$('#hq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hAdd(b.textContent,'me');setTimeout(()=>hAnswer(b.textContent),350)}});
+$('#hf').addEventListener('submit',e=>{e.preventDefault();const v=$('#hin').value.trim();if(!v)return;hAdd(v,'me');$('#hin').value='';setTimeout(()=>hAnswer(v),400)});
+const _go=go;go=function(v){_go(v);$('#helpBtn').classList.toggle('show',v==='course');if(v!=='course')hOpen(false)};
+
+// ----- project brief -----
+const B=store.get('brief',{step:0,name:'',biz:'',goal:[],secs:['Inicio','Servicios','Contacto'],color:'#3D6BFF',style:'',refs:'',ideas:'',wa:'',email:'',sent:false});
+const SECS=['Inicio','Quiénes somos','Servicios','Menú / Catálogo','Galería','Precios','Testimonios reales','Ubicación','Contacto','Reservas / Pedidos'];
+const GOALS=['Que me encuentren en Google','Recibir mensajes por WhatsApp','Mostrar mis productos','Recibir reservas','Verme más profesional','Vender en línea'];
+const COLS=['#3D6BFF','#101116','#C2185B','#22C07A','#FF7A1A','#7C4DFF','#C9A37E','#E53935'];
+const STY=['Moderno y oscuro','Limpio y claro','Elegante','Divertido y colorido','Minimalista'];
+const save=()=>store.set('brief',B);
+function chips(list,sel,key,multi=true){return `<div class="chips">${list.map(x=>`<button type="button" class="chip${(multi?sel.includes(x):sel===x)?' on':''}" data-chip="${key}" data-v="${x}">${x}</button>`).join('')}</div>`}
+function renderBrief(){
+ const f=$('#brief');const N=5;
+ if(B.sent){f.innerHTML=`<div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="font-size:26px">¡Listo! Recibimos tus ideas 🎉</h3><p class="small" style="font-size:15px;margin:10px 0 18px;line-height:1.6">Revisamos todo y te escribimos en menos de 24 horas para confirmar detalles y fechas de entrega. Puedes editar tus respuestas cuando quieras.</p><div class="sum">${esc(summary())}</div><button class="btn s" data-edit>Editar mis respuestas</button>`;return}
+ const st=`<div class="steps">${Array.from({length:N},(_,i)=>`<span class="${i<=B.step?'on':''}"></span>`).join('')}</div>`;
+ let q='';
+ if(B.step===0)q=`<div class="fq"><h3>Tu negocio</h3><p class="h">Paso 1 de 5 · Lo básico para empezar.</p><label>Nombre de tu negocio</label><input type="text" data-k="name" value="${esc(B.name)}" placeholder="Ej: Café Aurora"><label>¿A qué se dedica?</label><textarea class="f" data-k="biz" placeholder="Ej: Cafetería de especialidad con postres caseros, en el centro de la ciudad.">${esc(B.biz)}</textarea></div>`;
+ if(B.step===1)q=`<div class="fq"><h3>¿Qué quieres lograr?</h3><p class="h">Paso 2 de 5 · Elige todas las que apliquen.</p>${chips(GOALS,B.goal,'goal')}</div>`;
+ if(B.step===2)q=`<div class="fq"><h3>Secciones de tu página</h3><p class="h">Paso 3 de 5 · ¿Qué partes quieres que tenga?</p>${chips(SECS,B.secs,'secs')}</div>`;
+ if(B.step===3)q=`<div class="fq"><h3>Estilo y colores</h3><p class="h">Paso 4 de 5 · Así sabremos cómo se debe sentir tu marca.</p><label>Color principal</label><div class="sw">${COLS.map(c=>`<button type="button" class="${B.color===c?'on':''}" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div><label>Estilo</label>${chips(STY,B.style,'style',false)}<label>Páginas que te gustan (links, opcional)</label><input type="url" data-k="refs" value="${esc(B.refs)}" placeholder="https://..."></div>`;
+ if(B.step===4)q=`<div class="fq"><h3>Tus ideas y contacto</h3><p class="h">Paso 5 de 5 · Cuéntanos todo lo que imaginas.</p><label>Tus ideas (todo lo que se te ocurra)</label><textarea class="f" data-k="ideas" placeholder="Ej: Quiero que se vea el menú con fotos, un botón grande para pedir por WhatsApp y que se note que somos un lugar acogedor.">${esc(B.ideas)}</textarea><label>WhatsApp</label><input type="text" data-k="wa" value="${esc(B.wa)}" placeholder="+503 ..."><label>Correo</label><input type="email" data-k="email" value="${esc(B.email)}" placeholder="tu@correo.com"><p class="small mt">📸 Tus fotos y logo nos los puedes mandar por WhatsApp o correo después de enviar esto.</p></div>`;
+ f.innerHTML=st+q+`<div class="nav2"><button class="btn s" data-bprev ${B.step===0?'disabled style="opacity:.4"':''}>← Atrás</button><button class="btn" data-bnext>${B.step===N-1?'Enviar mis ideas ✉️':'Siguiente →'}</button></div>`;
+}
+function summary(){return `Negocio: ${B.name}\nA qué se dedica: ${B.biz}\nObjetivos: ${B.goal.join(', ')}\nSecciones: ${B.secs.join(', ')}\nColor principal: ${B.color}\nEstilo: ${B.style}\nReferencias: ${B.refs}\nIdeas: ${B.ideas}\nWhatsApp: ${B.wa}\nCorreo: ${B.email}`}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){B[k]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-chip]');if(c){const k=c.dataset.chip,v=c.dataset.v;if(Array.isArray(B[k])){B[k]=B[k].includes(v)?B[k].filter(x=>x!==v):[...B[k],v]}else B[k]=v;save();renderBrief();return}
+ const col=e.target.closest('[data-col]');if(col){B.color=col.dataset.col;save();renderBrief();return}
+ if(e.target.closest('[data-bnext]')){if(B.step<4){B.step++;save();renderBrief()}else{B.sent=true;save();renderBrief();location.href='mailto:veltique.studio@gmail.com?subject='+encodeURIComponent('Ideas para mi página · '+B.name)+'&body='+encodeURIComponent(summary())}scrollTo({top:0,behavior:'smooth'});return}
+ if(e.target.closest('[data-bprev]')&&B.step>0){B.step--;save();renderBrief();return}
+ if(e.target.closest('[data-edit]')){B.sent=false;B.step=0;save();renderBrief()}
+});
+
+// ===== motion =====
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer: fine)').matches;
+function reveal(root){if(reduce)return;root.querySelectorAll('.hello,.card,.lock,.box,.form,.side,.note').forEach((el,i)=>{el.classList.remove('in');el.classList.add('rv');el.style.setProperty('--d',(Math.min(i,8)*.07)+'s');void el.offsetWidth;el.classList.add('in')})}
+const _go2=go;go=function(v){if(reduce){_go2(v);return}const c=document.getElementById('curt');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');setTimeout(()=>{_go2(v);reveal(document.getElementById('v-'+v))},280)};
+
+if(fine&&!reduce){
+ const ring=document.getElementById('ring');let rx=-99,ry=-99,px=-99,py=-99;
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;ring.classList.add('on');ring.classList.toggle('big',!!e.target.closest('a,button,input,textarea,.ls'))},{passive:true});
+ (function loop(){rx+=(px-rx)*.2;ry+=(py-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');document.querySelectorAll('.card').forEach(k=>{if(k!==c)k.style.transform=''});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(900px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg) translateY(-4px)`});
+ document.addEventListener('pointermove',e=>{document.querySelectorAll('.btn').forEach(b=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;if(Math.abs(dx)<r.width/2+30&&Math.abs(dy)<r.height/2+30)b.style.transform=`translate(${dx*.15}px,${dy*.25}px)`;else b.style.transform=''})},{passive:true});
+}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);const s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+// progress count-up
+const _prog=progress;progress=function(){_prog();if(reduce)return;const el=document.getElementById('pTxt');const end=Math.round(done.size/COURSE.length*100);let t0=performance.now();(function st(now){const k=Math.min((now-t0)/700,1);el.textContent=Math.round(end*(1-(1-k)**3))+'% completado';if(k<1)requestAnimationFrame(st)})(t0)};
+
+// ===== access gate =====
+let ACCESS=null;
+async function gate(k){
+ try{const r=await fetch('/api/verify?k='+encodeURIComponent(k),{cache:'no-store'});const j=await r.json();if(!j.ok)return false;ACCESS=j;store.set('key',k);
+  document.querySelectorAll('[data-item]').forEach(c=>c.style.display=j.items.includes(c.dataset.item)?'':'none');
+  document.getElementById('ownerB').style.display=j.owner?'':'none';document.getElementById('hiName').textContent=j.name&&!j.owner?', '+j.name:'';
+  go('home');return true}catch(e){return false}}
+(async()=>{const u=new URL(location.href);let k=u.searchParams.get('k');if(k){history.replaceState(null,'',location.pathname)}else k=store.get('key','');
+ if(!(k&&await gate(k))){go('lock')}})();
+document.getElementById('kform').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('kin').value.trim();document.getElementById('kerr').textContent='';if(!v)return;
+ const k=v.includes('k=')?new URL(v,location.origin).searchParams.get('k'):v;if(!(await gate(k)))document.getElementById('kerr').textContent='Ese código no es válido. Revisa el link que te enviamos o escríbenos.'});
+const _go3=go;go=function(v){if(v!=='lock'&&!ACCESS){_go3('lock');return}if(ACCESS&&((v==='course'&&!ACCESS.items.includes('course'))||(v==='project'&&!ACCESS.items.includes('project')))){_go3('home');return}_go3(v)};
+</script>
+</body></html>

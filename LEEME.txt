@@ -27,3 +27,22 @@ Las claves se guardan en Vercel (nunca dentro del código).
 
 Para probar sin dinero real: usa las claves de la pestaña "Sandbox" y PAYPAL_MODE = sandbox.
 Para vender cursos cuando estén listos: se agregan en api/_paypal.js y en SELLABLE (index.html).
+
+=========================================================
+VELTIQUE · Mi área (curso) y Panel de dueño
+=========================================================
+- Área de clientes:  https://veltique.vercel.app/area/
+- Panel de dueño:    https://veltique.vercel.app/area/admin.html
+
+Para activarlo, en Vercel → Settings → Environment Variables agrega:
+   ACCESS_SECRET   = una frase larga y secreta inventada por ti (ej: 40 letras y números al azar)
+   ADMIN_PASSWORD  = tu contraseña de dueño (no la compartas)
+Luego: Deployments → Redeploy.
+
+Cómo vender (manual):
+ 1. El cliente paga (transferencia o Wompi) y te manda el comprobante.
+ 2. Revisa en tu banco/Wompi que el dinero SÍ llegó.
+ 3. Entra al Panel de dueño, escribe su nombre, marca lo que compró y genera el link.
+ 4. Envíale ese link. Solo con ese link puede entrar.
+
+Para entrar tú a ver todo: en /area/ escribe como código  owner:TUCONTRASEÑA

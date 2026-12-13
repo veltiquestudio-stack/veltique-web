@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Panel de dueño · VELTIQUE</title>
+<style>body{margin:0;min-height:100vh;background:radial-gradient(800px 500px at 80% -10%,rgba(61,107,255,.25),transparent 60%),#101116;color:#F3F6FC;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;padding:20px}
+.c{width:min(560px,100%);padding:32px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045)}h1{margin:0 0 6px;font-size:28px}p{color:#A9B5C8;line-height:1.5}
+label{display:block;font-size:14px;color:#A9B5C8;margin:16px 0 8px}input[type=text],input[type=password]{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.3);color:#fff;font-size:15px}
+.ck{display:flex;gap:16px;margin-top:6px}.ck label{display:flex;gap:8px;align-items:center;margin:0;color:#fff}
+button{margin-top:20px;width:100%;min-height:48px;border:0;border-radius:999px;background:#3D6BFF;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.out{margin-top:20px;padding:16px;border-radius:14px;background:rgba(34,192,122,.1);border:1px solid rgba(34,192,122,.45);word-break:break-all;display:none}.err{color:#FF8A8A;margin-top:12px}</style></head><body>
+<div class="c"><h1>👑 Panel de dueño</h1><p>Cuando confirmes en tu banco o en Wompi que el dinero <b>sí llegó</b>, genera aquí el link personal del cliente y envíaselo.</p>
+<label>Tu contraseña de dueño</label><input type="password" id="pw" autocomplete="current-password">
+<label>Nombre del cliente</label><input type="text" id="nm" placeholder="Ej: Ana López">
+<label>¿Qué compró?</label><div class="ck"><label><input type="checkbox" value="course" checked> Curso Web Starter</label><label><input type="checkbox" value="project"> Proyecto de página web</label></div>
+<button id="go">Generar link de acceso</button><div class="err" id="er"></div>
+<div class="out" id="out"><b>✅ Link listo:</b><br><span id="lk"></span><button id="cp" style="margin-top:12px">Copiar link</button></div>
+<p style="margin-top:22px;font-size:13px">Para entrar tú a ver todo: abre <b>/area</b> y escribe como código <code>owner:</code> seguido de tu contraseña.</p></div>
+<script>
+document.getElementById('go').onclick=async()=>{const er=document.getElementById('er');er.textContent='';
+ const items=[...document.querySelectorAll('.ck input:checked')].map(x=>x.value);
+ const r=await fetch('/api/admin-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value,name:document.getElementById('nm').value,items})});
+ const j=await r.json().catch(()=>({}));if(!r.ok){er.textContent=j.error==='bad_password'?'Contraseña incorrecta.':j.error==='not_configured'?'Falta configurar ACCESS_SECRET y ADMIN_PASSWORD en Vercel.':'Error, intenta de nuevo.';return}
+ const link=location.origin+'/area/?k='+encodeURIComponent(j.token);document.getElementById('lk').textContent=link;document.getElementById('out').style.display='block'};
+document.getElementById('cp').onclick=()=>{navigator.clipboard.writeText(document.getElementById('lk').textContent);document.getElementById('cp').textContent='¡Copiado!'};
+</script></body></html>

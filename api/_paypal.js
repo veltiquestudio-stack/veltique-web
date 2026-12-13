@@ -1,6 +1,6 @@
 // Shared PayPal helpers (server only). Secrets come from Vercel environment variables.
 const PRODUCTS = {
-  mentoria: { price: '35.00', name: { es: 'Mentoría 1:1 (60 min)', en: '1:1 Mentoring (60 min)' } }
+  'web-starter': { price: '20.00', name: { es: 'Curso Web Starter', en: 'Web Starter course' }, items: ['course'] }
   // Courses are added here when their content is ready:
   // 'web-starter': { price: '20.00', ... }, 'responsive-pro': { price: '39.00', ... }
 };

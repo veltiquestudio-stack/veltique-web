@@ -1,4 +1,5 @@
 const { PRODUCTS, base, token, body } = require('./_paypal');
+const access = require('./_access');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   try {
@@ -23,7 +24,8 @@ module.exports = async (req, res) => {
     res.status(200).json({
       ok: true, item, orderId: j.id, captureId: cap.id,
       email: payer.email_address || '', name: ((payer.name || {}).given_name || ''),
-      booking: process.env.BOOKING_URL || ''
+      booking: process.env.BOOKING_URL || '',
+      access: access.secret() ? '/area/?k=' + encodeURIComponent(access.make(p.items || ['course'], ((payer.name || {}).given_name || ''))) : ''
     });
   } catch (e) {
     res.status(e.message === 'not_configured' ? 503 : 500).json({ error: e.message });
