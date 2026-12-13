@@ -1,23 +1,29 @@
-VELTIQUE — Página web oficial
-=============================
+VELTIQUE · Cómo activar los pagos con PayPal (y tarjeta)
+=========================================================
 
-Archivos de esta carpeta (no les cambies el nombre):
-- index.html ...... la página web completa
-- favicon.svg ..... el iconito de la pestaña del navegador
-- icon-180.png .... el ícono que aparece si alguien guarda la web en su celular
-- og-image.png .... la imagen que sale al compartir el link en WhatsApp o redes
+La web ya tiene el sistema listo. Solo necesita tus claves de PayPal.
+Las claves se guardan en Vercel (nunca dentro del código).
 
-CÓMO PUBLICARLA (gratis)
-1. Entra a app.netlify.com/drop e inicia sesión.
-2. Arrastra esta carpeta completa ("VELTIQUE web") al recuadro.
-3. Listo: Netlify te da un link que termina en .netlify.app
+1) Crear tus claves en PayPal
+   - Entra a https://developer.paypal.com con tu cuenta de PayPal.
+   - Apps & Credentials → pestaña "Live" → "Create App".
+   - Nombre: VELTIQUE → Create.
+   - Copia el "Client ID" y el "Secret".
 
-CÓMO ACTIVAR LOS PAGOS CON PAYPAL
-1. Crea tu cuenta PayPal Business y genera un link de pago para cada curso.
-2. Abre index.html con el Bloc de notas y busca:  paypal: ['', '', '']
-3. Pega cada link entre las comillas, en este orden: Web Starter, Responsive Pro, Mentoría 1:1.
-   Ejemplo: paypal: ['https://www.paypal.com/ncp/payment/AAAA', 'https://...', 'https://...']
-4. Guarda y vuelve a arrastrar la carpeta al panel de tu proyecto en Netlify.
+2) Guardarlas en Vercel
+   - https://vercel.com → proyecto veltique-web → Settings → Environment Variables.
+   - Agrega estas variables:
+       PAYPAL_CLIENT_ID      = (tu Client ID)
+       PAYPAL_CLIENT_SECRET  = (tu Secret)   ← NUNCA lo compartas con nadie
+       PAYPAL_MODE           = live
+       BOOKING_URL           = (opcional) tu link de Calendly para agendar mentorías
+   - Deployments → los 3 puntitos del último → Redeploy.
 
-Mientras no pegues los links, el botón de pago le pide al cliente que escriba a
-veltique.studio@gmail.com para reservar su lugar.
+3) Listo
+   - En Precios → Cursos → Mentoría 1:1 → aparece el botón de PayPal y el de tarjeta.
+   - Cuando alguien paga, el servidor confirma con PayPal que el dinero llegó
+     (producto y precio correctos) y recién ahí le muestra su entrega.
+   - PayPal les manda el recibo al cliente y a ti automáticamente.
+
+Para probar sin dinero real: usa las claves de la pestaña "Sandbox" y PAYPAL_MODE = sandbox.
+Para vender cursos cuando estén listos: se agregan en api/_paypal.js y en SELLABLE (index.html).

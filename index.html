@@ -1102,6 +1102,15 @@ const G = {
     cards: [['Aurora Café', 'Site pour café', 'Un design chaleureux avec menu interactif, galerie photo et horaires.'], ['Navaja Barber Club', 'Site pour barbier', 'Un style affirmé avec sélecteur de services et parcours de réservation.'], ['PULSO Gym', 'Site pour salle de sport', 'Un design plein d’énergie avec planning de cours filtrable et abonnements.']] }
 };
 for (const l in G) Object.assign(T[l], G[l]);
+const PAYS = {
+en: { soon: 'Coming soon', soonNote: 'We’re preparing this course with care. It will be available soon.', ppLoad: 'Loading secure payment…', okH: 'Payment confirmed ✓', okP: 'Thank you{n}! PayPal confirmed your payment and sent the receipt to your email.', okBook: 'Book your session', okBookP: 'Choose the day and time that works best for you.', okNoBook: 'We’ll write to you at {e} within 24 hours to schedule your session.', okRef: 'Order number', okHelp: 'Any question? Write to us at', payErr: 'The payment could not be completed. No money was charged. Please try again or write to us.' },
+es: { soon: 'Próximamente', soonNote: 'Estamos preparando este curso con cuidado. Muy pronto estará disponible.', ppLoad: 'Cargando pago seguro…', okH: '¡Pago confirmado! ✓', okP: '¡Gracias{n}! PayPal confirmó tu pago y te envió el recibo a tu correo.', okBook: 'Agendar mi sesión', okBookP: 'Elige el día y la hora que mejor te queden.', okNoBook: 'Te escribiremos a {e} en menos de 24 horas para agendar tu sesión.', okRef: 'Número de pedido', okHelp: '¿Alguna duda? Escríbenos a', payErr: 'No se pudo completar el pago. No se te cobró nada. Inténtalo de nuevo o escríbenos.' },
+pt: { soon: 'Em breve', soonNote: 'Estamos preparando este curso com cuidado. Em breve estará disponível.', ppLoad: 'Carregando pagamento seguro…', okH: 'Pagamento confirmado ✓', okP: 'Obrigado{n}! O PayPal confirmou seu pagamento e enviou o recibo para seu e-mail.', okBook: 'Agendar minha sessão', okBookP: 'Escolha o dia e o horário que preferir.', okNoBook: 'Vamos escrever para {e} em até 24 horas para agendar sua sessão.', okRef: 'Número do pedido', okHelp: 'Alguma dúvida? Escreva para', payErr: 'Não foi possível concluir o pagamento. Nada foi cobrado. Tente novamente ou escreva para nós.' },
+fr: { soon: 'Bientôt', soonNote: 'Nous préparons ce cours avec soin. Il sera bientôt disponible.', ppLoad: 'Chargement du paiement sécurisé…', okH: 'Paiement confirmé ✓', okP: 'Merci{n} ! PayPal a confirmé votre paiement et vous a envoyé le reçu par e-mail.', okBook: 'Réserver ma séance', okBookP: 'Choisissez le jour et l’heure qui vous conviennent.', okNoBook: 'Nous vous écrirons à {e} sous 24 heures pour planifier votre séance.', okRef: 'Numéro de commande', okHelp: 'Une question ? Écrivez-nous à', payErr: 'Le paiement n’a pas pu aboutir. Rien n’a été débité. Réessayez ou écrivez-nous.' }
+};
+for (const l in PAYS) Object.assign(T[l], PAYS[l]);
+const SELLABLE = { 2: 'mentoria' }; // course index -> server product id (courses 0 and 1: coming soon)
+
 const DOORIMG = ['https://images.unsplash.com/photo-1487523117656-d5d117ad47c5?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=700&q=55'];
 const SVCIMG = ['https://images.unsplash.com/photo-1487338875411-8880f74114a2?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1480694313141-fce5e697ee25?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1531058240690-006c446962d8?auto=format&fit=crop&w=900&q=55'];
 const LANGS = ['en', 'es', 'pt', 'fr'];
@@ -1190,9 +1199,9 @@ function renderPricing() {
   $('seg').classList.toggle('r', prTab === 1);
   const list = prTab === 0 ? t().web : t().courses;
   $('plans').innerHTML = list.map((p, i) => {
-    const hot = prTab === 1 && i === 0;
+    const hot = prTab === 1 && i === 2;
     const price = p[1] == null ? `<b class="q">${t().quote}</b>` : `${prTab === 0 ? `<small>${t().from}</small>` : ''}<b data-count="${p[1]}">$${p[1]}</b><small>${prTab === 1 && i === 2 ? t().per : prTab === 1 ? t().once : 'USD'}</small>`;
-    const btn = prTab === 0 ? `<button class="btn ${i === 1 ? 'p' : 's'}" type="button" data-quote="${i}">${t().quoteBtn}</button>` : `<button class="btn ${hot ? 'p' : 's'}" type="button" data-buy="${i}">${t().buyBtn} ${arrow}</button>`;
+    const btn = prTab === 0 ? `<button class="btn ${i === 1 ? 'p' : 's'}" type="button" data-quote="${i}">${t().quoteBtn}</button>` : (SELLABLE[i] ? `<button class="btn ${hot ? 'p' : 's'}" type="button" data-buy="${i}">${t().buyBtn} ${arrow}</button>` : `<button class="btn s" type="button" disabled style="opacity:.55;cursor:default" title="${t().soonNote}">${t().soon}</button>`);
     return `<article class="plan${hot || (prTab === 0 && i === 1) ? ' hot' : ''}" style="animation-delay:${i * 110}ms">${hot ? `<span class="badge">${t().hot}</span>` : ''}<h3>${p[0]}</h3><p class="desc">${p[2]}</p><div class="price">${price}</div><ul>${p[3].map((f, k) => `<li style="animation-delay:${i * 110 + 350 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>${btn}</article>`;
   }).join('');
   if (!still) $('plans').querySelectorAll('[data-count]').forEach(el => {
@@ -1203,16 +1212,45 @@ function renderPricing() {
 }
 const payIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
 function renderCheckout() {
+  if (!SELLABLE[buyI]) buyI = 2;
   const c = t().courses[buyI];
-  const link = (CONFIG.paypal[buyI] || '').trim();
-  const live = /^https:\/\//.test(link);
-  $('payBox').innerHTML = live
-    ? `<a class="btn p" href="${link.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${payIcon}<span>${t().coPP}</span></a>`
-    : `<button class="btn p" type="button" data-pay="1">${payIcon}<span>${t().coPP}</span></button>`;
-  $('payWait').hidden = live;
+  $('payBox').innerHTML = `<div id="ppBtns" style="min-height:52px;position:relative;z-index:1"><p class="demo" style="margin:0">${t().ppLoad}</p></div><p class="demo" id="payErr" hidden style="color:#FF8A8A">${t().payErr}</p>`;
+  $('payWait').hidden = true;
   $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li style="animation-delay:${200 + i * 90}ms" class="${i === 0 ? 'ok' : i === 1 ? 'now' : ''}"><span>${i === 0 ? '✓' : i + 1}</span>${x}</li>`).join('');
   $('coPlan').innerHTML = `<div class="top-row"><div><small>${t().coYour} · ${t().prTabs[1]}</small><h3>${c[0]}</h3></div><a class="link-btn" href="#pricing" style="display:inline-flex;align-items:center">${t().coChange}</a></div><p>${c[2]}</p><ul>${c[3].map((f, k) => `<li style="animation-delay:${400 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>`;
   $('sumRows').innerHTML = `<div class="row" style="animation-delay:300ms"><span>${c[0]}</span><span>$${c[1]}.00</span></div><div class="row" style="animation-delay:380ms"><span>${t().coSub}</span><span>$${c[1]}.00</span></div><div class="row tot" style="animation-delay:560ms"><span>${t().coTot}</span><b><span id="totN">$${c[1]}.00</span> <small style="font:500 14px Inter,sans-serif;color:var(--mute)">USD</small></b></div>`;
+  initPayPal();
+}
+let ppCfg = null, ppSdk = null;
+function demoPay() { $('ppBtns').innerHTML = `<button class="btn p" type="button" data-pay="1">${payIcon}<span>${t().coPP}</span></button>`; $('payWait').hidden = false; }
+async function initPayPal() {
+  try {
+    if (!ppCfg) ppCfg = await fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : { clientId: '' }).catch(() => ({ clientId: '' }));
+    if (!ppCfg.clientId) { demoPay(); return; }
+    if (!ppSdk) ppSdk = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(ppCfg.clientId) + '&currency=USD&intent=capture&components=buttons&enable-funding=card'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    await ppSdk;
+    const box = $('ppBtns'); if (!box) return; box.innerHTML = '';
+    const item = SELLABLE[buyI];
+    paypal.Buttons({
+      style: { layout: 'vertical', color: 'white', shape: 'pill', label: 'pay', height: 48 },
+      createOrder: async () => { const r = await fetch('/api/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'create'); return j.id; },
+      onApprove: async data => {
+        const r = await fetch('/api/capture-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) { $('payErr').hidden = false; return; }
+        showDelivered(j);
+      },
+      onError: () => { $('payErr').hidden = false; }
+    }).render('#ppBtns');
+  } catch (e) { demoPay(); }
+}
+function showDelivered(j) {
+  try { localStorage.setItem('vq-last-order', JSON.stringify({ id: j.orderId, item: j.item, at: Date.now() })); } catch (e) {}
+  $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li class="ok"><span>✓</span>${x}</li>`).join('');
+  const safe = x => String(x || '').replace(/[<>&"]/g, '');
+  const book = j.booking ? `<a class="btn p" href="${safe(j.booking)}" target="_blank" rel="noopener" style="margin-top:6px">${t().okBook} ${arrow}</a><p style="margin:12px 0 0">${t().okBookP}</p>` : `<p style="margin:0">${t().okNoBook.replace('{e}', '<b>' + safe(j.email || CONFIG.email) + '</b>')}</p>`;
+  $('coPlan').innerHTML = `<div style="text-align:left"><div style="width:72px;height:72px;border-radius:50%;background:#22C07A;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 40px rgba(34,192,122,.45)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${t().okH}</h3><p>${t().okP.replace('{n}', j.name ? ', ' + safe(j.name) : '')}</p>${book}<p style="margin-top:22px;font-size:14px">${t().okRef}: <b>${safe(j.orderId)}</b><br>${t().okHelp} <a href="mailto:${CONFIG.email}" style="color:var(--blue2)">${CONFIG.email}</a></p></div>`;
+  $('payBox').innerHTML = ''; scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ================= EVENTS ================= */
@@ -1233,7 +1271,7 @@ document.addEventListener('click', e => {
   const cb = e.target.closest('#chips button'); if (cb) { ask(cb.textContent); return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { const n = +tb.dataset.tab; if (n === prTab) return; prTab = n; if (still) { renderPricing(); return; } $('seg').classList.toggle('r', n === 1); $('seg').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === n)); $('plans').classList.add('out'); setTimeout(() => { renderPricing(); $('plans').classList.remove('out'); }, 230); return; }
   const qb = e.target.closest('[data-quote]'); if (qb) { goAsk(t().planAsk.replace('{s}', t().web[+qb.dataset.quote][0])); return; }
-  const bb = e.target.closest('[data-buy]'); if (bb) { buyI = +bb.dataset.buy; try { sessionStorage.setItem('vq-buy', buyI); } catch (er) {} renderCheckout(); location.hash = 'checkout'; return; }
+  const bb = e.target.closest('[data-buy]'); if (bb) { buyI = +bb.dataset.buy; if (!SELLABLE[buyI]) return; try { sessionStorage.setItem('vq-buy', buyI); } catch (er) {} renderCheckout(); location.hash = 'checkout'; return; }
   if (e.target.closest('[data-pay]')) { openModal(true); return; }
   if (e.target.id === 'mCopy' || e.target.id === 'copyMail') { copyMail(e.target); return; }
   if (e.target.id === 'modalOk' || e.target.id === 'modal') { openModal(false); return; }
@@ -1324,8 +1362,8 @@ const BOT = {
     landing: 'Una landing page presenta una propuesta, producto o servicio con claridad: presentación atractiva, mensajes claros y llamadas a la acción. Nuestro plan Landing Page empieza desde $150. Cuéntanos tu idea en ' + M + ' y te enviamos una cotización.',
     business: 'El sitio para negocio incluye inicio, información del negocio, servicios, galería, contacto y redes sociales, hasta 5 secciones o páginas. Empieza desde $350 y cada proyecto se confirma con una cotización personalizada.',
     design: 'En diseño cuidamos UI/UX, la identidad visual aplicada a la web, la organización del contenido y el diseño responsive. En desarrollo usamos HTML, CSS y JavaScript, y React cuando el proyecto lo requiere.',
-    price: 'Nuestros precios: Landing Page desde $150, Sitio para negocio desde $350 y Experiencia digital a cotizar. Cursos: Web Starter $20, Responsive Pro $39 y Mentoría 1:1 $35 por sesión. Los encuentras en la sección Precios.',
-    courses: 'Tenemos tres opciones para aprender: Web Starter ($20, HTML y CSS desde cero y tu primera landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first y animaciones) y Mentoría 1:1 ($35 por sesión de 60 minutos).',
+    price: 'Nuestros precios: Landing Page desde $150, Sitio para negocio desde $350 y Experiencia digital a cotizar. Mentoría 1:1: $35 por sesión. Cursos Web Starter ($20) y Responsive Pro ($39): próximamente. Los encuentras en la sección Precios.',
+    courses: 'Ahora mismo puedes reservar una Mentoría 1:1 ($35 por sesión en vivo de 60 minutos) desde la sección Precios: pagas seguro con PayPal o tarjeta y agendamos tu sesión. Los cursos Web Starter ($20) y Responsive Pro ($39) llegan muy pronto: los estamos preparando con cuidado.',
     process: 'Trabajamos en seis pasos: descubrir, planificar, diseñar, desarrollar, revisar y entregar. Te mantenemos al tanto con comunicación clara en cada etapa.',
     time: 'El tiempo depende del tamaño del proyecto, así que lo confirmamos contigo de forma personal. Escríbenos a ' + M + ' con tu idea y te damos fechas claras.',
     contact: 'Puedes escribirnos a ' + M + '. Cuéntanos qué necesitas y te respondemos personalmente.',
@@ -1341,8 +1379,8 @@ const BOT = {
     landing: 'A landing page presents an offer, product or service clearly: an engaging presentation, clear messages and calls to action. Our Landing Page plan starts at $150. Tell us your idea at ' + M + ' and we’ll send you a quote.',
     business: 'The business website includes a home page, business information, services, gallery, contact and social links, up to 5 sections or pages. It starts at $350 and every project is confirmed with a personal quote.',
     design: 'In design we take care of UI/UX, visual identity applied to the web, content structure and responsive design. In development we use HTML, CSS and JavaScript, and React when the project needs it.',
-    price: 'Our prices: Landing Page from $150, Business Website from $350 and Digital Experience by custom quote. Courses: Web Starter $20, Responsive Pro $39 and 1:1 Mentoring $35 per session. You’ll find them in the Pricing section.',
-    courses: 'We have three ways to learn: Web Starter ($20, HTML and CSS from zero and your first landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first and animations) and 1:1 Mentoring ($35 per 60-minute session).',
+    price: 'Our prices: Landing Page from $150, Business Website from $350 and Digital Experience by custom quote. 1:1 Mentoring: $35 per session. Web Starter ($20) and Responsive Pro ($39) courses: coming soon. You’ll find them in the Pricing section.',
+    courses: 'Right now you can book a 1:1 Mentoring session ($35 for a 60-minute live session) from the Pricing section: pay securely with PayPal or card and we schedule your session. The Web Starter ($20) and Responsive Pro ($39) courses are coming soon: we’re preparing them with care.',
     process: 'We work in six steps: discover, plan, design, develop, review and deliver, with clear communication at every stage.',
     time: 'Timing depends on the size of the project, so we confirm it with you personally. Email us at ' + M + ' with your idea and we’ll give you clear dates.',
     contact: 'You can write to us at ' + M + '. Tell us what you need and we’ll reply personally.',
@@ -1358,8 +1396,8 @@ const BOT = {
     landing: 'Uma landing page apresenta uma proposta, produto ou serviço com clareza: apresentação atraente, mensagens claras e chamadas para ação. Nosso plano Landing Page começa em $150. Conte sua ideia em ' + M + ' e enviaremos um orçamento.',
     business: 'O site para negócio inclui página inicial, informações do negócio, serviços, galeria, contato e redes sociais, até 5 seções ou páginas. Começa em $350 e cada projeto é confirmado com um orçamento personalizado.',
     design: 'No design cuidamos de UI/UX, identidade visual aplicada à web, organização do conteúdo e design responsivo. No desenvolvimento usamos HTML, CSS e JavaScript, e React quando o projeto exige.',
-    price: 'Nossos preços: Landing Page a partir de $150, Site para negócio a partir de $350 e Experiência digital sob orçamento. Cursos: Web Starter $20, Responsive Pro $39 e Mentoria 1:1 $35 por sessão. Veja na seção Preços.',
-    courses: 'Temos três opções para aprender: Web Starter ($20, HTML e CSS do zero e sua primeira landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first e animações) e Mentoria 1:1 ($35 por sessão de 60 minutos).',
+    price: 'Nossos preços: Landing Page a partir de $150, Site para negócio a partir de $350 e Experiência digital sob orçamento. Mentoria 1:1: $35 por sessão. Cursos Web Starter ($20) e Responsive Pro ($39): em breve. Veja na seção Preços.',
+    courses: 'Agora você pode reservar uma Mentoria 1:1 ($35 por sessão ao vivo de 60 minutos) na seção Preços: pague com segurança via PayPal ou cartão e agendamos sua sessão. Os cursos Web Starter ($20) e Responsive Pro ($39) chegam em breve.',
     process: 'Trabalhamos em seis etapas: descobrir, planejar, projetar, desenvolver, revisar e entregar, com comunicação clara em cada fase.',
     time: 'O prazo depende do tamanho do projeto, então confirmamos com você pessoalmente. Escreva para ' + M + ' com sua ideia e daremos datas claras.',
     contact: 'Você pode escrever para ' + M + '. Conte o que precisa e responderemos pessoalmente.',
@@ -1375,8 +1413,8 @@ const BOT = {
     landing: 'Une landing page présente une offre, un produit ou un service avec clarté : une présentation attrayante, des messages clairs et des appels à l’action. Notre offre Landing Page commence à $150. Parlez-nous de votre idée à ' + M + ' et nous vous enverrons un devis.',
     business: 'Le site d’entreprise comprend l’accueil, les informations sur l’entreprise, les services, une galerie, le contact et les réseaux sociaux, jusqu’à 5 sections ou pages. Il commence à $350 et chaque projet est confirmé par un devis personnalisé.',
     design: 'En design, nous soignons l’UI/UX, l’identité visuelle appliquée au web, l’organisation du contenu et le responsive. En développement, nous utilisons HTML, CSS et JavaScript, et React quand le projet l’exige.',
-    price: 'Nos tarifs : Landing Page à partir de $150, Site d’entreprise à partir de $350 et Expérience digitale sur devis. Cours : Web Starter $20, Responsive Pro $39 et Mentorat 1:1 $35 la séance. Retrouvez-les dans la section Tarifs.',
-    courses: 'Nous proposons trois façons d’apprendre : Web Starter ($20, HTML et CSS de zéro et votre première landing page), Responsive Pro ($39, Flexbox, Grid, mobile-first et animations) et Mentorat 1:1 ($35 la séance de 60 minutes).',
+    price: 'Nos tarifs : Landing Page à partir de $150, Site d’entreprise à partir de $350 et Expérience digitale sur devis. Mentorat 1:1 : $35 la séance. Cours Web Starter ($20) et Responsive Pro ($39) : bientôt. Retrouvez-les dans la section Tarifs.',
+    courses: 'Vous pouvez dès maintenant réserver un Mentorat 1:1 ($35 la séance en direct de 60 minutes) dans la section Tarifs : paiement sécurisé par PayPal ou carte, puis nous planifions votre séance. Les cours Web Starter ($20) et Responsive Pro ($39) arrivent bientôt.',
     process: 'Nous travaillons en six étapes : découvrir, planifier, concevoir, développer, vérifier et livrer, avec une communication claire à chaque étape.',
     time: 'Le délai dépend de la taille du projet, nous le confirmons donc avec vous personnellement. Écrivez-nous à ' + M + ' avec votre idée et nous vous donnerons des dates claires.',
     contact: 'Vous pouvez nous écrire à ' + M + '. Dites-nous ce dont vous avez besoin et nous vous répondrons personnellement.',
