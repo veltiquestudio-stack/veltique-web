@@ -119,6 +119,7 @@ h3{margin:0;font:500 clamp(22px,2.2vw,28px)/1.15 Outfit,sans-serif;letter-spacin
         <li><a href="#projects" data-r="projects" data-i="nav.2">Projects</a></li>
         <li><a href="#pricing" data-r="pricing" data-i="navP">Pricing</a></li>
         <li><a href="#about" data-r="about" data-i="nav.3">About</a></li>
+        <li><a href="/checklist.pdf" target="_blank" rel="noopener" class="nav-gift" id="navGift">🎁 Checklist</a></li>
         <li><a href="#contact" data-r="contact" data-i="nav.4">Contact</a></li>
       </ul>
     </nav>
@@ -241,9 +242,36 @@ h1 span:nth-child(3) i{animation-delay:.19s}
       <p class="lead" data-i="introP" style="margin:0"></p>
     </div>
     <div class="wrap"><div class="doors" id="doors"></div></div>
+    <div class="wrap" style="margin-top:clamp(28px,4vw,48px)"><div class="gift" id="gift"></div></div>
   </div>
 </section>
 
+
+<style>
+.gift{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:34px 38px;border-radius:28px;border:1px solid rgba(124,155,255,.45);background:linear-gradient(135deg,rgba(61,107,255,.22),rgba(91,43,216,.16));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.gift .gi{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font-size:42px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);animation:gbob 4s ease-in-out infinite}
+@keyframes gbob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.gift h3{margin:0 0 6px;font:600 clamp(22px,2.4vw,30px)/1.15 Outfit,sans-serif}.gift p{margin:0;color:var(--mute);line-height:1.55}
+.gift small{display:block;margin-top:6px;color:#9DB4FF;font-size:13px}
+@media(max-width:760px){.gift{grid-template-columns:1fr;text-align:left}}
+.faq{max-width:860px;margin:clamp(48px,7vw,90px) auto 0}
+.faq h3{font:600 clamp(28px,3.4vw,42px)/1.1 Outfit,sans-serif;margin:0 0 22px;letter-spacing:-.02em}
+.faq details{border:1px solid var(--line2,rgba(255,255,255,.12));border-radius:20px;background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:12px;transition:border-color .3s,background .3s}
+.faq details[open]{border-color:rgba(124,155,255,.55);background:rgba(61,107,255,.08)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;font:500 18px/1.35 Outfit,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;transition:transform .3s,background .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--blue)}
+.faq .a{padding:0 24px 22px;color:var(--mute);line-height:1.65;animation:faqIn .35s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dm{position:fixed;left:22px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 14px;border-radius:999px;background:linear-gradient(135deg,#3D6BFF,#6A4BFF);color:#fff;text-decoration:none;font:600 14px/1 Inter,sans-serif;box-shadow:0 12px 40px rgba(61,107,255,.5);transform:translateY(0);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.dm:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(61,107,255,.7)}
+.dm .d{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.dm::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(124,155,255,.6);animation:dmp 2.6s ease-out infinite;pointer-events:none}
+@keyframes dmp{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media(max-width:600px){.dm span.t{display:none}.dm{padding:13px}}
+.nav-gift{color:#FFD27A!important}
+</style>
 <!-- ============ SERVICES ============ -->
 <section class="view" id="v-services" data-view="services">
 <style>
@@ -415,6 +443,7 @@ h1 span:nth-child(3) i{animation-delay:.19s}
       </div>
       <div class="plans" id="plans" role="tabpanel"></div>
       <p class="pr-note" data-i="prNote"></p>
+      <div class="faq" id="faq"></div>
     </div>
   </div>
 </section>
@@ -730,6 +759,7 @@ footer,.mega-w{position:relative}
 </style>
 <div class="wrap"><a class="next-link" id="nextLink" href="#services"><span><small data-i="nextK">Next</small><b id="nextName">Services</b></span><span class="circ"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a></div>
 <div class="wrap mega-w"><div class="mega" aria-hidden="true">VELTIQUE</div></div>
+<a class="dm" id="dmBtn" href="https://ig.me/m/veltique.design" target="_blank" rel="noopener"><span class="d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span><span class="t" id="dmT">Escríbenos</span></a>
 <button class="top" id="top" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(169,181,200,.18)" stroke-width="1.5"/><circle id="topRing" cx="26" cy="26" r="24" fill="none" stroke="#3D6BFF" stroke-width="1.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 26 26)"/><path d="M26 33V19M20 25l6-6 6 6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
 <footer><div class="wrap"><span>© 2026 VELTIQUE</span><a class="foot-mail" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a><span data-i="q1">Your vision. Our creation.</span></div></footer>
 
@@ -1108,6 +1138,23 @@ es: { soon: 'Próximamente', soonNote: 'Estamos preparando este curso con cuidad
 pt: { soon: 'Em breve', soonNote: 'Estamos preparando este curso com cuidado. Em breve estará disponível.', ppLoad: 'Carregando pagamento seguro…', okH: 'Pagamento confirmado ✓', okP: 'Obrigado{n}! O PayPal confirmou seu pagamento e enviou o recibo para seu e-mail.', okBook: 'Agendar minha sessão', okBookP: 'Escolha o dia e o horário que preferir.', okNoBook: 'Vamos escrever para {e} em até 24 horas para agendar sua sessão.', okRef: 'Número do pedido', okHelp: 'Alguma dúvida? Escreva para', payErr: 'Não foi possível concluir o pagamento. Nada foi cobrado. Tente novamente ou escreva para nós.' },
 fr: { soon: 'Bientôt', soonNote: 'Nous préparons ce cours avec soin. Il sera bientôt disponible.', ppLoad: 'Chargement du paiement sécurisé…', okH: 'Paiement confirmé ✓', okP: 'Merci{n} ! PayPal a confirmé votre paiement et vous a envoyé le reçu par e-mail.', okBook: 'Réserver ma séance', okBookP: 'Choisissez le jour et l’heure qui vous conviennent.', okNoBook: 'Nous vous écrirons à {e} sous 24 heures pour planifier votre séance.', okRef: 'Numéro de commande', okHelp: 'Une question ? Écrivez-nous à', payErr: 'Le paiement n’a pas pu aboutir. Rien n’a été débité. Réessayez ou écrivez-nous.' }
 };
+
+const EX = {
+ es: { gH: 'Checklist gratis: las 10 cosas que debe tener la página de tu negocio', gP: 'Revisa tu página (o la que quieres hacer) con esta lista y descubre qué te falta para conseguir más clientes.', gB: 'Descargar gratis', gS: 'PDF · 3 páginas · sin registro', dm: 'Escríbenos', faqH: 'Preguntas frecuentes',
+  faq: [['¿Cuánto tarda mi página?', 'Una Landing Page suele estar lista en 1 a 2 semanas desde que tenemos tus textos y fotos. Los sitios más grandes toman un poco más; el tiempo exacto te lo confirmamos en tu cotización.'], ['¿Cómo se paga?', 'Pagas el 50% para empezar y el otro 50% cuando la página está terminada y aprobada por ti. Te enviamos un enlace de pago seguro.'], ['¿Puedo pedir cambios?', 'Sí. Cada proyecto incluye 2 rondas de cambios para ajustar el diseño hasta que te encante.'], ['¿Qué necesito darles?', 'El nombre y la información de tu negocio, tu logo (si tienes), fotos de tus productos o tu local y tus redes sociales. Si te falta algo, te ayudamos a armarlo.'], ['¿Incluye dominio (tunegocio.com)?', 'El dominio se paga aparte (normalmente entre $10 y $15 al año) y queda a tu nombre. Te ayudamos a comprarlo y conectarlo.'], ['¿Se va a ver bien en celular?', 'Siempre. Todas nuestras páginas se diseñan para verse perfectas en celular, tablet y computadora.']] },
+ en: { gH: 'Free checklist: 10 things your business website must have', gP: 'Check your website (or the one you plan to build) with this list and see what’s missing to get more clients.', gB: 'Free download', gS: 'PDF in Spanish · 3 pages · no sign-up', dm: 'Message us', faqH: 'Frequently asked questions',
+  faq: [['How long does my website take?', 'A Landing Page is usually ready in 1 to 2 weeks once we have your texts and photos. Larger sites take a bit longer; we confirm the exact timeline in your quote.'], ['How do I pay?', 'You pay 50% to start and the other 50% when the website is finished and approved by you. We send you a secure payment link.'], ['Can I ask for changes?', 'Yes. Every project includes 2 rounds of changes to adjust the design until you love it.'], ['What do I need to give you?', 'Your business name and info, your logo (if you have one), photos of your products or place, and your social media. If something is missing, we help you put it together.'], ['Is the domain included (yourbusiness.com)?', 'The domain is paid separately (usually $10–15 per year) and stays in your name. We help you buy and connect it.'], ['Will it look good on mobile?', 'Always. Every website we make is designed to look perfect on phones, tablets and computers.']] },
+ pt: { gH: 'Checklist grátis: 10 coisas que o site do seu negócio precisa ter', gP: 'Confira seu site (ou o que você quer fazer) com esta lista e descubra o que falta para conseguir mais clientes.', gB: 'Baixar grátis', gS: 'PDF em espanhol · 3 páginas · sem cadastro', dm: 'Fale conosco', faqH: 'Perguntas frequentes',
+  faq: [['Quanto tempo leva meu site?', 'Uma Landing Page costuma ficar pronta em 1 a 2 semanas depois que recebemos seus textos e fotos. Sites maiores levam um pouco mais; confirmamos o prazo no orçamento.'], ['Como pago?', 'Você paga 50% para começar e os outros 50% quando o site estiver pronto e aprovado. Enviamos um link de pagamento seguro.'], ['Posso pedir alterações?', 'Sim. Cada projeto inclui 2 rodadas de alterações.'], ['O que preciso enviar?', 'Nome e informações do negócio, logo (se tiver), fotos dos produtos ou do local e suas redes sociais. Se faltar algo, ajudamos.'], ['Inclui domínio?', 'O domínio é pago à parte (normalmente $10–15 por ano) e fica no seu nome. Ajudamos a comprar e conectar.'], ['Vai ficar bom no celular?', 'Sempre. Todos os nossos sites são feitos para ficar perfeitos no celular, tablet e computador.']] },
+ fr: { gH: 'Checklist gratuite : 10 choses que le site de votre entreprise doit avoir', gP: 'Vérifiez votre site (ou celui que vous voulez créer) avec cette liste et voyez ce qui manque pour attirer plus de clients.', gB: 'Télécharger gratuitement', gS: 'PDF en espagnol · 3 pages · sans inscription', dm: 'Écrivez-nous', faqH: 'Questions fréquentes',
+  faq: [['Combien de temps pour mon site ?', 'Une Landing Page est généralement prête en 1 à 2 semaines une fois vos textes et photos reçus. Les sites plus grands prennent un peu plus ; nous confirmons le délai dans le devis.'], ['Comment payer ?', 'Vous payez 50 % pour commencer et 50 % quand le site est terminé et validé. Nous vous envoyons un lien de paiement sécurisé.'], ['Puis-je demander des modifications ?', 'Oui. Chaque projet inclut 2 séries de modifications.'], ['Que dois-je fournir ?', 'Le nom et les infos de votre entreprise, votre logo (si vous en avez), des photos et vos réseaux sociaux. S’il manque quelque chose, nous vous aidons.'], ['Le domaine est-il inclus ?', 'Le domaine se paie à part (généralement 10–15 $ par an) et reste à votre nom. Nous vous aidons à l’acheter et le connecter.'], ['Sera-t-il beau sur mobile ?', 'Toujours. Tous nos sites sont conçus pour être parfaits sur mobile, tablette et ordinateur.']] }
+};
+function renderExtras() {
+  const x = EX[lang] || EX.es;
+  const g = $('gift'); if (g) g.innerHTML = `<div class="gi">🎁</div><div><h3>${x.gH}</h3><p>${x.gP}</p><small>${x.gS}</small></div><a class="btn p" href="/checklist.pdf" target="_blank" rel="noopener">${x.gB} ${arrow}</a>`;
+  const f = $('faq'); if (f) f.innerHTML = `<h3>${x.faqH}</h3>` + x.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}<i>+</i></summary><div class="a">${a}</div></details>`).join('');
+  const d = $('dmT'); if (d) d.textContent = x.dm;
+}
 for (const l in PAYS) Object.assign(T[l], PAYS[l]);
 const BEST = { es: '⭐ Mejor opción', en: '⭐ Best value', pt: '⭐ Melhor opção', fr: '⭐ Meilleur choix' };
 for (const l in BEST) T[l].best = BEST[l];
@@ -1157,7 +1204,7 @@ function renderText() {
   $('diffs').innerHTML = t().diffs.map((d, i) => `<div class="diff${i === 0 ? ' wide' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
   $('prom').innerHTML = t().prom.map(p => `<li>${check}<span>${p}</span></li>`).join('');
   $('chips').innerHTML = t().chips.map(c => `<button type="button">${c}</button>`).join('');
-  renderSvc(); renderSteps(); renderMV(); renderVals(); renderNext(); renderPricing(); renderCheckout(); resetChatIfEmpty();
+  renderSvc(); renderSteps(); renderMV(); renderVals(); renderNext(); renderPricing(); renderCheckout(); resetChatIfEmpty(); renderExtras();
 }
 function shot(i) {
   const b = 'fill="none" stroke="rgba(169,181,200,.35)" stroke-width="1.5"';
