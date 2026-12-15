@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>¡Gracias por tu pago! · VELTIQUE</title><link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:grid;place-items:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#F3F6FC;background:radial-gradient(800px 500px at 80% -10%,rgba(61,107,255,.3),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(91,43,216,.22),transparent 60%),#101116}
+.c{width:min(620px,100%);padding:clamp(28px,5vw,48px);border-radius:32px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);backdrop-filter:blur(20px);text-align:center;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.ok{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:#22C07A;display:grid;place-items:center;box-shadow:0 0 60px rgba(34,192,122,.5);animation:pop .6s .2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .6s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+h1{font:700 clamp(30px,6vw,44px)/1.1 Outfit,sans-serif;letter-spacing:-.02em}
+p{color:#A9B5C8;line-height:1.65;margin-top:14px;font-size:16.5px}
+.steps{text-align:left;margin:26px 0 8px;display:grid;gap:12px}
+.s{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.s b{flex:none;width:30px;height:30px;border-radius:50%;background:#3D6BFF;display:grid;place-items:center;font:600 14px Outfit}
+.s span{font-size:15px;line-height:1.5;color:#D9E0EE}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+a.b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:#3D6BFF}
+a.b.s2{background:transparent;border:1px solid rgba(255,255,255,.2)}
+.brand{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font:600 13px Outfit;letter-spacing:.2em;color:#A9B5C8}
+.brand svg{width:22px;height:22px}
+</style></head><body>
+<main class="c">
+ <div class="ok"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+ <h1>¡Gracias por tu pago! 🎉</h1>
+ <p>Ya recibimos tu pedido. Estamos confirmando tu pago con Wompi y te escribiremos muy pronto.</p>
+ <div class="steps">
+  <div class="s"><b>1</b><span>Wompi te envía el comprobante de tu pago a tu correo.</span></div>
+  <div class="s"><b>2</b><span><strong>Si compraste el curso:</strong> te enviamos tu link personal de acceso en menos de 24 horas.</span></div>
+  <div class="s"><b>3</b><span><strong>Si pagaste el anticipo de tu página:</strong> te contactamos para empezar con tu proyecto.</span></div>
+ </div>
+ <p style="font-size:14px">¿Alguna duda? Escríbenos a <a href="mailto:veltique.studio@gmail.com" style="color:#7C9BFF">veltique.studio@gmail.com</a> o por Instagram.</p>
+ <div class="btns"><a class="b" href="https://www.instagram.com/veltique.design/" target="_blank" rel="noopener">Escríbenos por Instagram</a><a class="b s2" href="/">Volver al inicio</a></div>
+ <div class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>VELTIQUE</div>
+</main>
+</body></html>
