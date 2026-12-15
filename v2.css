@@ -75,7 +75,7 @@ h3{font:620 clamp(21px,2vw,26px)/1.2 Archivo,sans-serif;font-stretch:112%;letter
 .sheet-lang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
 .sheet-lang button{min-height:48px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:none;cursor:pointer;font-weight:600;color:#fff}
 .sheet-lang button[aria-checked=true]{background:#fff;color:#2440E0;border-color:#fff}
-.nav.open{background:#07080C}
+.nav.open{background:#07080C;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-width:1140px){.links,.nav .cta{display:none}.burger{display:block}}
 @media(min-width:1141px){.sheet{display:none}}
 
@@ -447,4 +447,41 @@ footer .wrap span+span{color:#fff}
 .top.show{opacity:1;visibility:visible;transform:none}.top:hover{background:var(--cobalt)}
 .top svg{display:block;width:100%;height:100%}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shutter{display:none}}
+
+
+/* ---------- interaction layer ---------- */
+.links a{position:relative;text-decoration:none!important}
+.links a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.p{position:relative;overflow:hidden;isolation:isolate}
+.btn.p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-110%);transition:transform .6s var(--ease)}
+.btn.p:hover::before{transform:translateX(110%)}
+.mag{transition:transform .35s var(--ease)!important}
+.card,.plan,.door,.diff,.who button,.chips button,.vals button{transition:transform .35s var(--ease),border-color .2s ease,background-color .2s ease,color .2s ease}
+.card:hover,.plan:hover,.diff:hover{transform:translateY(-4px)}
+.plan:hover{border-color:var(--line2)}
+.bx{transition:transform .4s var(--ease),box-shadow .4s var(--ease);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.bx:hover{box-shadow:0 24px 48px -24px rgba(11,13,20,.35)}
+.door{padding-left:0;transition:padding .35s var(--ease)}
+.door:hover{padding-left:12px}
+.sc-info .btn{transition:transform .2s var(--ease),background-color .2s ease}
+.pn{transition:box-shadow .4s ease}
+/* custom cursor (fine pointers only) */
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .2s ease,background-color .3s ease;display:grid;place-items:center}
+.cur.on{opacity:1}
+.cur.hov{width:44px;height:44px;margin:-22px 0 0 -22px}
+.cur.lab{width:88px;height:88px;margin:-44px 0 0 -44px;background:#3355FF;mix-blend-mode:normal}
+.cur span{font:650 13px/1 Archivo,sans-serif;font-stretch:110%;color:#fff;opacity:0;transition:opacity .2s ease}
+.cur.lab span{opacity:1}
+@media(pointer:coarse){.cur{display:none}}
+html.hascur,html.hascur a,html.hascur button,html.hascur .stage{cursor:none}
+html.hascur input{cursor:text}
+/* page change wipe */
+.wipe{position:fixed;inset:0;z-index:150;pointer-events:none;background:#2440E0;transform:translateY(100%)}
+.wipe.go{animation:wipe .75s cubic-bezier(.77,0,.175,1)}
+.wipe svg{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px}
+@keyframes wipe{0%{transform:translateY(100%)}45%,55%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cur,.wipe{display:none}}
+body:has(.nav.open) .dm,body:has(.nav.open) .top{display:none}

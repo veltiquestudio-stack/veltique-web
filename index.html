@@ -900,7 +900,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeLang(); setMen
 const nav = $('nav'), burger = $('burger');
 const onScroll = () => nav.classList.toggle('solid', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
-const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (window.lenis) open ? lenis.stop() : lenis.start(); };
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
@@ -921,7 +921,15 @@ function route() {
     if (el && !still) { const t0 = performance.now() + 500; const st = now => { const k = Math.max(0, Math.min((now - t0) / 900, 1)); el.textContent = '$' + (end * (1 - (1 - k) ** 3)).toFixed(2); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
   }
 }
-addEventListener('hashchange', route);
+const wipeEl = document.createElement('div'); wipeEl.className = 'wipe'; wipeEl.setAttribute('aria-hidden', 'true');
+wipeEl.innerHTML = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>';
+document.body.appendChild(wipeEl);
+let wipeT = 0;
+addEventListener('hashchange', () => {
+  if (still) { route(); return; }
+  wipeEl.classList.remove('go'); void wipeEl.offsetWidth; wipeEl.classList.add('go');
+  clearTimeout(wipeT); wipeT = setTimeout(route, 340);
+});
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1186,7 +1194,7 @@ const HX = {
 const hx = () => HX[lang] || HX.es;
 const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=60`;
 const N3 = 5, STEP = 360 / N3;
-let rot = 0, frontI = -1;
+let rot = 0, frontI = -1, leanX = 0, leanY = 0, lx = 0, ly = 0;
 function panelHTML(i) {
   const x = hx(), names = [t().cards[0][0], t().cards[1][0], t().cards[2][0], 'Lumen Store', x.yours];
   const img = i < 3 ? ` style="--img:url('${UNS(CONCEPTS[i].img)}')"` : '';
@@ -1204,7 +1212,8 @@ function layoutRing() {
 }
 function drawRing() {
   const ring = $('ring3d'); if (!ring) return;
-  ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${rot}deg)`;
+  lx += (leanX - lx) * .08; ly += (leanY - ly) * .08;
+  ring.style.transform = `rotateX(${lx.toFixed(2)}deg) rotateY(${ly.toFixed(2)}deg) translateZ(calc(var(--r) * -1)) rotateY(${rot}deg)`;
   let best = 0, bestF = -2;
   [...ring.children].forEach((el, i) => {
     const a = ((i * STEP + rot) % 360 + 540) % 360 - 180, f = Math.cos(a * Math.PI / 180);
@@ -1226,7 +1235,7 @@ function renderHero() {
   $('prism').innerHTML = t().svcs.map((v, i) => `<div class="face" style="--img:url('${SVCIMG[i]}')"><span>${v[0]}</span></div>`).join('');
   drawPrismText(prismI);
   $('bento').innerHTML = t().diffs.map((d, i) => `<div class="bx b${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
-  if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
+  if (window.buildScroll) buildScroll();
 }
 let prismI = 0;
 function drawPrismText(i) {
@@ -1253,6 +1262,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => { ringVisib
   if (currentRoute() === 'home' && ringVisible) {
     if (tween) { if (!tween(now)) tween = null; }
     else if (auto && !drag && now > hold) { rot -= .07; drawRing(); }
+    else if (Math.abs(leanX - lx) + Math.abs(leanY - ly) > .01) drawRing();
   }
   requestAnimationFrame(spin);
 })(performance.now());
@@ -1288,8 +1298,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#facts dt').forEach(dt => { const m = dt.dataset.n.match(/^(\D*)(\d+)(.*)$/); if (!m || dt.dataset.n.includes('–')) return; const o = { v: 0 }; gsap.to(o, { v: +m[2], duration: 1.4, ease: 'expo.out', onUpdate: () => { dt.textContent = m[1] + Math.round(o.v) + m[3]; } }); });
     gsap.from('#facts > div', { y: 30, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' });
   } });
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1px)', () => {
+  let ctx = null;
+  window.buildScroll = () => {
+   if (ctx) ctx.revert();
+   ctx = gsap.context(() => {
     // kinetic headline: words fly in from alternating sides while the photo settles
     const kt = gsap.timeline({ scrollTrigger: { trigger: '#kin', start: 'top top', end: '+=160%', scrub: .8, pin: '.kin-pin' } });
     kt.fromTo('.kin-bg', { scale: 1.35, filter: 'brightness(.35)' }, { scale: 1, filter: 'brightness(.55)', ease: 'none' }, 0)
@@ -1307,8 +1319,43 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.from('.bx', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#bento', start: 'top 80%' } });
     gsap.from('.stmt blockquote', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.stmt', start: 'top 75%' } });
   });
-  ScrollTrigger.refresh();
+   requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+  buildScroll();
 });
+
+/* ================= INTERACTIONS ================= */
+if (!still && matchMedia('(pointer: fine)').matches) {
+  // cursor: dot that grows on links, says "drag" over the ring and "view" over projects
+  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span></span>';
+  document.body.appendChild(cur); document.documentElement.classList.add('hascur');
+  const CL = { es: ['Arrastra', 'Ver'], en: ['Drag', 'View'], pt: ['Arraste', 'Ver'], fr: ['Glisser', 'Voir'] };
+  let cx = -100, cy = -100, kx = -100, ky = -100;
+  addEventListener('pointermove', e => {
+    cx = e.clientX; cy = e.clientY; cur.classList.add('on');
+    const L = CL[lang] || CL.es, t = e.target;
+    const lab = t.closest && (t.closest('.stage') && !t.closest('button') ? L[0] : t.closest('.sc') && !t.closest('a') ? L[1] : '');
+    cur.classList.toggle('lab', !!lab); if (lab) cur.firstChild.textContent = lab;
+    cur.classList.toggle('hov', !lab && !!(t.closest && t.closest('a, button, input, summary, [role=tab]')));
+    // magnetic pull on primary actions
+    const m = t.closest && t.closest('.btn.p, .nav .cta, .ctrl button, .next-link .circ, .dm');
+    document.querySelectorAll('.mag').forEach(x => { if (x !== m) { x.style.transform = ''; x.classList.remove('mag'); } });
+    if (m) { const r = m.getBoundingClientRect(); m.classList.add('mag'); m.style.transform = `translate(${((cx - r.left - r.width / 2) * .25).toFixed(1)}px, ${((cy - r.top - r.height / 2) * .35).toFixed(1)}px)`; }
+    // bento tilt
+    const bx = t.closest && t.closest('.bx');
+    if (bx) { const r = bx.getBoundingClientRect(); bx.style.setProperty('--ry', (((cx - r.left) / r.width - .5) * 8).toFixed(2) + 'deg'); bx.style.setProperty('--rx', (-((cy - r.top) / r.height - .5) * 8).toFixed(2) + 'deg'); }
+    // ring leans toward the pointer
+    const st = $('stage');
+    if (st && t.closest && t.closest('.h3d') && !drag) { const r = st.getBoundingClientRect(); leanX = ((cy - r.top) / r.height - .5) * -6; leanY = ((cx - r.left) / r.width - .5) * 10; }
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    if (!e.relatedTarget) cur.classList.remove('on');
+    const bx = e.target.closest && e.target.closest('.bx'); if (bx && !bx.contains(e.relatedTarget)) { bx.style.setProperty('--rx', '0deg'); bx.style.setProperty('--ry', '0deg'); }
+    if (e.target.closest && e.target.closest('.h3d') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.h3d'))) { leanX = 0; leanY = 0; }
+  });
+  addEventListener('pointerdown', () => cur.style.scale = '.8'); addEventListener('pointerup', () => cur.style.scale = '');
+  (function follow() { kx += (cx - kx) * .22; ky += (cy - ky) * .22; cur.style.translate = `${kx.toFixed(1)}px ${ky.toFixed(1)}px`; requestAnimationFrame(follow); })();
+}
 
 /* ================= START ================= */
 renderText(); route(); onProg();
