@@ -29,10 +29,10 @@ function start() {
   geo.center();
 
   const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: 0.05, transmission: 1, thickness: 1.2, ior: 1.52,
+    color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 1.8, ior: 1.6,
     dispersion: 5, iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [180, 650],
-    attenuationColor: new THREE.Color('#7FE0C8'), attenuationDistance: 4.5,
-    clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5, specularIntensity: 1
+    attenuationColor: new THREE.Color('#7FE0C8'), attenuationDistance: 7,
+    clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 2.2, specularIntensity: 1
   });
   const mark = new THREE.Mesh(geo, glass);
   const group = new THREE.Group(); group.add(mark); scene.add(group);
@@ -46,6 +46,11 @@ function start() {
   const glow = (col, s, x, y, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: tex, color: col, transparent: true, opacity: o, depthWrite: false })); m.position.set(x, y, -2.2); scene.add(m); return m; };
   const lights = [glow('#7FE0C8', 4.2, -1.2, 0.5, 0.42), glow('#F3E6CF', 3.6, 1.3, -0.5, 0.34), glow('#9FB8FF', 2.6, 0.3, 1.5, 0.22)];
 
+  // thin studio light bars: sharp bright lines for the glass to bend and split
+  const bars = [[-0.9, 0.35, 0.9], [0.15, -0.25, 0.6], [1.05, 0.2, 0.75]].map(([x, r, o]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 7), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o, depthWrite: false }));
+    m.position.set(x, 0, -1.4); m.rotation.z = r; scene.add(m); return m;
+  });
   const fit = () => {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -66,7 +71,8 @@ function start() {
       rx += (py * 0.5 - rx) * 0.05; ry += (px * 0.9 - ry) * 0.05;
       group.rotation.set(rx + Math.sin(t * 0.6) * 0.08, ry + Math.sin(t * 0.35) * 0.55, Math.sin(t * 0.5) * 0.04);
       mark.position.y = Math.sin(t * 0.9) * 0.08;
-      lights[0].position.x = -1.6 + Math.sin(t * 0.4) * 0.6; lights[1].position.y = -0.4 + Math.cos(t * 0.33) * 0.5;
+      bars.forEach((b, i) => { b.position.x += Math.sin(t * 0.3 + i * 2) * 0.002; });
+      lights[0].position.x = -1.2 + Math.sin(t * 0.4) * 0.6; lights[1].position.y = -0.4 + Math.cos(t * 0.33) * 0.5;
       renderer.render(scene, camera);
     }
     if (!still) requestAnimationFrame(frame);
