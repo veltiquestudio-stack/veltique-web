@@ -552,3 +552,33 @@ h3{font-size:clamp(24px,2.3vw,30px)}
 .sign small{display:block;margin-top:14px;font:500 15px/1 var(--sans);font-style:normal;letter-spacing:.02em;color:var(--mute)}
 .btn,.live,.lead,.sub,.more{font-stretch:100%}
 .h3d h1{max-width:12.5ch}
+
+/* ---------- crossfade (tabs) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(root){animation-name:xfOut}::view-transition-new(root){animation-name:xfIn}
+@keyframes xfOut{to{opacity:0;filter:blur(6px)}}@keyframes xfIn{from{opacity:0;filter:blur(6px)}}
+/* ---------- shared element (checklist card -> guide) ---------- */
+::view-transition-group(guide){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(guide),::view-transition-new(guide){height:100%;object-fit:cover;animation-duration:.5s}
+.guide{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:rgba(6,7,9,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.guide[hidden]{display:none}
+.g-sheet{position:relative;width:min(760px,100%);max-height:min(88svh,920px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(28px,4vw,48px);border-radius:22px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(32,36,42,.96),rgba(16,18,22,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 100px -30px rgba(0,0,0,.9)}
+.g-sheet h2{max-width:20ch;padding-right:44px;font-size:clamp(32px,4vw,48px)}
+.g-x{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.g-list{list-style:none;margin:28px 0 0;padding:0;counter-reset:g}
+.g-list li{counter-increment:g;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.g-list li::before{content:counter(g);grid-row:span 2;font:italic 400 34px/1 var(--serif);color:var(--acc);min-width:1.4em}
+.g-list b{font-weight:600;font-size:18px}
+.g-list span{color:var(--ink2);font-size:16px}
+.g-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+/* ---------- dock (magnification) ---------- */
+.dock{position:fixed;left:50%;bottom:16px;z-index:60;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;height:64px;padding:8px 10px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(238,234,226,.1),rgba(238,234,226,.03));background-color:rgba(14,16,20,.6);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px -20px rgba(0,0,0,.9)}
+.dock a{--m:1;position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;color:var(--ink2);background:rgba(238,234,226,.06);transform-origin:50% 100%;transform:scale(var(--m));margin:0 calc((var(--m) - 1) * 16px);transition:transform .18s cubic-bezier(.23,1,.32,1),margin .18s cubic-bezier(.23,1,.32,1),color .16s ease,background-color .16s ease}
+.dock a svg{width:22px;height:22px}
+.dock a:hover,.dock a.on{color:var(--ink);background:rgba(238,234,226,.12)}
+.dock a.on::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+.dock .d-sep{width:1px;height:36px;margin:0 4px 5px;background:var(--line2)}
+.d-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px) scale(calc(1 / var(--m)));padding:6px 10px;border-radius:8px;background:#EEEAE2;color:#0A0B0E;font:600 13px/1 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.dock a:hover .d-tip,.dock a:focus-visible .d-tip{opacity:1;transform:translateX(-50%) translateY(0) scale(calc(1 / var(--m)))}
+body:has(.nav.open) .dock,body:has(.guide:not([hidden])) .dock{display:none}
+@media(max-width:600px){.dock{bottom:10px;height:58px;gap:4px;padding:6px 8px}.dock a{width:42px;height:42px}.dm{bottom:80px}.top{bottom:144px}}
