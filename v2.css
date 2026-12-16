@@ -582,3 +582,41 @@ h3{font-size:clamp(24px,2.3vw,30px)}
 .dock a:hover .d-tip,.dock a:focus-visible .d-tip{opacity:1;transform:translateX(-50%) translateY(0) scale(calc(1 / var(--m)))}
 body:has(.nav.open) .dock,body:has(.guide:not([hidden])) .dock{display:none}
 @media(max-width:600px){.dock{bottom:10px;height:58px;gap:4px;padding:6px 8px}.dock a{width:42px;height:42px}.dm{bottom:80px}.top{bottom:144px}}
+
+/* ---------- audit against "30 signs a site was made by AI" ---------- */
+/* no bento grid: an editorial list of statements */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);grid-auto-rows:auto}
+.bx{margin:0;padding:22px 0;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;background:none!important;box-shadow:none!important;transform:none!important;font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif);color:var(--ink)}
+.bx::before{display:none}
+.bx:first-child{grid-column:1/-1;font-size:clamp(30px,3.6vw,52px);padding:8px 0 28px;border-top:0!important}
+@media(max-width:700px){.bento{grid-template-columns:minmax(0,1fr)}}
+/* no lists full of check marks, no bullet squares */
+.plan li svg,.co-plan li svg,.prom li svg{display:none}
+.plan ul{gap:0}.plan li{padding:11px 0;border-top:1px solid var(--line)}.plan.hot li{border-color:rgba(255,255,255,.16)}
+.prom li{padding:16px 0}
+.feat li::before{display:none}
+/* plans are not three identical boxes: the recommended one is wider and taller */
+.plans{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.plan.hot{padding-block:clamp(36px,4vw,52px)}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* no animated arrows, no lifts, no sheen, no magnetic pull */
+.btn:hover svg,.door:hover .go svg,.card:hover .go svg,.who button:hover svg{transform:none!important}
+.card:hover,.plan:hover,.diff:hover,.fotos .door:hover{transform:none!important}
+.btn.p::before{display:none}
+.mag{transform:none!important}
+.door:hover{padding-left:0}
+/* the cursor only appears where it explains something ("drag", "view") */
+html.hascur,html.hascur a,html.hascur button,html.hascur .stage{cursor:auto}
+html.hascur .stage{cursor:grab}
+.cur:not(.lab){opacity:0!important}
+/* no orbs of light */
+.floor{display:none}
+/* the home directory is a list, not three cards in a row */
+.fotos .doors{display:block;border-bottom:1px solid var(--line)}
+.fotos .door{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,2fr);min-height:0;padding:clamp(22px,3vw,32px) 0!important;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.fotos .door::before{display:none}
+.fotos .door .go{justify-self:end}
+.fotos .door p{opacity:1;color:var(--ink2)}
+@media(max-width:900px){.fotos .door{grid-template-columns:minmax(0,1fr)}.fotos .door .go{justify-self:start}}
+/* the recommended plan always sits in the wide middle column */
+.plan{order:3}.plan:first-child{order:1}.plan.hot{order:2}.plan.hot:first-child+.plan{order:1}
