@@ -6,7 +6,7 @@
 <title>VELTIQUE — Digital Design Studio</title>
 <meta name="claude:search" content="Official website for VELTIQUE, an independent digital design studio for web design, web development, landing pages and business websites. A dark, minimal multi-view site with a sticky navigation bar, a language switcher (English, Spanish, Portuguese, French), interactive service and process explorers, an about page and an AI chat assistant. Agency homepage, studio website.">
 <meta name="description" content="VELTIQUE es un estudio digital de diseño y desarrollo web: landing pages, sitios para negocios y experiencias digitales a medida. Web design and development studio.">
-<meta name="theme-color" content="#1F3FD6">
+<meta name="theme-color" content="#0A0B0E">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2.css">
-<script>if (/[?&]fondos\b/.test(location.search)) document.documentElement.classList.add('fotos');</script>
+<script>document.documentElement.classList.add('fotos');</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
@@ -71,6 +71,7 @@
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home" data-view="home">
   <div class="h3d" id="hero">
+    <canvas class="glassv" id="glassv" aria-hidden="true"></canvas>
     <div class="wrap h-top">
       <p class="live"><i aria-hidden="true"></i><span id="openSign"></span></p>
       <h1 id="h1"><span class="ln"><span data-i="h1.0"></span></span> <span class="ln"><span data-i="h1.1"></span></span> <span class="ln"><span data-i="h1.2"></span></span></h1>
@@ -1362,5 +1363,7 @@ if (!still && matchMedia('(pointer: fine)').matches) {
 renderText(); route(); onProg();
 }
 </script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="glass.js"></script>
 </body>
 </html>
