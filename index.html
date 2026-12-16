@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://veltique.vercel.app/">
 <link rel="canonical" href="https://veltique.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tinos-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2.css">
 <script>document.documentElement.classList.add('fotos');</script>
 <script src="vendor/gsap.min.js" defer></script>
@@ -132,7 +132,7 @@
   </section>
 
   <div class="band dir">
-    <div class="wrap"><div class="doors" id="doors"></div></div>
+    <div class="wrap"><p class="sign" id="signLine"></p><div class="doors" id="doors"></div></div>
     <div class="wrap" style="margin-top:clamp(40px,5vw,64px)"><div class="gift" id="gift"></div></div>
   </div>
 </section>
@@ -1176,19 +1176,19 @@ topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'aut
 
 /* ================= HOME v3: cinematic studio ================= */
 const HX = {
- es: { hq: '¿Qué negocio tienes?', hph: 'Ej.: una cafetería', hb: 'Pedir cotización', hs: 'Ver precios, desde $150', open: 'Abierto 24/7 · respondemos en menos de 24 h', prev: 'Concepto · negocio ficticio', pv: 'Anterior', nx: 'Siguiente',
+ es: { sign: 'Hecho a mano, pixel por pixel.', hq: '¿Qué negocio tienes?', hph: 'Ej.: una cafetería', hb: 'Pedir cotización', hs: 'Ver precios, desde $150', open: 'Abierto 24/7 · respondemos en menos de 24 h', prev: 'Concepto · negocio ficticio', pv: 'Anterior', nx: 'Siguiente',
   t: ['Café recién tostado, todos los días', 'Cortes con navaja y reserva en línea', 'Clases todos los días desde las 6 a. m.', 'Ropa hecha para durar', 'Tu negocio podría estar aquí'], b: ['Ver menú', 'Reservar', 'Ver horario', 'Comprar', 'Pedir cotización'], yours: 'Tu negocio',
   kin: 'Lleva tu negocio al siguiente nivel', showH: 'Así se ve una web de VELTIQUE', ask: 'Preguntar por este servicio',
   facts: [['$150', 'desde, por una landing page'], ['1–2', 'semanas para tener tu landing'], ['50%', 'para empezar, el resto al entregar'], ['2', 'rondas de cambios incluidas']] },
- en: { hq: 'What’s your business?', hph: 'e.g. a coffee shop', hb: 'Get a quote', hs: 'See pricing, from $150', open: 'Open 24/7 · we reply within 24 h', prev: 'Concept · fictional business', pv: 'Previous', nx: 'Next',
+ en: { sign: 'Made by hand, pixel by pixel.', hq: 'What’s your business?', hph: 'e.g. a coffee shop', hb: 'Get a quote', hs: 'See pricing, from $150', open: 'Open 24/7 · we reply within 24 h', prev: 'Concept · fictional business', pv: 'Previous', nx: 'Next',
   t: ['Freshly roasted coffee, every day', 'Razor cuts, booked online', 'Classes every day from 6 a.m.', 'Clothes made to last', 'Your business could be here'], b: ['See menu', 'Book', 'See schedule', 'Shop', 'Get a quote'], yours: 'Your business',
   kin: 'Take your business to the next level', showH: 'What a VELTIQUE website looks like', ask: 'Ask about this service',
   facts: [['$150', 'from, for a landing page'], ['1–2', 'weeks to get your landing page'], ['50%', 'to start, the rest on delivery'], ['2', 'rounds of changes included']] },
- pt: { hq: 'Qual é o seu negócio?', hph: 'Ex.: uma cafeteria', hb: 'Pedir orçamento', hs: 'Ver preços, a partir de $150', open: 'Aberto 24/7 · respondemos em até 24 h', prev: 'Conceito · negócio fictício', pv: 'Anterior', nx: 'Próximo',
+ pt: { sign: 'Feito à mão, pixel por pixel.', hq: 'Qual é o seu negócio?', hph: 'Ex.: uma cafeteria', hb: 'Pedir orçamento', hs: 'Ver preços, a partir de $150', open: 'Aberto 24/7 · respondemos em até 24 h', prev: 'Conceito · negócio fictício', pv: 'Anterior', nx: 'Próximo',
   t: ['Café torrado na hora, todos os dias', 'Cortes na navalha com reserva online', 'Aulas todos os dias a partir das 6h', 'Roupas feitas para durar', 'Seu negócio poderia estar aqui'], b: ['Ver cardápio', 'Agendar', 'Ver horários', 'Comprar', 'Pedir orçamento'], yours: 'Seu negócio',
   kin: 'Leve seu negócio ao próximo nível', showH: 'Assim é um site da VELTIQUE', ask: 'Perguntar sobre este serviço',
   facts: [['$150', 'a partir de, por uma landing page'], ['1–2', 'semanas para sua landing page'], ['50%', 'para começar, o resto na entrega'], ['2', 'rodadas de alterações incluídas']] },
- fr: { hq: 'Quel est votre commerce ?', hph: 'Ex. : un café', hb: 'Demander un devis', hs: 'Voir les tarifs, dès $150', open: 'Ouvert 24h/24 · réponse en moins de 24 h', prev: 'Concept · entreprise fictive', pv: 'Précédent', nx: 'Suivant',
+ fr: { sign: 'Fait à la main, pixel par pixel.', hq: 'Quel est votre commerce ?', hph: 'Ex. : un café', hb: 'Demander un devis', hs: 'Voir les tarifs, dès $150', open: 'Ouvert 24h/24 · réponse en moins de 24 h', prev: 'Concept · entreprise fictive', pv: 'Précédent', nx: 'Suivant',
   t: ['Café torréfié chaque jour', 'Coupes au rasoir, réservation en ligne', 'Des cours tous les jours dès 6 h', 'Des vêtements faits pour durer', 'Votre commerce pourrait être ici'], b: ['Voir le menu', 'Réserver', 'Voir le planning', 'Acheter', 'Demander un devis'], yours: 'Votre commerce',
   kin: 'Faites passer votre commerce au niveau supérieur', showH: 'Voici à quoi ressemble un site VELTIQUE', ask: 'Poser une question sur ce service',
   facts: [['$150', 'à partir de, pour une landing page'], ['1–2', 'semaines pour votre landing page'], ['50 %', 'pour commencer, le reste à la livraison'], ['2', 'séries de modifications incluses']] }
@@ -1228,6 +1228,7 @@ function drawRing() {
 function renderHero() {
   const x = hx();
   $('hqL').textContent = x.hq; $('hq').placeholder = x.hph; $('hqB').textContent = x.hb; $('hqS').textContent = x.hs;
+  $('signLine').innerHTML = `${x.sign}<small>— Veltique Studio</small>`;
   $('openSign').textContent = x.open; $('prevP').setAttribute('aria-label', x.pv); $('nextP').setAttribute('aria-label', x.nx);
   $('ring3d').innerHTML = Array.from({ length: N3 }, (_, i) => panelHTML(i)).join('');
   frontI = -1; layoutRing();
