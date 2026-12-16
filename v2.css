@@ -521,7 +521,7 @@ body:has(.nav.open) .dm,body:has(.nav.open) .top{display:none}
 .nav .cta{color:#0A0B0E!important}
 .mega-w,footer{background:#0F3A33}.mega-w{box-shadow:0 0 0 100vmax #0F3A33}
 .mega{color:var(--pearl)}
-.glassv{position:absolute;right:0;top:0;width:56%;height:min(72svh,680px);z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.glassv{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent);position:absolute;right:0;top:0;width:56%;height:min(72svh,680px);z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .h-top{text-align:left;min-height:min(56svh,520px);display:flex;flex-direction:column;justify-content:center}
 .h3d h1{margin:0;max-width:11ch;font-size:clamp(40px,6vw,92px)}
 .h-top .live{align-self:flex-start}

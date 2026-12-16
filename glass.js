@@ -37,18 +37,19 @@ function start() {
   const mark = new THREE.Mesh(geo, glass);
   const group = new THREE.Group(); group.add(mark); scene.add(group);
 
-  // light sources behind the glass, so the refraction has colour to bend
-  const tex = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-    const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+  // opaque backdrop the glass can refract: page colour with soft light pools baked in
+  const backdrop = (() => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const x = c.getContext('2d');
+    x.fillStyle = '#0A0B0E'; x.fillRect(0, 0, 1024, 768);
+    const pool = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(10,11,14,0)'); x.fillStyle = g; x.fillRect(0, 0, 1024, 768); };
+    pool(380, 330, 260, 'rgba(127,224,200,.55)'); pool(650, 430, 230, 'rgba(243,230,207,.42)'); pool(540, 200, 160, 'rgba(159,184,255,.3)');
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.z = -3; scene.add(m); return m;
   })();
-  const glow = (col, s, x, y, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: tex, color: col, transparent: true, opacity: o, depthWrite: false })); m.position.set(x, y, -2.2); scene.add(m); return m; };
-  const lights = [glow('#7FE0C8', 4.2, -1.2, 0.5, 0.42), glow('#F3E6CF', 3.6, 1.3, -0.5, 0.34), glow('#9FB8FF', 2.6, 0.3, 1.5, 0.22)];
-
   // thin studio light bars: sharp bright lines for the glass to bend and split
   const bars = [[-0.9, 0.35, 0.9], [0.15, -0.25, 0.6], [1.05, 0.2, 0.75]].map(([x, r, o]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 7), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(o, o, o), toneMapped: false }));
     m.position.set(x, 0, -1.4); m.rotation.z = r; scene.add(m); return m;
   });
   const fit = () => {
@@ -72,7 +73,7 @@ function start() {
       group.rotation.set(rx + Math.sin(t * 0.6) * 0.08, ry + Math.sin(t * 0.35) * 0.55, Math.sin(t * 0.5) * 0.04);
       mark.position.y = Math.sin(t * 0.9) * 0.08;
       bars.forEach((b, i) => { b.position.x += Math.sin(t * 0.3 + i * 2) * 0.002; });
-      lights[0].position.x = -1.2 + Math.sin(t * 0.4) * 0.6; lights[1].position.y = -0.4 + Math.cos(t * 0.33) * 0.5;
+      backdrop.position.x = Math.sin(t * 0.25) * 0.4;
       renderer.render(scene, camera);
     }
     if (!still) requestAnimationFrame(frame);
