@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VELTIQUE | Digital Design Studio</title>
-<meta name="claude:search" content="Official website for VELTIQUE, an independent digital design studio for web design, web development, landing pages and business websites. A dark, minimal multi-view site with a sticky navigation bar, a language switcher (English, Spanish, Portuguese, French), interactive service and process explorers, an about page and an AI chat assistant. Agency homepage, studio website.">
+<meta name="claude:search" content="Official website for VELTIQUE, an independent digital design studio for web design, web development, landing pages and business websites. A cinematic multi-view site: a phone lit through the studio logo, whose light changes with the type of business you pick, with a sticky navigation bar, a language switcher (English, Spanish, Portuguese, French), interactive service and process explorers, an about page and an AI chat assistant. Agency homepage, studio website.">
 <meta name="description" content="VELTIQUE es un estudio digital de diseño y desarrollo web: landing pages, sitios para negocios y experiencias digitales a medida. Web design and development studio.">
-<meta name="theme-color" content="#0A0B0E">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -17,19 +16,17 @@
 <meta property="og:url" content="https://veltique.vercel.app/">
 <link rel="canonical" href="https://veltique.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/tinos-i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v2.css">
-<script>document.documentElement.classList.add('fotos');</script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/prata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v3.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="VELTIQUE">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
+      <svg viewBox="0 0 100 106" aria-hidden="true"><g fill="currentColor"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></g></svg>
       VELTIQUE
     </a>
     <nav aria-label="Main">
@@ -39,7 +36,7 @@
         <li><a href="#projects" data-r="projects" data-i="nav.2">Projects</a></li>
         <li><a href="#pricing" data-r="pricing" data-i="navP">Pricing</a></li>
         <li><a href="#about" data-r="about" data-i="nav.3">About</a></li>
-        <li><a href="/checklist.pdf" target="_blank" rel="noopener" class="nav-gift" id="navGift">Checklist</a></li>
+        <li><a href="checklist.pdf" target="_blank" rel="noopener" class="nav-gift" id="navGift">Checklist</a></li>
         <li><a href="#contact" data-r="contact" data-i="nav.4">Contact</a></li>
       </ul>
     </nav>
@@ -51,8 +48,8 @@
         </button>
         <ul class="lang-menu" id="langMenu" role="menu"></ul>
       </div>
-      <a class="btn cta" href="#contact" data-i="talk">LET'S TALK</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+      <a class="btn s cta" href="#contact" data-i="talk">LET'S TALK</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><i></i></button>
     </div>
   </div>
   <div class="sheet" id="sheet">
@@ -69,163 +66,122 @@
 
 <main>
 <!-- ============ HOME ============ -->
-<section class="view" id="v-home" data-view="home">
-  <div class="h3d" id="hero">
-    <canvas class="glassv" id="glassv" aria-hidden="true"></canvas>
-    <div class="wrap h-top">
-      <p class="live"><i aria-hidden="true"></i><span id="openSign"></span></p>
-      <h1 id="h1"><span class="ln"><span data-i="h1.0"></span></span> <span class="ln"><span data-i="h1.1"></span></span> <span class="ln"><span data-i="h1.2"></span></span></h1>
+<section class="view on" id="v-home" data-view="home">
+  <section class="cine oscuro" id="cine">
+    <div class="escena" id="escena" aria-hidden="true">
+      <div class="toma on" data-k="cafe"><img src="img/pared-cafe.webp" width="2560" height="1440" alt="" fetchpriority="high"></div>
+      <svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><div class="mini" id="mini"></div></div><span class="ficha f-url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b id="fUrl"></b></span><span class="ficha f-icono" id="fIcono"></span><span class="ficha f-horas">24 h</span></div></div>
     </div>
-    <div class="stage" id="stage">
-      <div class="ring3d" id="ring3d"></div>
-      <div class="floor" aria-hidden="true"></div>
-    </div>
-    <div class="wrap h-bot">
-      <div class="ctrl">
-        <button type="button" id="prevP"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button>
-        <p id="prevLbl" aria-live="polite"></p>
-        <button type="button" id="nextP"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-      </div>
-      <div class="h-act">
-        <p class="sub" data-i="sub"></p>
-        <form class="quote" id="heroQuote" autocomplete="off">
-          <label for="hq" id="hqL"></label>
-          <div class="qrow"><input id="hq" name="hq" maxlength="80"><button class="btn p" type="submit" id="hqB"></button></div>
-          <a class="more" href="#pricing" id="hqS"></a>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap"><dl class="facts" id="facts"></dl></div>
-
-  <section class="kin" id="kin">
-    <div class="kin-pin">
-      <div class="kin-bg" aria-hidden="true"></div>
-      <h2 class="kin-t" id="kinT"></h2>
-    </div>
+    <div class="wrap"><div class="hero-copy">
+      <h1 id="h1"><span data-i="h1.0">La vitrina de tu</span> <span data-i="h1.1">negocio, abierta</span> <span data-i="h1.2">las 24 horas.</span></h1>
+      <p class="lead" data-i="sub">Diseñamos y construimos páginas web para negocios pequeños: rápidas, claras en cualquier celular y con tu marca.</p>
+      <form class="quote vidrio" id="heroQuote" autocomplete="off">
+        <label for="hq" id="hqL"></label>
+        <div class="qrow"><input id="hq" name="hq" maxlength="24"><button class="btn p" type="submit" id="hqB"></button></div>
+        <fieldset class="trades" id="trades"></fieldset>
+      </form>
+    </div></div>
   </section>
 
-  <div class="band stmt">
-    <div class="wrap">
-      <blockquote id="manifesto"></blockquote>
-      <p class="lead" data-i="introP"></p>
-    </div>
-  </div>
+  <section class="dicho"><div class="wrap">
+    <blockquote id="manifesto"></blockquote>
+    <dl class="facts" id="facts"></dl>
+    <a class="more" href="#pricing" id="hqS"></a>
+  </div></section>
 
-  <section class="show" id="show"></section>
-
-  <section class="light prism-s" id="prismS">
-    <div class="prism-pin">
-      <div class="wrap prism-g">
-        <div class="prism-wrap"><div class="prism" id="prism"></div></div>
-        <div class="prism-txt" id="prismTxt" aria-live="polite"></div>
-      </div>
+  <section class="trio oscuro">
+    <div class="wrap split-h"><h2 id="showH"></h2><p class="lead" id="showP"></p></div>
+    <div class="fila" id="fila">
+      <div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/pant-cafe.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div>
+      <div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/pant-barberia.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div>
+      <div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/pant-gym.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div>
+      <div class="cel" id="cel" role="tabpanel"></div>
     </div>
+    <div class="picks" id="picks" role="tablist"></div>
+    <div class="wrap pick-x"><p class="lead" id="pickD"></p><a class="more" id="pickA" target="_blank" rel="noopener"></a></div>
   </section>
 
-  <section class="light why">
-    <div class="wrap">
-      <h2 data-i="diffH"></h2>
-      <div class="bento" id="bento"></div>
-    </div>
+  <section class="capas oscuro fondo" id="capas">
+    <div class="fijo"><div class="wrap">
+      <div class="vidrio"><h2 data-i="svcH"></h2><div class="svcs" id="svcRows"></div></div>
+      <div class="despiece" id="despiece" aria-hidden="true"><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><em></em></div><img class="capa" src="img/capa-codigo.webp" width="960" height="1822" alt="" loading="lazy"><img class="capa" src="img/capa-foto.webp" width="960" height="1822" alt="" loading="lazy"><img class="capa" src="img/capa-ui.webp" width="960" height="1822" alt="" loading="lazy"><b class="capa"></b></div></div></div>
+    </div></div>
   </section>
 
-  <div class="band dir">
-    <div class="wrap"><p class="sign" id="signLine"></p><div class="doors" id="doors"></div></div>
-    <div class="wrap" style="margin-top:clamp(40px,5vw,64px)"><div class="gift" id="gift"></div></div>
-  </div>
+  <section class="listas"><div class="wrap"><div class="gift" id="gift"></div></div></section>
+
+  <section class="cine fin oscuro">
+    <div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-cafe.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><div class="mini"><b id="finName"></b></div></div></div></div></div>
+    <div class="wrap"><div><h2 id="vacantH"></h2><p class="lead" id="vacantP"></p><a class="btn p" href="#contact" id="vacantB"></a></div></div>
+  </section>
 </section>
 
 <!-- ============ SERVICES ============ -->
 <section class="view" id="v-services" data-view="services">
-  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1546514714-df0ccc50d7bf?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <h2 data-i="svcH"></h2>
-      <p class="lead" data-i="svcP"></p>
-      <div class="svc">
-        <div class="svc-list" id="svcList" role="tablist" aria-orientation="vertical"></div>
-        <div class="svc-panel" id="svcPanel" role="tabpanel" aria-live="polite"></div>
-      </div>
+  <header class="muro h-servicios"><div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-barberia.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/capa-codigo.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div></div><div class="wrap"><h1 class="h-page" data-i="svcH"></h1><p class="lead" data-i="svcP"></p></div></header>
+  <div class="oscuro fondo"><div class="wrap page-top">
+    <div class="svc">
+      <div class="svc-list" id="svcList" role="tablist" aria-orientation="vertical"></div>
+      <div class="svc-panel vidrio" id="svcPanel" role="tabpanel" aria-live="polite"></div>
     </div>
-  </div>
-  <div class="band alt photo" style="--img:url('https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <h2 data-i="whoH"></h2>
-      <p class="lead" data-i="whoP"></p>
+  </div></div>
+  <section class="band">
+    <div class="wrap side">
+      <div><h2 data-i="whoH"></h2><p class="lead" data-i="whoHint"></p></div>
       <div class="who" id="who"></div>
-      <p class="hint" data-i="whoHint"></p>
     </div>
-  </div>
-  <div class="band photo" style="--img:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=60&blur=90')">
+  </section>
+  <section class="oscuro band">
     <div class="wrap">
-      <h2 data-i="procH"></h2>
-      <p class="lead" data-i="procP"></p>
-      <div class="steps" id="steps" role="tablist"></div>
-      <div class="step-card" id="stepCard" aria-live="polite"></div>
+      <div class="split-h"><h2 data-i="procH"></h2><p class="lead" data-i="procP"></p></div>
+      <ol class="steps" id="steps"></ol>
     </div>
-  </div>
+  </section>
 </section>
 
 <!-- ============ PROJECTS ============ -->
 <section class="view" id="v-projects" data-view="projects">
-  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <h2 data-i="prjH"></h2>
-      <p class="lead" data-i="prjP"></p>
-      <div class="cards" id="cards"></div>
-      <div class="honest">
-        <h3 data-i="prjCta"></h3>
-        <a class="btn" href="#contact" data-i="talk">LET'S TALK</a>
-      </div>
+  <header class="muro h-proyectos"><div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-gym.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/pant-gym.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div></div><div class="wrap"><h1 class="h-page" data-i="prjH"></h1><p class="lead" data-i="prjP"></p></div></header>
+  <div class="wrap page-top">
+    <div class="works" id="cards"></div>
     </div>
-  </div>
+  <section class="oscuro vino cierre"><div class="wrap"><h2 data-i="prjCta"></h2><a class="btn p" href="#contact" data-i="talk"></a></div></section>
 </section>
 
 <!-- ============ PRICING ============ -->
 <section class="view" id="v-pricing" data-view="pricing">
-  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1514732831-a02c97ac2c30?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <div class="pr-head">
-        <div>
-          <h2 data-i="prH"></h2>
-          <p class="lead" data-i="prP"></p>
-        </div>
-        <div class="seg" id="seg" role="tablist"><i aria-hidden="true"></i></div>
-      </div>
-      <div class="plans" id="plans" role="tabpanel"></div>
-      <p class="pr-note" data-i="prNote"></p>
-      <div class="faq" id="faq"></div>
-    </div>
-  </div>
+  <header class="muro h-precios"><div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-tienda.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><img src="img/pant-cafe.webp" width="1170" height="2220" alt="" loading="lazy"></div></div></div></div><div class="wrap"><h1 class="h-page" data-i="prH"></h1><p class="lead" data-i="prP"></p></div></header>
+  <div class="oscuro fondo"><div class="wrap page-top">
+    <div class="seg" id="seg" role="tablist"></div>
+    <div class="plans" id="plans" role="tabpanel"></div>
+    <p class="pr-note" data-i="prNote"></p>
+  </div></div>
+  <div class="wrap band"><div class="faq side" id="faq"></div></div>
 </section>
 
-<!-- ============ CHECKOUT (demo) ============ -->
+<!-- ============ CHECKOUT ============ -->
 <section class="view" id="v-checkout" data-view="checkout">
-  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1587318684001-b29074817e81?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <h2 data-i="coH"></h2>
-      <div class="co">
-        <div>
-          <ol class="co-steps" id="coSteps"></ol>
-          <div class="co-plan" id="coPlan"></div>
-        </div>
-        <aside class="sum" aria-labelledby="sumH">
-          <h3 id="sumH" data-i="coSum"></h3>
-          <div id="sumRows"></div>
-          <div class="pay" id="payBox"></div>
-          <p class="secure"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span data-i="coSecure"></span></p>
-          <p class="demo" id="payWait" data-i="coWait"></p>
-        </aside>
+  <div class="wrap page-top">
+    <h1 class="h-page" data-i="coH"></h1>
+    <div class="co">
+      <div>
+        <ol class="co-steps" id="coSteps"></ol>
+        <div class="co-plan" id="coPlan"></div>
       </div>
+      <aside class="sum" aria-labelledby="sumH">
+        <h2 class="h-item" id="sumH" data-i="coSum"></h2>
+        <div id="sumRows"></div>
+        <div class="pay" id="payBox"></div>
+        <p class="secure"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span data-i="coSecure"></span></p>
+        <p class="demo" id="payWait" data-i="coWait"></p>
+      </aside>
     </div>
   </div>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalH">
     <div class="modal-box">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
-      <h3 id="modalH" data-i="mH"></h3>
+      <h2 class="h-item" id="modalH" data-i="mH"></h2>
       <p id="mP"></p>
-      <a class="mail-big" id="mMail" href="#"></a>
+      <a class="mail-big" id="mMail" href="mailto:veltique.studio@gmail.com"></a>
       <div class="modal-acts">
         <button class="btn p" type="button" id="mCopy" data-i="copy"></button>
         <button class="btn s" type="button" id="modalOk" data-i="mOk"></button>
@@ -236,85 +192,78 @@
 
 <!-- ============ ABOUT ============ -->
 <section class="view" id="v-about" data-view="about">
-  <div class="page-top photo" style="--img:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap ab">
-      <div>
-        <h2 data-i="aboutH"></h2>
-        <p class="lead" data-i="aboutP"></p>
-        <p class="lead" data-i="aboutP2"></p>
-      </div>
-      <div class="mv">
-        <div class="mv-tabs" id="mvTabs" role="tablist"></div>
-        <div class="mv-body" id="mvBody" role="tabpanel"></div>
-      </div>
-    </div>
+  <header class="muro h-nosotros"><div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-cafe.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><div class="marca"><svg viewBox="0 0 100 106"><g fill="currentColor"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></g></svg></div></div></div></div></div><div class="wrap"><h1 class="h-page" data-i="aboutH"></h1><p class="lead" data-i="aboutP2"></p></div></header>
+  <div class="wrap page-top">
+    <dl class="mv" id="mvBody"></dl>
   </div>
-  <div class="band alt photo" style="--img:url('https://images.unsplash.com/photo-1548393488-ae8f117cbc1c?auto=format&fit=crop&w=1400&q=60&blur=90')">
+  <section class="oscuro fondo band">
+    <div class="wrap side">
+      <div><h2 data-i="promH"></h2><p class="lead" data-i="promP"></p></div>
+      <ul class="prom vidrio" id="prom"></ul>
+    </div>
+  </section>
+  <section class="band">
     <div class="wrap">
       <h2 data-i="valH"></h2>
-      <p class="lead" data-i="valP"></p>
-      <div class="vals" id="vals"></div>
-      <p class="val-out" id="valOut" aria-live="polite"></p>
+      <dl class="vals" id="vals"></dl>
     </div>
-  </div>
-  <div class="band">
-    <div class="wrap">
+  </section>
+  <section class="oscuro band">
+    <div class="wrap side">
       <h2 data-i="diffH"></h2>
-      <div class="diffs" id="diffs"></div>
+      <ul class="diffs" id="diffs"></ul>
     </div>
-  </div>
-  <div class="band alt">
-    <div class="wrap">
-      <h2 data-i="promH"></h2>
-      <p class="lead" data-i="promP"></p>
-      <ul class="prom" id="prom"></ul>
-    </div>
-  </div>
-  <div class="band photo" style="--img:url('https://images.unsplash.com/photo-1520583457224-aee11bad5112?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap quotes"><span data-i="q1"></span><span data-i="q2"></span></div>
-  </div>
+  </section>
 </section>
 
 <!-- ============ CONTACT ============ -->
 <section class="view" id="v-contact" data-view="contact">
-  <div class="page-top talk photo" style="--img:url('https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=1400&q=60&blur=90')">
-    <div class="wrap">
-      <div>
-        <h2><span data-i="cH">Let's talk</span><em>.</em></h2>
-        <p class="lead" data-i="cP"></p>
-        <div class="chips" id="chips"></div>
-        <div class="mailcard">
-          <small data-i="mailK"></small>
-          <a class="mail-link" id="mailLink" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a>
-          <button class="link-btn" type="button" id="copyMail" data-i="copy">Copy</button>
+  <header class="muro h-contacto"><div class="escena" aria-hidden="true"><div class="toma on"><img src="img/pared-cafe.webp" width="2560" height="1440" alt="" loading="lazy"></div><svg class="luz-logo" viewBox="0 0 100 106"><rect x="8" y="10" width="84" height="15"/><path d="M8 37H27.500L50 73L72.500 37H92L50 103Z"/></svg><div class="movil"><div class="cuerpo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="pant"><div class="marca globos"><u></u><u></u><u></u></div></div></div></div></div><div class="wrap"><h1 class="h-page" data-i="cH"></h1><p class="lead" data-i="cP"></p></div></header>
+  <div class="oscuro fondo"><div class="wrap page-top talk">
+    <div>
+      <div class="chips" id="chips"></div>
+      <div class="mailcard vidrio">
+        <span data-i="mailK"></span>
+        <a class="mail-big" id="mailLink" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a>
+        <p id="openSign"></p>
+        <div class="modal-acts">
+          <button class="btn s" type="button" id="copyMail" data-i="copy"></button>
+          <a class="btn s" id="dmBtn" href="https://www.instagram.com/veltique.design/" target="_blank" rel="noopener">Instagram</a>
         </div>
-      </div>
-      <div>
-        <div class="chat">
-          <div class="chat-head">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>
-            <div><b data-i="botName">VELTIQUE ASSISTANT</b><small><i></i><span data-i="online">Online</span></small></div>
-            <button class="reset" id="reset" type="button" data-i="reset">New chat</button>
-          </div>
-          <div class="log" id="log" aria-live="polite"></div>
-          <form class="ask" id="ask">
-            <label for="q" class="sr" data-i="ph">Your message</label>
-            <input id="q" autocomplete="off">
-            <button id="send" type="submit"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-          </form>
-        </div>
-        <p class="note" data-i="note"></p>
       </div>
     </div>
+    <div>
+      <div class="chat vidrio">
+        <div class="chat-head">
+          <b data-i="botName"></b>
+          <button class="reset" id="reset" type="button" data-i="reset"></button>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <form class="ask" id="ask">
+          <label for="q" class="sr" data-i="ph"></label>
+          <input id="q" name="q" autocomplete="off">
+          <button id="send" type="submit"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+        </form>
+      </div>
+      <p class="note" data-i="note"></p>
+    </div>
   </div>
-</section>
+</div></section>
 </main>
 
-<div class="wrap"><a class="next-link" id="nextLink" href="#services"><span><small data-i="nextK">Next</small><b id="nextName">Services</b></span><span class="circ"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a></div>
-<div class="wrap mega-w"><div class="mega" aria-hidden="true">VELTIQUE</div></div>
-<a class="dm" id="dmBtn" href="https://www.instagram.com/veltique.design/" target="_blank" rel="noopener"><span class="d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span><span class="t" id="dmT">Escríbenos</span></a>
-<button class="top" id="top" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(169,181,200,.18)" stroke-width="1.5"/><circle id="topRing" cx="26" cy="26" r="24" fill="none" stroke="#3D6BFF" stroke-width="1.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 26 26)"/><path d="M26 33V19M20 25l6-6 6 6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>
-<footer><div class="wrap"><span>© 2026 VELTIQUE</span><a class="foot-mail" href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a><span data-i="q1">Your vision. Our creation.</span><a class="foot-mail" href="/terminos/">Términos</a><a class="foot-mail" href="/privacidad/">Privacidad</a></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-top"><p class="foot-line" data-i="q1">Tu visión. Nuestra creación.</p><div class="sello" id="sello" aria-hidden="true"><div class="l3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="foot-links">
+      <a href="mailto:veltique.studio@gmail.com">veltique.studio@gmail.com</a>
+      <a href="https://www.instagram.com/veltique.design/" target="_blank" rel="noopener">Instagram</a>
+      <a href="checklist.pdf" target="_blank" rel="noopener">Checklist</a>
+      <a href="terminos/index.html">Términos</a>
+      <a href="privacidad/index.html">Privacidad</a>
+      <span>© 2026 VELTIQUE</span>
+    </div>
+  </div>
+</footer>
 
 <script>
 {
@@ -325,7 +274,7 @@ en: {
   nav: ['Home', 'Services', 'Projects', 'About', 'Contact'],
   talk: "Let's talk", tag: 'Digital Design Studio',
   h1: ['Your shop window,', 'open around', 'the clock.'],
-  sub: 'We design and build websites for small businesses: fast, clear on any phone and true to your brand. Pay half to start, half on delivery.',
+  sub: 'We design and build websites for small businesses: fast, clear on any phone and true to your brand.',
   explore: 'Explore our work',
   strip: ['Web Design', 'Web Development', 'Landing Pages', 'Business Websites', 'Digital Experiences'],
   manifesto: 'A website shouldn’t just show information. It should <b>communicate an identity</b>, build trust and feel good to use.',
@@ -376,7 +325,7 @@ en: {
   q1: 'Your vision. Our creation.', q2: 'Designed with intention. Built with purpose.',
   cH: 'Let’s talk', cP: 'Ask our assistant anything about VELTIQUE: what we do, how we work and how we can help with your website.',
   chips: ['I want a website', 'What services do you offer?', 'How does a project work?', 'Who is VELTIQUE?'],
-  botName: 'VELTIQUE ASSISTANT', online: 'Online', reset: 'New chat',
+  botName: 'VELTIQUE assistant', online: 'Online', reset: 'New chat',
   hi: 'Hi! I’m the VELTIQUE assistant. Tell me about your project, or ask me anything about the studio.',
   ph: 'Type your message…', typing: 'Typing…', send: 'Send message',
   err: 'The assistant is not available right now. Please try again later.', rate: 'Too many messages right now. Please try again in a moment.',
@@ -388,7 +337,7 @@ es: {
   nav: ['Inicio', 'Servicios', 'Proyectos', 'Nosotros', 'Contacto'],
   talk: 'Hablemos', tag: 'Estudio de diseño digital',
   h1: ['La vitrina de tu', 'negocio, abierta', 'las 24 horas.'],
-  sub: 'Diseñamos y construimos páginas web para negocios pequeños: rápidas, claras en cualquier celular y con tu marca. Pagas la mitad para empezar y la otra mitad al entregar.',
+  sub: 'Diseñamos y construimos páginas web para negocios pequeños: rápidas, claras en cualquier celular y con tu marca.',
   explore: 'Ver nuestro trabajo',
   strip: ['Diseño web', 'Desarrollo web', 'Landing pages', 'Sitios para negocios', 'Experiencias digitales'],
   manifesto: 'Una página web no debe limitarse a mostrar información. Debe <b>comunicar una identidad</b>, transmitir confianza y ser agradable de usar.',
@@ -439,7 +388,7 @@ es: {
   q1: 'Tu visión. Nuestra creación.', q2: 'Diseñado con intención. Construido con propósito.',
   cH: 'Hablemos', cP: 'Pregúntale a nuestro asistente lo que quieras sobre VELTIQUE: qué hacemos, cómo trabajamos y cómo podemos ayudarte con tu página web.',
   chips: ['Quiero una página web', '¿Qué servicios ofrecen?', '¿Cómo funciona un proyecto?', '¿Quiénes son VELTIQUE?'],
-  botName: 'ASISTENTE VELTIQUE', online: 'En línea', reset: 'Nuevo chat',
+  botName: 'Asistente de VELTIQUE', online: 'En línea', reset: 'Nuevo chat',
   hi: '¡Hola! Soy el asistente de VELTIQUE. Cuéntame sobre tu proyecto o pregúntame lo que quieras sobre el estudio.',
   ph: 'Escribe tu mensaje…', typing: 'Escribiendo…', send: 'Enviar mensaje',
   err: 'El asistente no está disponible en este momento. Inténtalo más tarde.', rate: 'Demasiados mensajes por ahora. Inténtalo de nuevo en un momento.',
@@ -451,7 +400,7 @@ pt: {
   nav: ['Início', 'Serviços', 'Projetos', 'Sobre', 'Contato'],
   talk: 'Vamos conversar', tag: 'Estúdio de design digital',
   h1: ['A vitrine do seu', 'negócio, aberta', '24 horas por dia.'],
-  sub: 'Criamos sites para pequenos negócios: rápidos, claros em qualquer celular e com a sua marca. Você paga metade para começar e metade na entrega.',
+  sub: 'Criamos sites para pequenos negócios: rápidos, claros em qualquer celular e com a sua marca.',
   explore: 'Ver nosso trabalho',
   strip: ['Web design', 'Desenvolvimento web', 'Landing pages', 'Sites para negócios', 'Experiências digitais'],
   manifesto: 'Um site não deve apenas mostrar informações. Ele deve <b>comunicar uma identidade</b>, transmitir confiança e ser agradável de usar.',
@@ -514,7 +463,7 @@ fr: {
   nav: ['Accueil', 'Services', 'Projets', 'À propos', 'Contact'],
   talk: 'Parlons-en', tag: 'Studio de design digital',
   h1: ['La vitrine de', 'votre commerce,', 'ouverte jour et nuit.'],
-  sub: 'Nous concevons des sites web pour les petits commerces : rapides, clairs sur tous les téléphones et fidèles à votre marque. Vous payez la moitié pour commencer, le reste à la livraison.',
+  sub: 'Nous concevons des sites web pour les petits commerces : rapides, clairs sur tous les téléphones et fidèles à votre marque.',
   explore: 'Voir nos travaux',
   strip: ['Web design', 'Développement web', 'Landing pages', 'Sites pour entreprises', 'Expériences digitales'],
   manifesto: 'Un site web ne doit pas seulement montrer des informations. Il doit <b>exprimer une identité</b>, inspirer confiance et être agréable à utiliser.',
@@ -670,18 +619,18 @@ fr: { cP: 'Posez vos questions à notre assistant sur nos services, nos tarifs, 
 };
 for (const l in F) Object.assign(T[l], F[l]);
 const CONCEPTS = [
-  { url: '/proyectos/cafe/', img: '1670404161009-29548c027d06', c: '#D99A5B' },
-  { url: '/proyectos/barberia/', img: '1759134198561-e2041049419c', c: '#E5392B' },
-  { url: '/proyectos/gym/', img: '1605296867304-46d5465a13f1', c: '#D4FF3A' }
+  { url: 'proyectos/cafe/index.html', img: 'cafe' },
+  { url: 'proyectos/barberia/index.html', img: 'barberia' },
+  { url: 'proyectos/gym/index.html', img: 'gym' }
 ];
 const G = {
-  en: { prjP: 'Our first client projects are in progress. Meanwhile, explore three concept websites we designed to show what we can build. The businesses are fictional and clearly labeled.', concept: 'Concept · fictional business', view: 'View concept',
+  en: { prjP: 'Our first client projects are in progress. Meanwhile, explore three concept websites we designed to show what we can build. The businesses are fictional and clearly labeled.', concept: 'Concept for a fictional business', view: 'View concept',
     cards: [['Aurora Café', 'Coffee shop website', 'Warm design with an interactive menu, a photo gallery and opening hours.'], ['Navaja Barber Club', 'Barbershop website', 'Bold style with a service picker and a booking flow.'], ['PULSO Gym', 'Gym website', 'High-energy design with a filterable class schedule and membership plans.']] },
-  es: { prjP: 'Nuestros primeros proyectos con clientes están en marcha. Mientras tanto, explora tres webs de concepto que diseñamos para mostrar lo que podemos construir. Los negocios son ficticios y están identificados.', concept: 'Concepto · negocio ficticio', view: 'Ver concepto',
+  es: { prjP: 'Nuestros primeros proyectos con clientes están en marcha. Mientras tanto, explora tres webs de concepto que diseñamos para mostrar lo que podemos construir. Los negocios son ficticios y están identificados.', concept: 'Concepto de un negocio ficticio', view: 'Ver concepto',
     cards: [['Aurora Café', 'Web para cafetería', 'Diseño cálido con menú interactivo, galería de fotos y horarios.'], ['Navaja Barber Club', 'Web para barbería', 'Estilo audaz con selector de servicios y flujo de reservas.'], ['PULSO Gym', 'Web para gimnasio', 'Diseño lleno de energía con horario de clases filtrable y planes.']] },
-  pt: { prjP: 'Nossos primeiros projetos com clientes estão em andamento. Enquanto isso, explore três sites conceito que criamos para mostrar o que podemos construir. Os negócios são fictícios e estão identificados.', concept: 'Conceito · negócio fictício', view: 'Ver conceito',
+  pt: { prjP: 'Nossos primeiros projetos com clientes estão em andamento. Enquanto isso, explore três sites conceito que criamos para mostrar o que podemos construir. Os negócios são fictícios e estão identificados.', concept: 'Conceito de um negócio fictício', view: 'Ver conceito',
     cards: [['Aurora Café', 'Site para cafeteria', 'Design acolhedor com cardápio interativo, galeria de fotos e horários.'], ['Navaja Barber Club', 'Site para barbearia', 'Estilo marcante com seletor de serviços e fluxo de agendamento.'], ['PULSO Gym', 'Site para academia', 'Design cheio de energia com horário de aulas filtrável e planos.']] },
-  fr: { prjP: 'Nos premiers projets clients sont en cours. En attendant, découvrez trois sites concept que nous avons conçus pour montrer ce que nous savons faire. Les entreprises sont fictives et clairement identifiées.', concept: 'Concept · entreprise fictive', view: 'Voir le concept',
+  fr: { prjP: 'Nos premiers projets clients sont en cours. En attendant, découvrez trois sites concept que nous avons conçus pour montrer ce que nous savons faire. Les entreprises sont fictives et clairement identifiées.', concept: 'Concept pour une entreprise fictive', view: 'Voir le concept',
     cards: [['Aurora Café', 'Site pour café', 'Un design chaleureux avec menu interactif, galerie photo et horaires.'], ['Navaja Barber Club', 'Site pour barbier', 'Un style affirmé avec sélecteur de services et parcours de réservation.'], ['PULSO Gym', 'Site pour salle de sport', 'Un design plein d’énergie avec planning de cours filtrable et abonnements.']] }
 };
 for (const l in G) Object.assign(T[l], G[l]);
@@ -693,21 +642,21 @@ fr: { soon: 'Bientôt', soonNote: 'Nous préparons ce cours avec soin. Il sera b
 };
 
 const EX = {
- es: { gOpen: 'Abrir la guía', gH: 'Checklist gratis: las 10 cosas que debe tener la página de tu negocio', gP: 'Revisa tu página (o la que quieres hacer) con esta lista y descubre qué te falta para conseguir más clientes.', gB: 'Descargar gratis', gS: 'PDF · 3 páginas · sin registro', dm: 'Escríbenos', faqH: 'Preguntas frecuentes',
+ es: { gOpen: 'Abrir la guía', gH: 'Checklist gratis: las 10 cosas que debe tener la página de tu negocio', gP: 'Revisa tu página (o la que quieres hacer) con esta lista y descubre qué te falta para conseguir más clientes.', gB: 'Descargar gratis', gS: 'PDF de 3 páginas, sin registro', dm: 'Escríbenos', faqH: 'Preguntas frecuentes',
   faq: [['¿Cuánto tarda mi página?', 'Una Landing Page suele estar lista en 1 a 2 semanas desde que tenemos tus textos y fotos. Los sitios más grandes toman un poco más; el tiempo exacto te lo confirmamos en tu cotización.'], ['¿Cómo se paga?', 'Pagas el 50% para empezar y el otro 50% cuando la página está terminada y aprobada por ti. Te enviamos un enlace de pago seguro.'], ['¿Puedo pedir cambios?', 'Sí. Cada proyecto incluye 2 rondas de cambios para ajustar el diseño hasta que te encante.'], ['¿Qué necesito darles?', 'El nombre y la información de tu negocio, tu logo (si tienes), fotos de tus productos o tu local y tus redes sociales. Si te falta algo, te ayudamos a armarlo.'], ['¿Incluye dominio (tunegocio.com)?', 'El dominio se paga aparte (normalmente entre $10 y $15 al año) y queda a tu nombre. Te ayudamos a comprarlo y conectarlo.'], ['¿Se va a ver bien en celular?', 'Siempre. Todas nuestras páginas se diseñan para verse perfectas en celular, tablet y computadora.']] },
- en: { gOpen: 'Open the guide', gH: 'Free checklist: 10 things your business website must have', gP: 'Check your website (or the one you plan to build) with this list and see what’s missing to get more clients.', gB: 'Free download', gS: 'PDF in Spanish · 3 pages · no sign-up', dm: 'Message us', faqH: 'Frequently asked questions',
+ en: { gOpen: 'Open the guide', gH: 'Free checklist: 10 things your business website must have', gP: 'Check your website (or the one you plan to build) with this list and see what’s missing to get more clients.', gB: 'Free download', gS: '3-page PDF in Spanish, no sign-up', dm: 'Message us', faqH: 'Frequently asked questions',
   faq: [['How long does my website take?', 'A Landing Page is usually ready in 1 to 2 weeks once we have your texts and photos. Larger sites take a bit longer; we confirm the exact timeline in your quote.'], ['How do I pay?', 'You pay 50% to start and the other 50% when the website is finished and approved by you. We send you a secure payment link.'], ['Can I ask for changes?', 'Yes. Every project includes 2 rounds of changes to adjust the design until you love it.'], ['What do I need to give you?', 'Your business name and info, your logo (if you have one), photos of your products or place, and your social media. If something is missing, we help you put it together.'], ['Is the domain included (yourbusiness.com)?', 'The domain is paid separately (usually $10–15 per year) and stays in your name. We help you buy and connect it.'], ['Will it look good on mobile?', 'Always. Every website we make is designed to look perfect on phones, tablets and computers.']] },
- pt: { gOpen: 'Abrir o guia', gH: 'Checklist grátis: 10 coisas que o site do seu negócio precisa ter', gP: 'Confira seu site (ou o que você quer fazer) com esta lista e descubra o que falta para conseguir mais clientes.', gB: 'Baixar grátis', gS: 'PDF em espanhol · 3 páginas · sem cadastro', dm: 'Fale conosco', faqH: 'Perguntas frequentes',
+ pt: { gOpen: 'Abrir o guia', gH: 'Checklist grátis: 10 coisas que o site do seu negócio precisa ter', gP: 'Confira seu site (ou o que você quer fazer) com esta lista e descubra o que falta para conseguir mais clientes.', gB: 'Baixar grátis', gS: 'PDF de 3 páginas em espanhol, sem cadastro', dm: 'Fale conosco', faqH: 'Perguntas frequentes',
   faq: [['Quanto tempo leva meu site?', 'Uma Landing Page costuma ficar pronta em 1 a 2 semanas depois que recebemos seus textos e fotos. Sites maiores levam um pouco mais; confirmamos o prazo no orçamento.'], ['Como pago?', 'Você paga 50% para começar e os outros 50% quando o site estiver pronto e aprovado. Enviamos um link de pagamento seguro.'], ['Posso pedir alterações?', 'Sim. Cada projeto inclui 2 rodadas de alterações.'], ['O que preciso enviar?', 'Nome e informações do negócio, logo (se tiver), fotos dos produtos ou do local e suas redes sociais. Se faltar algo, ajudamos.'], ['Inclui domínio?', 'O domínio é pago à parte (normalmente $10–15 por ano) e fica no seu nome. Ajudamos a comprar e conectar.'], ['Vai ficar bom no celular?', 'Sempre. Todos os nossos sites são feitos para ficar perfeitos no celular, tablet e computador.']] },
- fr: { gOpen: 'Ouvrir le guide', gH: 'Checklist gratuite : 10 choses que le site de votre entreprise doit avoir', gP: 'Vérifiez votre site (ou celui que vous voulez créer) avec cette liste et voyez ce qui manque pour attirer plus de clients.', gB: 'Télécharger gratuitement', gS: 'PDF en espagnol · 3 pages · sans inscription', dm: 'Écrivez-nous', faqH: 'Questions fréquentes',
+ fr: { gOpen: 'Ouvrir le guide', gH: 'Checklist gratuite : 10 choses que le site de votre entreprise doit avoir', gP: 'Vérifiez votre site (ou celui que vous voulez créer) avec cette liste et voyez ce qui manque pour attirer plus de clients.', gB: 'Télécharger gratuitement', gS: 'PDF de 3 pages en espagnol, sans inscription', dm: 'Écrivez-nous', faqH: 'Questions fréquentes',
   faq: [['Combien de temps pour mon site ?', 'Une Landing Page est généralement prête en 1 à 2 semaines une fois vos textes et photos reçus. Les sites plus grands prennent un peu plus ; nous confirmons le délai dans le devis.'], ['Comment payer ?', 'Vous payez 50 % pour commencer et 50 % quand le site est terminé et validé. Nous vous envoyons un lien de paiement sécurisé.'], ['Puis-je demander des modifications ?', 'Oui. Chaque projet inclut 2 séries de modifications.'], ['Que dois-je fournir ?', 'Le nom et les infos de votre entreprise, votre logo (si vous en avez), des photos et vos réseaux sociaux. S’il manque quelque chose, nous vous aidons.'], ['Le domaine est-il inclus ?', 'Le domaine se paie à part (généralement 10–15 $ par an) et reste à votre nom. Nous vous aidons à l’acheter et le connecter.'], ['Sera-t-il beau sur mobile ?', 'Toujours. Tous nos sites sont conçus pour être parfaits sur mobile, tablette et ordinateur.']] }
 };
+const GUIDE = [["Carga rápido", "Si tarda en abrir, muchas personas se van antes de verla. Usa imágenes livianas y pocas cosas pesadas."], ["Se ve perfecta en el celular", "Es donde más te van a buscar. Textos legibles, botones fáciles de tocar y nada cortado."], ["Un botón de contacto siempre visible", "WhatsApp, llamada o correo: que el cliente nunca tenga que buscar cómo escribirte."], ["Dice en 5 segundos qué haces", "Un título claro arriba: qué ofreces, para quién y dónde. Sin frases confusas."], ["Fotos reales y de buena calidad", "De tu local, tus productos o tu trabajo. Las fotos reales generan confianza."], ["Precios o rangos de precio", "Aunque sea un “desde $…”. La gente quiere saber si está a su alcance antes de escribir."], ["Ubicación y horarios", "Mapa, dirección y horario actualizado. Que nadie llegue y encuentre cerrado."], ["Enlaces a tus redes sociales", "Instagram, Facebook o TikTok: les muestra que estás activo y cercano."], ["Aparece en Google", "Un buen título, descripción y tu negocio en Google Maps para que te encuentren."], ["Un diseño que se vea profesional", "Colores de tu marca, letras legibles y orden. Tu página es la primera impresión."]];
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="17" height="17" rx="2"/><path pathLength="1" d="M6 12.5l5 5L22 3"/></svg>';
 function renderExtras() {
   const x = EX[lang] || EX.es;
-  const g = $('gift'); if (g) g.innerHTML = `<div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12l2 2 4-4M9 17h6"/></svg></div><div><h3>${x.gH}</h3><p>${x.gP}</p><small>${x.gS}</small></div><button class="btn p" type="button" id="openGuide">${x.gOpen || x.gB} ${arrow}</button>`;
-  const f = $('faq'); if (f) f.innerHTML = `<h3>${x.faqH}</h3>` + x.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}<i>+</i></summary><div class="a">${a}</div></details>`).join('');
-  const d = $('dmT'); if (d) d.textContent = x.dm;
-  if (typeof renderDock === 'function' && document.querySelector('.dock')) renderDock();
+  $('gift').innerHTML = `<ol class="libreta" lang="es" aria-hidden="true">${GUIDE.map(([h], i) => `<li style="--n:${i}">${tick}${h}</li>`).join('')}</ol><div><h2>${x.gH}</h2><p class="lead">${x.gP}</p><button class="btn p" type="button" id="openGuide">${x.gOpen}</button><small>${x.gS}</small></div>`;
+  const f = $('faq'); if (f) f.innerHTML = `<h2>${x.faqH}</h2><div>` + x.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('') + '</div>';
   renderHero();
 }
 for (const l in PAYS) Object.assign(T[l], PAYS[l]);
@@ -715,26 +664,14 @@ const BEST = { es: 'Mejor opción', en: 'Best value', pt: 'Melhor opção', fr: 
 for (const l in BEST) T[l].best = BEST[l];
 const SELLABLE = { 0: 'web-starter' }; // course index -> server product id (courses 0 and 1: coming soon)
 
-const DOORIMG = ['https://images.unsplash.com/photo-1487523117656-d5d117ad47c5?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=55', 'https://images.unsplash.com/photo-1531405140001-afced33aabe5?auto=format&fit=crop&w=700&q=55'];
-const SVCIMG = ['https://images.unsplash.com/photo-1487338875411-8880f74114a2?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1480694313141-fce5e697ee25?auto=format&fit=crop&w=900&q=55', 'https://images.unsplash.com/photo-1531058240690-006c446962d8?auto=format&fit=crop&w=900&q=55'];
 const LANGS = ['en', 'es', 'pt', 'fr'];
 const ROUTES = ['home', 'services', 'projects', 'pricing', 'about', 'contact'];
 const VIEWS = [...ROUTES, 'checkout'];
 const navName = r => r === 'pricing' ? t().navP : t().nav[['home', 'services', 'projects', 'about', 'contact'].indexOf(r)];
 const $ = id => document.getElementById(id);
 const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
-const diffIcons = [
-  '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
-  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
-  '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',
-  '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
-  '<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/>',
-  '<rect x="2" y="5" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1"/><path d="M6 19h6"/>',
-  '<path d="M4 5h16v10H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>'
-];
 
-let lang = 'en', svcI = 0, stepI = 0, mvI = 0, valI = -1, prTab = 1, buyI = 0;
+let lang = 'en', svcI = 0, prTab = 0, buyI = 0;
 try { const b = +sessionStorage.getItem('vq-buy'); if (b >= 0 && b < 3) buyI = b; } catch (e) {}
 try { const s = localStorage.getItem('vq-lang'); if (LANGS.includes(s)) lang = s; else { const n = (navigator.language || 'en').slice(0, 2); if (LANGS.includes(n)) lang = n; } } catch (e) {}
 
@@ -746,83 +683,50 @@ function renderText() {
   document.documentElement.lang = lang;
   document.title = 'VELTIQUE | ' + t().tag;
   document.querySelectorAll('[data-i]').forEach(el => { const v = get(t(), el.dataset.i); if (typeof v === 'string') el.textContent = v; });
-  $('manifesto').innerHTML = t().manifesto;
+  $('manifesto').innerHTML = t().manifesto.replace(/<\/?b>/g, '').split(' ').map((w, i, a) => `<span style="--w:${(i / a.length).toFixed(3)}">${w}</span>`).join(' ');
   $('langCode').textContent = lang.toUpperCase();
   $('q').placeholder = t().ph;
   $('send').setAttribute('aria-label', t().send);
   $('burger').setAttribute('aria-label', t().menu);
   $('langMenu').innerHTML = LANGS.map(l => `<li><button role="menuitemradio" aria-checked="${l === lang}" data-l="${l}">${T[l].name}<span>${l.toUpperCase()}</span></button></li>`).join('');
   $('sheetLang').innerHTML = LANGS.map(l => `<button role="radio" aria-checked="${l === lang}" data-l="${l}" aria-label="${T[l].name}">${l.toUpperCase()}</button>`).join('');
-  $('doors').innerHTML = t().doors.map((d, i) => `<a class="door" href="#${d[0]}" style="--img:url('${DOORIMG[i]}')"><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${d[3]} ${arrow}</span></a>`).join('');
-  $('who').innerHTML = t().who.map((w, i) => `<button type="button" data-w="${i}">${w} ${arrow}</button>`).join('');
-  $('cards').innerHTML = t().cards.map((c, i) => { const k = CONCEPTS[i]; return `<a class="card concept-card" href="${k.url}" target="_blank" rel="noopener" style="--c:${k.c}"><div class="shot" style="--img:url('https://images.unsplash.com/photo-${k.img}?auto=format&fit=crop&w=800&q=55')"><span class="chip">${c[0]}</span></div><div class="card-b"><small>${t().concept}</small><h3>${c[0]}</h3><em>${c[1]}</em><p>${c[2]}</p><span class="go">${t().view} ${arrow}</span></div></a>`; }).join('');
-  $('diffs').innerHTML = t().diffs.map((d, i) => `<div class="diff${i === 0 ? ' wide' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${diffIcons[i]}</svg><b>${d}</b></div>`).join('');
-  $('prom').innerHTML = t().prom.map(p => `<li>${check}<span>${p}</span></li>`).join('');
+  $('who').innerHTML = t().who.map((w, i) => `<button type="button" data-w="${i}">${w}</button>`).join('');
+  $('cards').innerHTML = t().cards.map((c, i) => `<article class="work"><a class="work-img" href="${CONCEPTS[i].url}" target="_blank" rel="noopener">${shopImg(i, 'desktop', 1440, 850, i > 0)}</a><div><h2 class="h-item">${c[0]}</h2><small>${t().concept}</small><p>${c[2]}</p><a class="btn s" href="${CONCEPTS[i].url}" target="_blank" rel="noopener">${t().view}</a></div></article>`).join('');
+  $('diffs').innerHTML = t().diffs.map(d => `<li>${d}</li>`).join('');
+  $('prom').innerHTML = t().prom.map(p => `<li>${p}</li>`).join('');
   $('chips').innerHTML = t().chips.map(c => `<button type="button">${c}</button>`).join('');
-  renderSvc(); renderSteps(); renderMV(); renderVals(); renderNext(); renderPricing(); renderCheckout(); resetChatIfEmpty(); renderExtras();
-}
-function shot(i) {
-  const b = 'fill="none" stroke="rgba(169,181,200,.35)" stroke-width="1.5"';
-  const blue = 'fill="#3D6BFF"';
-  const frame = `<rect x="2" y="2" width="236" height="156" rx="10" ${b}/><path d="M2 18h236" ${b}/><circle cx="14" cy="10" r="2.5" fill="rgba(169,181,200,.4)"/><circle cx="24" cy="10" r="2.5" fill="rgba(169,181,200,.4)"/>`;
-  const inner = [
-    `<rect x="24" y="44" width="110" height="12" rx="2" fill="#fff"/><rect x="24" y="62" width="80" height="12" rx="2" fill="#fff"/><rect x="24" y="84" width="96" height="5" rx="2" fill="rgba(169,181,200,.5)"/><rect x="24" y="112" width="58" height="18" rx="9" ${blue}/><rect x="156" y="40" width="62" height="94" rx="8" ${b}/>`,
-    `<rect x="24" y="34" width="192" height="44" rx="6" fill="rgba(169,181,200,.12)"/><rect x="36" y="50" width="70" height="10" rx="2" fill="#fff"/><rect x="24" y="90" width="58" height="46" rx="6" ${b}/><rect x="91" y="90" width="58" height="46" rx="6" ${b}/><rect x="158" y="90" width="58" height="46" rx="6" ${blue} opacity=".85"/>`,
-    `<circle cx="120" cy="88" r="44" ${b}/><circle cx="120" cy="88" r="26" ${b}/><rect x="104" y="72" width="32" height="32" rx="7" fill="#fff"/><circle cx="164" cy="88" r="4" ${blue}/><path d="M30 140h40M170 140h40" ${b}/>`
-  ][i];
-  return `<svg viewBox="0 0 240 160" aria-hidden="true">${frame}${inner}</svg>`;
+  renderSvc(); renderSteps(); renderMV(); renderVals(); renderPricing(); renderCheckout(); resetChatIfEmpty(); renderExtras();
 }
 function renderSvc() {
   const s = t().svcs;
-  $('svcList').innerHTML = s.map((x, i) => `<button role="tab" id="st${i}" aria-selected="${i === svcI}" aria-controls="svcPanel" tabindex="${i === svcI ? 0 : -1}" data-s="${i}"><span>0${i + 1}</span>${x[0]}</button>`).join('');
+  $('svcList').innerHTML = s.map((x, i) => `<button role="tab" id="st${i}" aria-selected="${i === svcI}" aria-controls="svcPanel" tabindex="${i === svcI ? 0 : -1}" data-s="${i}">${x[0]}</button>`).join('');
   const x = s[svcI];
   $('svcPanel').setAttribute('aria-labelledby', 'st' + svcI);
-  $('svcPanel').style.setProperty('--img', `url('${SVCIMG[svcI]}')`);
-  $('svcPanel').innerHTML = `<span class="ph" aria-hidden="true"></span><span class="num" aria-hidden="true">0${svcI + 1}</span><h3>${x[0]}</h3><p>${x[1]}</p><h4>${t().inc}</h4><ul class="feat">${x[2].map((f, k) => `<li style="animation-delay:${k * 60}ms">${f}</li>`).join('')}</ul><button class="btn s" type="button" id="svcAsk">${t().ask} ${arrow}</button>`;
+  $('svcPanel').innerHTML = `<h2 class="h-item">${x[0]}</h2><p>${x[1]}</p><h3>${t().inc}</h3><ul class="feat">${x[2].map((f, k) => `<li>${f}</li>`).join('')}</ul><button class="btn s" type="button" id="svcAsk">${t().ask}</button>`;
 }
-function renderSteps() {
-  const s = t().steps;
-  $('steps').innerHTML = s.map((x, i) => `<button role="tab" aria-selected="${i === stepI}" class="${i < stepI ? 'done' : ''}" data-p="${i}"><span>0${i + 1}</span><b>${x[0]}</b></button>`).join('');
-  $('stepCard').innerHTML = `<div class="big">0${stepI + 1}</div><div><h3>${s[stepI][0]}</h3><p>${s[stepI][1]}</p></div><div class="pager"><button type="button" data-m="-1" aria-label="${t().prev}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button><button type="button" data-m="1" aria-label="${t().nextStep}">${arrow}</button></div>`;
-}
-function renderMV() {
-  $('mvTabs').innerHTML = t().mvTabs.map((m, i) => `<button role="tab" aria-selected="${i === mvI}" data-v="${i}">${m}</button>`).join('');
-  $('mvBody').innerHTML = `<p>${t().mv[mvI]}</p>`;
-}
-function renderVals() {
-  $('vals').innerHTML = t().vals.map((v, i) => `<button type="button" aria-pressed="${i === valI}" data-a="${i}">${v[0]}</button>`).join('');
-  $('valOut').textContent = valI >= 0 ? t().vals[valI][1] : '';
-}
-function renderNext() {
-  const r = currentRoute(); const n = r === 'checkout' ? 'pricing' : ROUTES[(ROUTES.indexOf(r) + 1) % ROUTES.length];
-  $('nextLink').href = '#' + n; $('nextName').textContent = navName(n);
-}
+function renderSteps() { $('steps').innerHTML = t().steps.map(([h, p], i) => `<li><b aria-hidden="true">${i + 1}</b><div><h3>${h}</h3><p>${p}</p></div></li>`).join(''); }
+function renderMV() { $('mvBody').innerHTML = t().mvTabs.map((m, i) => `<div><dt>${m}</dt><dd>${t().mv[i]}</dd></div>`).join(''); }
+function renderVals() { $('vals').innerHTML = t().vals.map(([v, d]) => `<div><dt>${v}</dt><dd>${d}</dd></div>`).join(''); }
 const ok = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5"/></svg>';
 function renderPricing() {
-  $('seg').innerHTML = '<i aria-hidden="true"></i>' + t().prTabs.map((x, i) => `<button role="tab" aria-selected="${i === prTab}" data-tab="${i}">${x}</button>`).join('');
-  $('seg').classList.toggle('r', prTab === 1);
+  $('seg').innerHTML = t().prTabs.map((x, i) => `<button role="tab" aria-selected="${i === prTab}" data-tab="${i}">${x}</button>`).join('');
   const list = prTab === 0 ? t().web : t().courses;
-  $('plans').innerHTML = list.map((p, i) => {
+  $('plans').innerHTML = list.map((p, i) => [p, i]).sort((a, b) => prTab ? 0 : (a[0][1] ?? 1e9) - (b[0][1] ?? 1e9)).map(([p, i]) => {
     const hot = (prTab === 1 && i === 0) || (prTab === 0 && i === 2);
-    const price = p[1] == null ? `<b class="q">${t().quote}</b>` : `${prTab === 0 ? `<small>${t().from}</small>` : ''}<b data-count="${p[1]}">$${p[1]}</b><small>${prTab === 1 ? t().once : 'USD'}</small>`;
-    const btn = prTab === 0 ? `<button class="btn ${i === 2 ? 'p' : 's'}" type="button" data-quote="${i}">${t().quoteBtn}</button>` : (SELLABLE[i] ? `<button class="btn ${hot ? 'p' : 's'}" type="button" data-buy="${i}">${t().buyBtn} ${arrow}</button>` : `<button class="btn s" type="button" disabled style="opacity:.55;cursor:default" title="${t().soonNote}">${t().soon}</button>`);
-    return `<article class="plan${hot ? ' hot' : ''}" style="animation-delay:${i * 110}ms">${hot ? `<span class="badge">${prTab === 0 ? t().best : t().hot}</span>` : ''}<h3>${p[0]}</h3><p class="desc">${p[2]}</p><div class="price">${price}</div><ul>${p[3].map((f, k) => `<li style="animation-delay:${i * 110 + 350 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>${btn}</article>`;
+    const price = p[1] == null ? `<b class="q">${t().quote}</b>` : `${prTab === 0 ? `<small>${t().from}</small>` : ''}<b>$${p[1]}</b><small>${prTab === 1 ? t().once : 'USD'}</small>`;
+    const btn = prTab === 0 ? `<button class="btn ${i === 2 ? 'p' : 's'}" type="button" data-quote="${i}">${t().quoteBtn}</button>` : (SELLABLE[i] ? `<button class="btn ${hot ? 'p' : 's'}" type="button" data-buy="${i}">${t().buyBtn}</button>` : `<button class="btn s" type="button" disabled title="${t().soonNote}">${t().soon}</button>`);
+    return `<article class="plan vidrio${hot ? ' hot' : ''}">${hot ? `<span class="badge">${prTab === 0 ? t().best : t().hot}</span>` : ''}<h2 class="h-item">${p[0]}</h2><p class="desc">${p[2]}</p><div class="price">${price}</div><ul>${p[3].map((f, k) => `<li>${ok}<span>${f}</span></li>`).join('')}</ul>${btn}</article>`;
   }).join('');
-  if (!still) $('plans').querySelectorAll('[data-count]').forEach(el => {
-    const end = +el.dataset.count, t0 = performance.now();
-    const step = now => { const k = Math.min((now - t0) / 900, 1); el.textContent = '$' + Math.round(end * (1 - (1 - k) ** 3)); el.style.filter = k < 1 ? `blur(${((1 - k) * 7).toFixed(2)}px)` : ''; if (k < 1) requestAnimationFrame(step); else el.classList.add('pop'); };
-    requestAnimationFrame(step);
-  });
 }
 const payIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
 function renderCheckout() {
   if (!SELLABLE[buyI]) buyI = 0;
   const c = t().courses[buyI];
-  $('payBox').innerHTML = `<div id="ppBtns" style="min-height:52px;position:relative;z-index:1"><p class="demo" style="margin:0">${t().ppLoad}</p></div><p class="demo" id="payErr" hidden style="color:#FF8A8A">${t().payErr}</p>`;
+  $('payBox').innerHTML = `<div id="ppBtns" style="min-height:52px;position:relative;z-index:1"><p class="demo" style="margin:0">${t().ppLoad}</p></div><p class="demo" id="payErr" hidden>${t().payErr}</p>`;
   $('payWait').hidden = true;
-  $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li style="animation-delay:${200 + i * 90}ms" class="${i === 0 ? 'ok' : i === 1 ? 'now' : ''}"><span>${i === 0 ? '✓' : i + 1}</span>${x}</li>`).join('');
-  $('coPlan').innerHTML = `<div class="top-row"><div><small>${t().coYour} · ${t().prTabs[1]}</small><h3>${c[0]}</h3></div><a class="link-btn" href="#pricing" style="display:inline-flex;align-items:center">${t().coChange}</a></div><p>${c[2]}</p><ul>${c[3].map((f, k) => `<li style="animation-delay:${400 + k * 70}ms">${ok}<span>${f}</span></li>`).join('')}</ul>`;
-  $('sumRows').innerHTML = `<div class="row" style="animation-delay:300ms"><span>${c[0]}</span><span>$${c[1]}.00</span></div><div class="row" style="animation-delay:380ms"><span>${t().coSub}</span><span>$${c[1]}.00</span></div><div class="row tot" style="animation-delay:560ms"><span>${t().coTot}</span><b><span id="totN">$${c[1]}.00</span> <small style="font:500 14px Inter,sans-serif;color:var(--mute)">USD</small></b></div>`;
+  $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li class="${i === 0 ? 'ok' : i === 1 ? 'now' : ''}"><span>${i === 0 ? '✓' : i + 1}</span>${x}</li>`).join('');
+  $('coPlan').innerHTML = `<div class="top-row"><div><small>${t().coYour}</small><h2 class="h-item">${c[0]}</h2></div><a class="link-btn" href="#pricing">${t().coChange}</a></div><p>${c[2]}</p><ul>${c[3].map((f, k) => `<li>${ok}<span>${f}</span></li>`).join('')}</ul>`;
+  $('sumRows').innerHTML = `<div class="row"><span>${c[0]}</span><span>$${c[1]}.00</span></div><div class="row"><span>${t().coSub}</span><span>$${c[1]}.00</span></div><div class="row tot"><span>${t().coTot}</span><b><span id="totN">$${c[1]}.00</span> <small>USD</small></b></div>`;
   initPayPal();
 }
 let ppCfg = null, ppSdk = null;
@@ -853,14 +757,14 @@ function showDelivered(j) {
   $('coSteps').innerHTML = t().coSteps.map((x, i) => `<li class="ok"><span>✓</span>${x}</li>`).join('');
   const safe = x => String(x || '').replace(/[<>&"]/g, '');
   const book = j.access ? `<a class="btn p" href="${safe(j.access)}" style="margin-top:6px">Entrar a mi curso ${arrow}</a><p style="margin:12px 0 0">Guarda este link: es tu acceso personal.</p>` : j.booking ? `<a class="btn p" href="${safe(j.booking)}" target="_blank" rel="noopener" style="margin-top:6px">${t().okBook} ${arrow}</a><p style="margin:12px 0 0">${t().okBookP}</p>` : `<p style="margin:0">${t().okNoBook.replace('{e}', '<b>' + safe(j.email || CONFIG.email) + '</b>')}</p>`;
-  $('coPlan').innerHTML = `<div style="text-align:left"><div style="width:72px;height:72px;border-radius:50%;background:#22C07A;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 40px rgba(34,192,122,.45)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${t().okH}</h3><p>${t().okP.replace('{n}', j.name ? ', ' + safe(j.name) : '')}</p>${book}<p style="margin-top:22px;font-size:14px">${t().okRef}: <b>${safe(j.orderId)}</b><br>${t().okHelp} <a href="mailto:${CONFIG.email}" style="color:var(--blue2)">${CONFIG.email}</a></p></div>`;
+  $('coPlan').innerHTML = `<div><h3>${t().okH}</h3><p>${t().okP.replace('{n}', j.name ? ', ' + safe(j.name) : '')}</p>${book}<p style="margin-top:22px;font-size:14px">${t().okRef}: <b>${safe(j.orderId)}</b><br>${t().okHelp} <a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p></div>`;
   $('payBox').innerHTML = ''; scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ================= EVENTS ================= */
 // tabs crossfade: the browser snapshots old and new content and blends them (falls back to an instant swap)
 const vt = f => (!still && document.startViewTransition) ? document.startViewTransition(f) : f();
-const setLang = l => { if (!T[l]) return; lang = l; try { localStorage.setItem('vq-lang', l); } catch (e) {} renderText(); closeLang(); armReveal(); };
+const setLang = l => { if (!T[l]) return; lang = l; try { localStorage.setItem('vq-lang', l); } catch (e) {} renderText(); closeLang(); };
 const langBox = $('lang');
 const closeLang = () => { langBox.classList.remove('open'); $('langBtn').setAttribute('aria-expanded', 'false'); };
 $('langBtn').addEventListener('click', e => { e.stopPropagation(); const o = langBox.classList.toggle('open'); $('langBtn').setAttribute('aria-expanded', o); });
@@ -868,14 +772,10 @@ document.addEventListener('click', e => {
   const lb = e.target.closest('[data-l]'); if (lb) { setLang(lb.dataset.l); return; }
   if (!e.target.closest('#lang')) closeLang();
   const sb = e.target.closest('[data-s]'); if (sb) { svcI = +sb.dataset.s; vt(renderSvc); return; }
-  const pb = e.target.closest('[data-p]'); if (pb) { stepI = +pb.dataset.p; vt(renderSteps); return; }
-  const mb = e.target.closest('[data-m]'); if (mb) { stepI = (stepI + +mb.dataset.m + 6) % 6; vt(renderSteps); return; }
-  const vb = e.target.closest('[data-v]'); if (vb) { mvI = +vb.dataset.v; vt(renderMV); return; }
-  const ab = e.target.closest('[data-a]'); if (ab) { valI = +ab.dataset.a === valI ? -1 : +ab.dataset.a; renderVals(); return; }
   const wb = e.target.closest('[data-w]'); if (wb) { goAsk(t().whoAsk.replace('{s}', t().who[+wb.dataset.w])); return; }
   if (e.target.closest('#svcAsk')) { goAsk(t().svcAsk.replace('{s}', t().svcs[svcI][0])); return; }
   const cb = e.target.closest('#chips button'); if (cb) { ask(cb.textContent); return; }
-  const tb = e.target.closest('[data-tab]'); if (tb) { const n = +tb.dataset.tab; if (n === prTab) return; prTab = n; if (still) { renderPricing(); return; } $('seg').classList.toggle('r', n === 1); $('seg').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === n)); vt(renderPricing); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { const n = +tb.dataset.tab; if (n === prTab) return; prTab = n; vt(renderPricing); return; }
   const qb = e.target.closest('[data-quote]'); if (qb) { goAsk(t().planAsk.replace('{s}', t().web[+qb.dataset.quote][0])); return; }
   const bb = e.target.closest('[data-buy]'); if (bb) { buyI = +bb.dataset.buy; if (!SELLABLE[buyI]) return; try { sessionStorage.setItem('vq-buy', buyI); } catch (er) {} renderCheckout(); location.hash = 'checkout'; return; }
   if (e.target.closest('[data-pay]')) { openModal(true); return; }
@@ -903,9 +803,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeLang(); setMen
 
 /* nav + menu */
 const nav = $('nav'), burger = $('burger');
-const onScroll = () => nav.classList.toggle('solid', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true });
-const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (window.lenis) open ? lenis.stop() : lenis.start(); };
+const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
@@ -916,25 +814,15 @@ function route() {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.dataset.view === r));
   document.querySelectorAll('#sheet a:not(.btn)').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + r));
   document.querySelectorAll('.links a').forEach(a => { a.classList.toggle('on', a.dataset.r === r); if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  renderNext(); setMenu(false);
-  scrollTo({ top: 0, behavior: 'instant' }); if (window.lenis) lenis.scrollTo(0, { immediate: true, force: true }); onScroll(); if (r === 'home') layoutRing(); if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
-  armReveal();
+  setMenu(false);
+  scrollTo({ top: 0, behavior: 'instant' });
   if (r === 'pricing') renderPricing();
   if (r === 'checkout') {
     renderCheckout();
-    const el = $('totN'), end = t().courses[buyI][1];
-    if (el && !still) { const t0 = performance.now() + 500; const st = now => { const k = Math.max(0, Math.min((now - t0) / 900, 1)); el.textContent = '$' + (end * (1 - (1 - k) ** 3)).toFixed(2); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
   }
 }
-const wipeEl = document.createElement('div'); wipeEl.className = 'wipe'; wipeEl.setAttribute('aria-hidden', 'true');
-wipeEl.innerHTML = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="22" y="20" width="56" height="10" fill="#A9B5C8"/><path d="M22 38H35L50 62L65 38H78L50 82Z" fill="#101116"/></svg>';
-document.body.appendChild(wipeEl);
-let wipeT = 0;
-addEventListener('hashchange', () => {
-  if (still) { route(); return; }
-  wipeEl.classList.remove('go'); void wipeEl.offsetWidth; wipeEl.classList.add('go');
-  clearTimeout(wipeT); wipeT = setTimeout(route, 340);
-});
+// the old page fades out, the new one rises into place; the bar stays put (it has its own transition name)
+addEventListener('hashchange', () => vt(route));
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1141,241 +1029,162 @@ async function ask(text) {
   history.push({ role: 'assistant', content: answer });
   busy = false; sendBtn.disabled = false;
 }
-function goAsk(text) { const away = location.hash !== '#contact'; if (away) location.hash = 'contact'; setTimeout(() => ask(text), away && !still ? 650 : 50); }
+function goAsk(text) { const away = location.hash !== '#contact'; if (away) location.hash = 'contact'; setTimeout(() => ask(text), away ? 80 : 0); }
 form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
 
-/* ================= MOTION ================= */
-const fine = matchMedia('(pointer: fine)').matches;
-document.querySelectorAll('#sheet > *').forEach((el, i) => { el.style.setProperty('--i', i); if (el.matches('a:not(.btn)')) el.dataset.n = '0' + (i + 1); });
-// scroll reveal
-const RV = '.view.on .page-top h2, .view.on .lead, .view.on .band h2, .view.on .door, .view.on .card, .view.on .diff, .view.on .prom li, .view.on .who button, .view.on .vals button, .view.on .steps button, .view.on .svc-list button, .view.on .svc-panel, .view.on .step-card, .view.on .mv, .view.on .quotes span, .view.on .honest, .view.on .chat, .view.on .chips button, .view.on blockquote, .view.on .co-plan, .view.on .sum, .view.on .pr-note, .next-link, .mega';
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const el = e.target; io.unobserve(el); el.classList.add('in');
-  if (el.classList.contains('mega')) setTimeout(() => el.classList.add('full'), 500);
-  setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 750 + (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1000);
-}), { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
-function armReveal() {
-  return; // shortcut: scroll reveals removed in v2 (one load moment only); delete RV/io if it stays
-  if (still || !io) return;
-  document.querySelectorAll(RV).forEach(el => {
-    if (el.classList.contains('rv')) return;
-    const sibs = [...el.parentElement.children].filter(c => c.tagName === el.tagName);
-    el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 7) * 0.05) + 's');
-    el.classList.add('rv'); io.observe(el);
+/* ================= HOME: la escena ================= */
+/* the phones lean towards the pointer; css does the easing, and touch screens get a slow sway instead */
+if (!still && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => {
+  if (grab) return;
+  const c = e.target.closest && e.target.closest('.cine,.muro,footer'); if (!c) return;
+  const b = c.querySelector('.cuerpo,.l3').style; b.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(2)); b.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(2));
+}, { passive: true });
+/* grab a phone or the logo and turn it; let go and it settles back. touch-action keeps vertical scrolling */
+let grab = null;
+if (!still) {
+  addEventListener('pointerdown', e => {
+    const m = e.target.closest && e.target.closest('.cine .movil,.muro .movil,.sello'); if (!m || e.button) return;
+    const c = m.querySelector('.cuerpo,.l3'); grab = { c, x: e.clientX, y: e.clientY, id: e.pointerId }; c.classList.add('agarra'); m.setPointerCapture(e.pointerId);
   });
-  const m = document.querySelector('.mega'); if (m) m.classList.remove('full');
+  addEventListener('pointermove', e => {
+    if (!grab || e.pointerId !== grab.id) return;
+    grab.c.style.setProperty('--px', Math.max(-4, Math.min(4, (e.clientX - grab.x) / 70)).toFixed(2));
+    grab.c.style.setProperty('--py', Math.max(-2, Math.min(2, (e.clientY - grab.y) / 90)).toFixed(2));
+  }, { passive: true });
+  const drop = e => { if (!grab || e.pointerId !== grab.id) return; grab.c.classList.remove('agarra'); grab.c.style.removeProperty('--px'); grab.c.style.removeProperty('--py'); grab = null; };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 }
-// back to top with scroll progress ring
-const topBtn = $('top'), topRing = $('topRing');
-const onProg = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const p = max > 0 ? scrollY / max : 0;
-  topRing.style.strokeDashoffset = (150.8 * (1 - p)).toFixed(1);
-  topBtn.classList.toggle('show', scrollY > 500);
-};
-addEventListener('scroll', onProg, { passive: true });
-topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
-
-/* ================= HOME v3: cinematic studio ================= */
+/* a new trade: the phone turns once and comes back showing it */
+let turning = null;
+function turn(swap) {
+  const c = escena.querySelector('.cuerpo');
+  if (still || !c.animate || turning) return swap();
+  turning = c.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(360deg)' }], { duration: 850, easing: 'cubic-bezier(.77,0,.175,1)', composite: 'add' });
+  setTimeout(swap, 340); turning.onfinish = turning.oncancel = () => { turning = null; };
+}
 const HX = {
- es: { sign: 'Hecho a mano, pixel por pixel.', hq: '¿Qué negocio tienes?', hph: 'Ej.: una cafetería', hb: 'Pedir cotización', hs: 'Ver precios, desde $150', open: 'Abierto 24/7 · respondemos en menos de 24 h', prev: 'Concepto · negocio ficticio', pv: 'Anterior', nx: 'Siguiente',
-  t: ['Café recién tostado, todos los días', 'Cortes con navaja y reserva en línea', 'Clases todos los días desde las 6 a. m.', 'Ropa hecha para durar', 'Tu negocio podría estar aquí'], b: ['Ver menú', 'Reservar', 'Ver horario', 'Comprar', 'Pedir cotización'], yours: 'Tu negocio',
-  kin: 'Lleva tu negocio al siguiente nivel', showH: 'Así se ve una web de VELTIQUE', ask: 'Preguntar por este servicio',
+ es: { hq: 'Escribe el nombre de tu negocio', hph: 'La Esquina', yourName: 'Tu negocio', hb: 'Pedir cotización', hs: 'Ver todos los precios', open: 'Respondemos en menos de 24 horas.', yours: 'El próximo es el tuyo', yoursP: 'Tu negocio podría estar en esta pantalla, abierto las 24 horas.',
+  trade: 'Tipo de negocio', trades: ['Cafetería', 'Barbería', 'Gimnasio', 'Tienda'], msg: '{t} {n}',
+  showH: 'Pruébalas como tu cliente', showP: 'Son páginas de verdad. Ábrelas en el celular y navega con el dedo o el mouse.', try: 'Probar aquí',
+  site: { nav: ['Inicio', 'Precios', 'Contacto'], cafe: ['Café recién', 'hecho'], barberia: ['Tu corte', 'te espera'], gym: ['Entrena', 'más fuerte'], tienda: ['Todo lo que', 'te gusta'], cta: { cafe: 'Ver el menú', barberia: 'Reservar', gym: 'Ver planes', tienda: 'Comprar' } },
   facts: [['$150', 'desde, por una landing page'], ['1–2', 'semanas para tener tu landing'], ['50%', 'para empezar, el resto al entregar'], ['2', 'rondas de cambios incluidas']] },
- en: { sign: 'Made by hand, pixel by pixel.', hq: 'What’s your business?', hph: 'e.g. a coffee shop', hb: 'Get a quote', hs: 'See pricing, from $150', open: 'Open 24/7 · we reply within 24 h', prev: 'Concept · fictional business', pv: 'Previous', nx: 'Next',
-  t: ['Freshly roasted coffee, every day', 'Razor cuts, booked online', 'Classes every day from 6 a.m.', 'Clothes made to last', 'Your business could be here'], b: ['See menu', 'Book', 'See schedule', 'Shop', 'Get a quote'], yours: 'Your business',
-  kin: 'Take your business to the next level', showH: 'What a VELTIQUE website looks like', ask: 'Ask about this service',
+ en: { hq: 'Type your business name', hph: 'The Corner', yourName: 'Your business', hb: 'Get a quote', hs: 'See all prices', open: 'We reply within 24 hours.', yours: 'Yours is next', yoursP: 'Your business could be on this screen, open around the clock.',
+  trade: 'Type of business', trades: ['Coffee shop', 'Barbershop', 'Gym', 'Store'], msg: '{t} {n}',
+  showH: 'Try them like your customer would', showP: 'These are real websites. Open one on the phone and browse it.', try: 'Try it here',
+  site: { nav: ['Home', 'Prices', 'Contact'], cafe: ['Coffee,', 'just brewed'], barberia: ['Your chair', 'is ready'], gym: ['Train', 'harder'], tienda: ['Everything', 'you love'], cta: { cafe: 'See the menu', barberia: 'Book now', gym: 'See plans', tienda: 'Shop now' } },
   facts: [['$150', 'from, for a landing page'], ['1–2', 'weeks to get your landing page'], ['50%', 'to start, the rest on delivery'], ['2', 'rounds of changes included']] },
- pt: { sign: 'Feito à mão, pixel por pixel.', hq: 'Qual é o seu negócio?', hph: 'Ex.: uma cafeteria', hb: 'Pedir orçamento', hs: 'Ver preços, a partir de $150', open: 'Aberto 24/7 · respondemos em até 24 h', prev: 'Conceito · negócio fictício', pv: 'Anterior', nx: 'Próximo',
-  t: ['Café torrado na hora, todos os dias', 'Cortes na navalha com reserva online', 'Aulas todos os dias a partir das 6h', 'Roupas feitas para durar', 'Seu negócio poderia estar aqui'], b: ['Ver cardápio', 'Agendar', 'Ver horários', 'Comprar', 'Pedir orçamento'], yours: 'Seu negócio',
-  kin: 'Leve seu negócio ao próximo nível', showH: 'Assim é um site da VELTIQUE', ask: 'Perguntar sobre este serviço',
+ pt: { hq: 'Escreva o nome do seu negócio', hph: 'A Esquina', yourName: 'Seu negócio', hb: 'Pedir orçamento', hs: 'Ver todos os preços', open: 'Respondemos em até 24 horas.', yours: 'O próximo é o seu', yoursP: 'Seu negócio poderia estar nesta tela, aberto 24 horas.',
+  trade: 'Tipo de negócio', trades: ['Cafeteria', 'Barbearia', 'Academia', 'Loja'], msg: '{t} {n}',
+  showH: 'Experimente como seu cliente', showP: 'São sites de verdade. Abra no celular e navegue.', try: 'Testar aqui',
+  site: { nav: ['Início', 'Preços', 'Contato'], cafe: ['Café feito', 'na hora'], barberia: ['Seu corte', 'te espera'], gym: ['Treine', 'mais forte'], tienda: ['Tudo o que', 'você gosta'], cta: { cafe: 'Ver cardápio', barberia: 'Agendar', gym: 'Ver planos', tienda: 'Comprar' } },
   facts: [['$150', 'a partir de, por uma landing page'], ['1–2', 'semanas para sua landing page'], ['50%', 'para começar, o resto na entrega'], ['2', 'rodadas de alterações incluídas']] },
- fr: { sign: 'Fait à la main, pixel par pixel.', hq: 'Quel est votre commerce ?', hph: 'Ex. : un café', hb: 'Demander un devis', hs: 'Voir les tarifs, dès $150', open: 'Ouvert 24h/24 · réponse en moins de 24 h', prev: 'Concept · entreprise fictive', pv: 'Précédent', nx: 'Suivant',
-  t: ['Café torréfié chaque jour', 'Coupes au rasoir, réservation en ligne', 'Des cours tous les jours dès 6 h', 'Des vêtements faits pour durer', 'Votre commerce pourrait être ici'], b: ['Voir le menu', 'Réserver', 'Voir le planning', 'Acheter', 'Demander un devis'], yours: 'Votre commerce',
-  kin: 'Faites passer votre commerce au niveau supérieur', showH: 'Voici à quoi ressemble un site VELTIQUE', ask: 'Poser une question sur ce service',
+ fr: { hq: 'Écrivez le nom de votre commerce', hph: 'Le Coin', yourName: 'Votre commerce', hb: 'Demander un devis', hs: 'Voir tous les tarifs', open: 'Nous répondons en moins de 24 heures.', yours: 'Le prochain, c’est le vôtre', yoursP: 'Votre commerce pourrait être sur cet écran, ouvert 24 h sur 24.',
+  trade: 'Type de commerce', trades: ['Café', 'Barbier', 'Salle de sport', 'Boutique'], msg: '{t} {n}',
+  showH: 'Essayez-les comme vos clients', showP: 'Ce sont de vrais sites. Ouvrez-les sur le téléphone et naviguez.', try: 'Essayer ici',
+  site: { nav: ['Accueil', 'Tarifs', 'Contact'], cafe: ['Le café,', 'tout juste fait'], barberia: ['Votre coupe', 'vous attend'], gym: ['Plus fort', 'chaque jour'], tienda: ['Tout ce que', 'vous aimez'], cta: { cafe: 'Voir la carte', barberia: 'Réserver', gym: 'Voir les offres', tienda: 'Acheter' } },
   facts: [['$150', 'à partir de, pour une landing page'], ['1–2', 'semaines pour votre landing page'], ['50 %', 'pour commencer, le reste à la livraison'], ['2', 'séries de modifications incluses']] }
 };
-const hx = () => HX[lang] || HX.es;
-const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=60`;
-const N3 = 5, STEP = 360 / N3;
-let rot = 0, frontI = -1, leanX = 0, leanY = 0, lx = 0, ly = 0;
-function panelHTML(i) {
-  const x = hx(), names = [t().cards[0][0], t().cards[1][0], t().cards[2][0], 'Lumen Store', x.yours];
-  const img = i < 3 ? ` style="--img:url('${UNS(CONCEPTS[i].img)}')"` : '';
-  const extra = i === 3 ? '<div class="pn-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : '';
-  const btn = i === 4 ? `<button type="button" class="pn-btn" data-focusq>${x.b[i]}</button>` : `<span class="pn-btn">${x.b[i]}</span>`;
-  return `<article class="pn pn${i}"${img}><div class="pn-nav"><b>${names[i]}</b><i></i><i></i><i></i></div><div class="pn-h"><p>${x.t[i]}</p>${btn}</div>${extra}</article>`;
-}
-function layoutRing() {
-  const st = $('stage'), ring = $('ring3d'); if (!st || !ring.children.length) return;
-  const pw = Math.min(560, st.clientWidth * (innerWidth < 700 ? .74 : .42));
-  const r = Math.round(pw / 2 / Math.tan(Math.PI / N3) + pw * .08);
-  st.style.setProperty('--pw', pw + 'px'); st.style.setProperty('--r', r + 'px');
-  [...ring.children].forEach((el, i) => { el.style.transform = `rotateY(${i * STEP}deg) translateZ(${r}px)`; });
-  drawRing();
-}
-function drawRing() {
-  const ring = $('ring3d'); if (!ring) return;
-  lx += (leanX - lx) * .08; ly += (leanY - ly) * .08;
-  ring.style.transform = `rotateX(${lx.toFixed(2)}deg) rotateY(${ly.toFixed(2)}deg) translateZ(calc(var(--r) * -1)) rotateY(${rot}deg)`;
-  let best = 0, bestF = -2;
-  [...ring.children].forEach((el, i) => {
-    const a = ((i * STEP + rot) % 360 + 540) % 360 - 180, f = Math.cos(a * Math.PI / 180);
-    el.style.setProperty('--dim', (.72 - .72 * Math.max(f, 0) ** 1.6).toFixed(3));
-    el.style.pointerEvents = f > .9 ? 'auto' : 'none';
-    if (f > bestF) { bestF = f; best = i; }
-  });
-  if (best !== frontI) { frontI = best; const x = hx(); $('prevLbl').textContent = frontI < 4 ? `${[t().cards[0][0], t().cards[1][0], t().cards[2][0], 'Lumen Store'][frontI]} · ${x.prev}` : x.yours + ' · VELTIQUE'; }
-}
+const hx = () => HX[lang];
+const TRADE = ['cafe', 'barberia', 'gym', 'tienda'];
+const shopImg = (i, kind, w, h, lazy) => `<img src="img/${CONCEPTS[i].img}-${kind}.webp" width="${w}" height="${h}" alt="${t().cards[i][1]}: ${t().cards[i][0]}"${lazy ? ' loading="lazy"' : ''}>`;
+let trade = 0, pick = 0;
 function renderHero() {
   const x = hx();
   $('hqL').textContent = x.hq; $('hq').placeholder = x.hph; $('hqB').textContent = x.hb; $('hqS').textContent = x.hs;
-  $('signLine').innerHTML = `${x.sign}<small>Veltique Studio</small>`;
-  $('openSign').textContent = x.open; $('prevP').setAttribute('aria-label', x.pv); $('nextP').setAttribute('aria-label', x.nx);
-  $('ring3d').innerHTML = Array.from({ length: N3 }, (_, i) => panelHTML(i)).join('');
-  frontI = -1; layoutRing();
-  $('facts').innerHTML = x.facts.map(([n, l]) => `<div><dt data-n="${n}">${n}</dt><dd>${l}</dd></div>`).join('');
-  $('kinT').innerHTML = x.kin.split(' ').map(w => `<span class="kw"><span>${w}</span></span>`).join(' ');
-  $('show').innerHTML = `<div class="wrap show-h"><h2>${x.showH}</h2><p class="lead">${t().prjP}</p></div>` + t().cards.map((c, i) => `<article class="sc" style="--img:url('${UNS(CONCEPTS[i].img).replace('w=1100', 'w=1600')}');--c:${CONCEPTS[i].c}"><div class="sc-bg" aria-hidden="true"></div><div class="sc-name" aria-hidden="true">${c[0]}</div><div class="wrap sc-in"><div class="sc-info"><small>${t().concept}</small><h3>${c[0]}</h3><em>${c[1]}</em><p>${c[2]}</p><a class="btn p" href="${CONCEPTS[i].url}" target="_blank" rel="noopener">${t().view} ${arrow}</a></div></div></article>`).join('');
-  $('prism').innerHTML = t().svcs.map((v, i) => `<div class="face" style="--img:url('${SVCIMG[i]}')"><span>${v[0]}</span></div>`).join('');
-  drawPrismText(prismI);
-  $('bento').innerHTML = t().diffs.map(d => `<p class="bx">${d}</p>`).join('');
-  if (window.buildScroll) buildScroll();
+  $('openSign').textContent = x.open; $('showH').textContent = x.showH; $('showP').textContent = x.showP;
+  $('vacantH').textContent = x.yours; $('vacantP').textContent = x.yoursP; $('vacantB').textContent = x.hb;
+  $('trades').innerHTML = `<legend class="sr">${x.trade}</legend>` + x.trades.map((n, i) => `<label><input type="radio" name="trade" value="${i}"${i === trade ? ' checked' : ''}><span>${n}</span></label>`).join('');
+  $('facts').innerHTML = x.facts.map(([n, l], i) => `<div style="--n:${i}"><dt>${n}</dt><dd>${l}</dd></div>`).join('');
+  $('svcRows').innerHTML = LAYERS.map(i => `<a href="#services" data-svc="${i}"><h3>${t().svcs[i][0]}</h3><p><span>${t().svcs[i][1]}</span></p></a>`).join('');
+  renderPick(); renderMini(); layer();
 }
-let prismI = 0;
-function drawPrismText(i) {
-  prismI = i; const s = t().svcs, v = s[i];
-  $('prismTxt').innerHTML = `<h2>${t().svcH}</h2><ol class="pl">${s.map((x, k) => `<li class="${k === i ? 'on' : ''}">${x[0]}</li>`).join('')}</ol><div class="pd"><p>${v[1]}</p><ul class="feat">${v[2].map(f => `<li>${f}</li>`).join('')}</ul><button class="btn s" type="button" data-ask-svc="${i}">${hx().ask} ${arrow}</button></div>`;
+const bizName = () => $('hq').value.trim() || hx().yourName;
+
+/* one still per trade; css gives it its slow breath */
+const escena = $('escena');
+function shoot() {
+  const k = TRADE[trade]; document.documentElement.dataset.luz = k;
+  let s = escena.querySelector(`[data-k="${k}"]`);
+  if (!s) { s = document.createElement('div'); s.className = 'toma'; s.dataset.k = k; s.innerHTML = `<img src="img/pared-${k}.webp" width="2560" height="1440" alt="">`; escena.querySelector('.luz-logo').before(s); }
+  const show = () => k === TRADE[trade] && escena.querySelectorAll('.toma').forEach(x => x.classList.toggle('on', x === s));
+  s.querySelector('img').decode().then(show, show);
 }
-/* ring motion: slow auto-turn, drag, buttons, keys */
-let auto = !still, hold = 0, drag = null, tween = null, ringVisible = true;
-function spinTo(target) {
-  const from = rot, t0 = performance.now(), d = still ? 1 : 650; hold = performance.now() + 5000;
-  tween = now => { const k = Math.min((now - t0) / d, 1), e = 1 - (1 - k) ** 4; rot = from + (target - from) * e; drawRing(); return k < 1; };
+
+const ICON = {
+  cafe: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v3M12.500 3v3"/>',
+  barberia: '<circle cx="6.500" cy="6.500" r="2.500"/><circle cx="6.500" cy="17.500" r="2.500"/><path d="M8.700 7.800 20 17M8.700 16.200 20 7"/>',
+  gym: '<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',
+  tienda: '<path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/>' };
+/* the visitor's own site, on the phone, as they type */
+function renderMini() {
+  const k = TRADE[trade], w = hx().site, m = $('mini');
+  m.className = `mini k-${k}`; m.innerHTML = `<div class="m-nav"><b></b><i></i></div><strong>${w[k].join('<br>')}</strong><span class="m-cta">${w.cta[k]}</span>`;
+  m.querySelector('b').textContent = $('finName').textContent = bizName();
+  $('fUrl').textContent = (bizName().normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '') || 'tunegocio') + '.com';
+  $('fIcono').innerHTML = `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 }
-const snapBy = n => spinTo(Math.round(rot / STEP) * STEP - n * STEP);
-$('prevP').addEventListener('click', () => snapBy(-1));
-$('nextP').addEventListener('click', () => snapBy(1));
-$('stage').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { x: e.clientX, r: rot }; tween = null; $('stage').setPointerCapture(e.pointerId); $('stage').classList.add('grab'); });
-$('stage').addEventListener('pointermove', e => { if (!drag) return; rot = drag.r + (e.clientX - drag.x) * .22; drawRing(); });
-const endDrag = () => { if (!drag) return; drag = null; $('stage').classList.remove('grab'); spinTo(Math.round(rot / STEP) * STEP); };
-$('stage').addEventListener('pointerup', endDrag); $('stage').addEventListener('pointercancel', endDrag);
-$('stage').addEventListener('click', e => { if (e.target.closest('[data-focusq]')) { $('hq').focus(); } });
-document.addEventListener('keydown', e => { if (currentRoute() !== 'home' || !e.target.closest || !e.target.closest('.ctrl')) return; if (e.key === 'ArrowLeft') snapBy(-1); if (e.key === 'ArrowRight') snapBy(1); });
-if ('IntersectionObserver' in window) new IntersectionObserver(es => { ringVisible = es[0].isIntersecting; }).observe($('stage'));
-(function spin(now) {
-  if (currentRoute() === 'home' && ringVisible) {
-    if (tween) { if (!tween(now)) tween = null; }
-    else if (auto && !drag && now > hold) { rot -= .07; drawRing(); }
-    else if (Math.abs(leanX - lx) + Math.abs(leanY - ly) > .01) drawRing();
-  }
-  requestAnimationFrame(spin);
-})(performance.now());
-addEventListener('resize', layoutRing);
-document.addEventListener('click', e => { const b = e.target.closest('[data-ask-svc]'); if (b) goAsk(t().svcAsk.replace('{s}', t().svcs[+b.dataset.askSvc][0])); });
+
+/* three phones: a still first, the real site when asked */
+function renderPick() {
+  $('fila').dataset.pick = pick; $('fila').querySelectorAll('.movil').forEach((m, i) => m.style.setProperty('--d', (i - pick + 4) % 3 - 1));
+  $('picks').innerHTML = t().cards.map((c, i) => `<button role="tab" type="button" aria-selected="${i === pick}" aria-controls="cel" tabindex="${i === pick ? 0 : -1}" data-pick="${i}">${c[0]}</button>`).join('');
+  $('pickD').textContent = t().cards[pick][2]; $('pickA').textContent = t().view; $('pickA').href = CONCEPTS[pick].url;
+  $('cel').setAttribute('aria-label', `${t().cards[pick][1]}: ${t().cards[pick][0]}`);
+  $('cel').innerHTML = `<button class="btn" type="button" id="tryIt">${hx().try}</button>`;
+}
+new ResizeObserver(([e]) => $('cel').style.setProperty('--z', e.contentRect.width / 390)).observe($('cel'));
+$('fila').addEventListener('click', e => { const i = [...$('fila').querySelectorAll('.movil')].indexOf(e.target.closest('.movil')); if (i >= 0 && i !== pick) { pick = i; renderPick(); } });
+$('picks').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b && +b.dataset.pick !== pick) { pick = +b.dataset.pick; renderPick(); } });
+$('picks').addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: 2, ArrowLeft: 2 }[e.key]; if (!d) return; e.preventDefault(); pick = (pick + d) % 3; renderPick(); $('picks').querySelector('[tabindex="0"]').focus(); });
+$('cel').addEventListener('click', e => {
+  if (e.target.id !== 'tryIt') return;
+  const f = document.createElement('iframe'); f.src = CONCEPTS[pick].url; f.title = t().cards[pick][0];
+  f.onload = () => f.classList.add('in'); e.target.replaceWith(f); f.focus();
+});
+
+/* the phone comes apart in four stills, one per service */
+const LAYERS = [0, 2, 1, 3], capas = $('capas'); let at = -1;
+function layer() {
+  document.querySelectorAll('#svcRows a').forEach((a, i) => a.classList.toggle('on', !still && i === at));
+  $('despiece').dataset.n = still ? 3 : Math.max(at, 0);
+}
+function track() {
+  nav.classList.toggle('solid', scrollY > 24);
+  if (still || currentRoute() !== 'home') return;
+  const b = capas.getBoundingClientRect(), n = Math.min(3, Math.max(0, Math.floor(-b.top / (b.height - innerHeight) * 4)));
+  if (n !== at) { at = n; layer(); }
+}
+addEventListener('scroll', track, { passive: true }); addEventListener('resize', track);
+$('hq').addEventListener('input', renderMini);
+$('trades').addEventListener('change', e => { trade = +e.target.value; shoot(); turn(renderMini); });
+
+$('svcRows').addEventListener('click', e => { const a = e.target.closest('[data-svc]'); if (a) { svcI = +a.dataset.svc; renderSvc(); } });
 $('heroQuote').addEventListener('submit', e => {
   e.preventDefault();
   const v = $('hq').value.trim(); if (!v) { $('hq').focus(); return; }
-  flow = 'type'; flowLang = lang; $('hq').value = ''; goAsk(v);
-});
-/* spotlight on bento (pointer only) */
-document.addEventListener('pointermove', e => { const bx = e.target.closest && e.target.closest('.bx'); if (!bx) return; const r = bx.getBoundingClientRect(); bx.style.setProperty('--mx', (e.clientX - r.left) + 'px'); bx.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
-
-/* scroll choreography (GSAP + ScrollTrigger + Lenis, loaded deferred) */
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('gs');
-  if (!still && window.Lenis) {
-    const lenis = window.lenis = new Lenis({ lerp: .1, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-  }
-  if (still) return;
-  // load moment: headline lines rise, ring swings in
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('#h1 .ln > span', { yPercent: 110, duration: 1.1, stagger: .09 })
-    .from('.live', { opacity: 0, y: 10, duration: .6 }, .1)
-    .from('#ring3d', { opacity: 0, scale: .82, rotationX: 18, duration: 1.6 }, .2)
-    .from('.h-bot > *', { opacity: 0, y: 24, duration: .9, stagger: .08 }, .55);
-  // facts count up
-  ScrollTrigger.create({ trigger: '#facts', start: 'top 85%', once: true, onEnter: () => {
-    document.querySelectorAll('#facts dt').forEach((dt, i) => {
-      gsap.fromTo(dt, { filter: 'blur(14px)', opacity: 0, y: 12 }, { filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.2, delay: i * .08, ease: 'expo.out', clearProps: 'filter' });
-      const m = dt.dataset.n.match(/^(\D*)(\d+)(.*)$/); if (!m || dt.dataset.n.includes('–')) return;
-      const o = { v: 0 }; gsap.to(o, { v: +m[2], duration: 1.4, delay: i * .08, ease: 'expo.out', onUpdate: () => { dt.textContent = m[1] + Math.round(o.v) + m[3]; } });
-    });
-    gsap.from('#facts > div', { y: 30, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' });
-  } });
-  let ctx = null;
-  window.buildScroll = () => {
-   if (ctx) ctx.revert();
-   ctx = gsap.context(() => {
-    // kinetic headline: words fly in from alternating sides while the photo settles
-    const kt = gsap.timeline({ scrollTrigger: { trigger: '#kin', start: 'top top', end: '+=160%', scrub: .8, pin: '.kin-pin' } });
-    kt.fromTo('.kin-bg', { scale: 1.35, filter: 'brightness(.35)' }, { scale: 1, filter: 'brightness(.55)', ease: 'none' }, 0)
-      .from('#kinT .kw > span', { xPercent: i => (i % 2 ? 120 : -120), opacity: 0, stagger: .12, ease: 'power3.out' }, 0);
-    // showcase: names slide, previous card recedes
-    gsap.utils.toArray('.sc').forEach((sc, i, all) => {
-      gsap.fromTo(sc.querySelector('.sc-name'), { xPercent: 10 }, { xPercent: -45, ease: 'none', scrollTrigger: { trigger: sc, start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.from(sc.querySelector('.sc-info'), { y: 60, opacity: 0, ease: 'expo.out', duration: 1, scrollTrigger: { trigger: sc, start: 'top 60%' } });
-      if (all[i + 1]) gsap.to(sc, { scale: .92, filter: 'brightness(.4)', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
-    });
-    // prism turns with the scroll
-    gsap.to('#prism', { rotationY: -270, ease: 'none', scrollTrigger: { trigger: '#prismS', start: 'top top', end: '+=220%', scrub: .6, pin: '.prism-pin',
-      onUpdate: st => { const i = Math.min(3, Math.round(st.progress * 3)); if (i !== prismI) drawPrismText(i); } } });
-    // bento tiles rise once
-    gsap.from('.bx', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '#bento', start: 'top 80%' } });
-    gsap.from('.stmt blockquote', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.stmt', start: 'top 75%' } });
-  });
-   requestAnimationFrame(() => ScrollTrigger.refresh());
-  };
-  buildScroll();
+  flow = 'type'; flowLang = lang; goAsk(hx().msg.replace('{t}', hx().trades[trade]).replace('{n}', v));
 });
 
-/* ================= INTERACTIONS ================= */
-if (!still && matchMedia('(pointer: fine)').matches) {
-  // cursor: dot that grows on links, says "drag" over the ring and "view" over projects
-  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span></span>';
-  document.body.appendChild(cur); document.documentElement.classList.add('hascur');
-  const CL = { es: ['Arrastra', 'Ver'], en: ['Drag', 'View'], pt: ['Arraste', 'Ver'], fr: ['Glisser', 'Voir'] };
-  let cx = -100, cy = -100, kx = -100, ky = -100;
-  addEventListener('pointermove', e => {
-    cx = e.clientX; cy = e.clientY; cur.classList.add('on');
-    const L = CL[lang] || CL.es, t = e.target;
-    const lab = t.closest && (t.closest('.stage') && !t.closest('button') ? L[0] : t.closest('.sc') && !t.closest('a') ? L[1] : '');
-    cur.classList.toggle('lab', !!lab); if (lab) cur.firstChild.textContent = lab;
-    cur.classList.toggle('hov', !lab && !!(t.closest && t.closest('a, button, input, summary, [role=tab]')));
-    // ring leans toward the pointer
-    const st = $('stage');
-    if (st && t.closest && t.closest('.h3d') && !drag) { const r = st.getBoundingClientRect(); leanX = ((cy - r.top) / r.height - .5) * -6; leanY = ((cx - r.left) / r.width - .5) * 10; }
-  }, { passive: true });
-  document.addEventListener('pointerout', e => {
-    if (!e.relatedTarget) cur.classList.remove('on');
-    const bx = e.target.closest && e.target.closest('.bx'); if (bx && !bx.contains(e.relatedTarget)) { bx.style.setProperty('--rx', '0deg'); bx.style.setProperty('--ry', '0deg'); }
-    if (e.target.closest && e.target.closest('.h3d') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.h3d'))) { leanX = 0; leanY = 0; }
-  });
-  addEventListener('pointerdown', () => cur.style.scale = '.8'); addEventListener('pointerup', () => cur.style.scale = '');
-  (function follow() { kx += (cx - kx) * .22; ky += (cy - ky) * .22; cur.style.translate = `${kx.toFixed(1)}px ${ky.toFixed(1)}px`; requestAnimationFrame(follow); })();
-}
-
+/* things that play once, when they come into view */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .35 });
+['facts', 'gift', 'steps', 'sello'].forEach(id => seen.observe($(id)));
+// section titles rise once as they arrive; visible by default without scripts
+document.querySelectorAll('.view h2').forEach(h => { h.classList.add('rv'); seen.observe(h); });
 
 /* ================= GUIDE (shared element: the checklist card becomes the guide) ================= */
-const GUIDE = [["Carga rápido", "Si tarda en abrir, muchas personas se van antes de verla. Usa imágenes livianas y pocas cosas pesadas."], ["Se ve perfecta en el celular", "Es donde más te van a buscar. Textos legibles, botones fáciles de tocar y nada cortado."], ["Un botón de contacto siempre visible", "WhatsApp, llamada o correo: que el cliente nunca tenga que buscar cómo escribirte."], ["Dice en 5 segundos qué haces", "Un título claro arriba: qué ofreces, para quién y dónde. Sin frases confusas."], ["Fotos reales y de buena calidad", "De tu local, tus productos o tu trabajo. Las fotos reales generan confianza."], ["Precios o rangos de precio", "Aunque sea un “desde $…”. La gente quiere saber si está a su alcance antes de escribir."], ["Ubicación y horarios", "Mapa, dirección y horario actualizado. Que nadie llegue y encuentre cerrado."], ["Enlaces a tus redes sociales", "Instagram, Facebook o TikTok: les muestra que estás activo y cercano."], ["Aparece en Google", "Un buen título, descripción y tu negocio en Google Maps para que te encuentren."], ["Un diseño que se vea profesional", "Colores de tu marca, letras legibles y orden. Tu página es la primera impresión."]];
 const guide = document.createElement('div'); guide.className = 'guide'; guide.id = 'guide'; guide.hidden = true;
 guide.setAttribute('role', 'dialog'); guide.setAttribute('aria-modal', 'true'); guide.setAttribute('aria-labelledby', 'guideH');
 document.body.appendChild(guide);
 function fillGuide() {
   const x = EX[lang] || EX.es;
-  guide.innerHTML = `<div class="g-sheet"><button class="g-x" type="button" id="closeGuide" aria-label="${t().close || 'Cerrar'}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg></button><h2 id="guideH">${x.gH}</h2><p class="lead">${x.gP}</p><ol class="g-list">${GUIDE.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol><div class="g-acts"><a class="btn p" href="/checklist.pdf" target="_blank" rel="noopener">${x.gB} ${arrow}</a><a class="btn s" href="#contact" id="guideTalk">${t().talk}</a></div></div>`;
+  guide.innerHTML = `<div class="g-sheet"><button class="g-x" type="button" id="closeGuide" aria-label="${t().close || 'Cerrar'}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg></button><h2 id="guideH">${x.gH}</h2><p class="lead">${x.gP}</p><ol class="g-list">${GUIDE.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol><div class="g-acts"><a class="btn p" href="checklist.pdf" target="_blank" rel="noopener">${x.gB}</a><a class="btn s" href="#contact" id="guideTalk">${t().talk}</a></div></div>`;
 }
 let lastFocus = null;
 const openGuide = open => {
   const card = $('gift'), sheet = () => guide.querySelector('.g-sheet');
   const swap = () => {
-    if (open) { fillGuide(); card.style.viewTransitionName = ''; guide.hidden = false; sheet().style.viewTransitionName = 'guide'; document.body.style.overflow = 'hidden'; if (window.lenis) lenis.stop(); setTimeout(() => $('closeGuide').focus({ preventScroll: true }), 30); }
-    else { sheet().style.viewTransitionName = ''; guide.hidden = true; card.style.viewTransitionName = 'guide'; document.body.style.overflow = ''; if (window.lenis) lenis.start(); }
+    if (open) { fillGuide(); card.style.viewTransitionName = ''; guide.hidden = false; sheet().style.viewTransitionName = 'guide'; document.body.style.overflow = 'hidden'; setTimeout(() => $('closeGuide').focus({ preventScroll: true }), 30); }
+    else { sheet().style.viewTransitionName = ''; guide.hidden = true; card.style.viewTransitionName = 'guide'; document.body.style.overflow = ''; }
   };
   if (open) { lastFocus = document.activeElement; card.style.viewTransitionName = 'guide'; } else if (sheet()) sheet().style.viewTransitionName = 'guide';
   const done = () => { card.style.viewTransitionName = ''; if (open) $('closeGuide').focus(); else if (lastFocus) lastFocus.focus(); };
@@ -1387,30 +1196,9 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !guide.hidden) openGuide(false); });
 
-/* ================= DOCK (magnification) ================= */
-const DOCK = [['home', '<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>'], ['services', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'], ['projects', '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>'], ['pricing', '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'], ['contact', '<path d="M21 12a8.5 8.5 0 01-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1121 12z"/>']];
-const dock = document.createElement('nav'); dock.className = 'dock'; dock.setAttribute('aria-label', 'Dock');
-document.body.appendChild(dock);
-function renderDock() {
-  dock.innerHTML = DOCK.map(([r, ic]) => `<a href="#${r}" data-d="${r}" aria-label="${navName(r)}"><span class="d-tip">${navName(r)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></a>`).join('') + `<i class="d-sep"></i><a href="https://www.instagram.com/veltique.design/" target="_blank" rel="noopener" aria-label="Instagram"><span class="d-tip">Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>`;
-  dockOn();
-}
-const dockOn = () => dock.querySelectorAll('[data-d]').forEach(a => a.classList.toggle('on', a.dataset.d === currentRoute()));
-addEventListener('hashchange', () => setTimeout(dockOn, 360));
-if (!still && matchMedia('(pointer: fine)').matches) {
-  // each icon grows with its closeness to the pointer, like the macOS dock
-  dock.addEventListener('pointermove', e => dock.querySelectorAll('a').forEach(a => {
-    const r = a.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)), k = Math.max(0, 1 - d / 140);
-    a.style.setProperty('--m', (1 + .55 * k * k).toFixed(3));
-  }));
-  dock.addEventListener('pointerleave', () => dock.querySelectorAll('a').forEach(a => a.style.setProperty('--m', 1)));
-}
-
 /* ================= START ================= */
-renderText(); route(); onProg();
+renderText(); route(); shoot(); track();
 }
 </script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="glass.js"></script>
 </body>
 </html>
